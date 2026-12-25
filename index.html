@@ -248,7 +248,7 @@
                     </button>
                     <button onclick="switchTab('github')" id="nav-github" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-800/70">
                         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                        <span>GitHub & Pengaturan</span>
+                        <span>Sinkronisasi</span>
                     </button>
                 </div>
             </nav>
@@ -259,6 +259,7 @@
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span class="text-xs font-semibold text-emerald-200">Tahun Buku 2026</span>
                 </div>
+                <p id="sidebarDbStatus" class="text-[10px] text-emerald-300/90 leading-snug">DB Lokal · 45 transaksi</p>
                 <button onclick="handleLogout()" class="w-full py-2 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-100 text-xs font-bold transition flex items-center justify-center gap-2">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     <span>Keluar (Logout)</span>
@@ -282,6 +283,10 @@
 
                 <div class="flex items-center gap-2 shrink-0">
                     <span id="viewerModeBadge" class="hidden px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-bold">Mode Lihat Saja</span>
+                    <button onclick="switchTab('github')" id="headerDataStatusBadge" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span id="headerDataStatusText">DB Lokal · Terakhir: -</span>
+                    </button>
                     <button onclick="switchTab('github')" id="ghStatusBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100">
                         <span class="w-2 h-2 rounded-full bg-amber-500" id="ghStatusDot"></span>
                         <span id="ghStatusText">Mode Lokal</span>
@@ -496,21 +501,29 @@
 
                     <!-- Riwayat Setoran -->
                     <div class="bg-white rounded-2xl border border-[#d1fae5] shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-[#d1fae5] flex flex-col md:flex-row md:items-center justify-between gap-3">
-                            <div>
-                                <h3 class="text-base font-bold text-[#064e3b]">Riwayat Pembayaran Setoran</h3>
-                                <p id="setoranCountSubtitle" class="text-xs text-slate-500">-</p>
+                        <div class="p-4 sm:p-5 border-b border-[#d1fae5] space-y-3">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div>
+                                    <h3 class="text-base font-bold text-[#064e3b]">Riwayat Pembayaran Setoran</h3>
+                                    <p id="setoranCountSubtitle" class="text-xs text-slate-500">-</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="btnOpenImportSetoran" onclick="openImportCsvModal()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                        <span>Import CSV / Paste Nov–Des</span>
+                                    </button>
+                                    <input type="text" id="searchSetoran" oninput="renderSetoran()" placeholder="Cari nama nasabah..." class="w-full sm:w-48 px-3 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs">
+                                    <select id="filterBulanSetoran" onchange="renderSetoran()" class="px-3 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs font-semibold text-[#064e3b]">
+                                        <option value="ALL">Semua Bulan (Jan–Des)</option>
+                                        <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option>
+                                        <option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option>
+                                        <option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option>
+                                        <option value="Oktober">Oktober</option><option value="November">November</option><option value="Desember">Desember</option>
+                                    </select>
+                                </div>
                             </div>
-                            <div class="flex flex-wrap gap-2">
-                                <input type="text" id="searchSetoran" oninput="renderSetoran()" placeholder="Cari nama nasabah..." class="w-full sm:w-52 px-3 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs">
-                                <select id="filterBulanSetoran" onchange="renderSetoran()" class="px-3 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs font-semibold text-[#064e3b]">
-                                    <option value="ALL">Semua Bulan</option>
-                                    <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option>
-                                    <option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option>
-                                    <option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option>
-                                    <option value="Oktober">Oktober</option><option value="November">November</option><option value="Desember">Desember</option>
-                                </select>
-                            </div>
+                            <!-- Badge jumlah transaksi per bulan (Jan-Des) -->
+                            <div id="setoranMonthBadges" class="flex flex-wrap gap-1.5 pt-1"></div>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse text-sm">
@@ -530,169 +543,88 @@
                 </section>
 
                 <!-- ========================================== -->
-                <!-- VIEW 4: SIMPANAN & PENGELUARAN (SUB-TABS)  -->
-                <!-- ========================================== -->
-                <section id="view-simpanan" class="hidden space-y-5">
-                    <div class="bg-white rounded-2xl border border-[#d1fae5] p-2 flex flex-wrap gap-2 shadow-sm">
-                        <button onclick="switchSimpananSubTab('pokok')" id="subtab-pokok" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs font-bold transition bg-[#064e3b] text-white">Simpanan Pokok (<span id="subtabPokokCount">87</span>)</button>
-                        <button onclick="switchSimpananSubTab('berjangka')" id="subtab-berjangka" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs font-bold transition bg-emerald-50 text-emerald-800 hover:bg-emerald-100">Simpanan Berjangka (<span id="subtabBerjangkaCount">6</span>)</button>
-                        <button onclick="switchSimpananSubTab('pengeluaran')" id="subtab-pengeluaran" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs font-bold transition bg-emerald-50 text-emerald-800 hover:bg-emerald-100">Pengeluaran (<span id="subtabPengeluaranCount">2</span>)</button>
-                    </div>
-
-                    <!-- Sub-tab: Simpanan Pokok 87 Anggota -->
-                    <div id="subview-pokok" class="bg-white rounded-2xl border border-[#d1fae5] shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-[#d1fae5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <h3 class="text-base font-bold text-[#064e3b]">Simpanan Pokok Anggota</h3>
-                                <p id="pokokSummaryText" class="text-xs text-slate-500">87 Anggota @ Rp 500.000 = Rp 43.500.000</p>
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <input type="text" id="searchAnggota" oninput="renderSimpanan()" placeholder="Cari anggota / domisili..." class="px-3 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs">
-                                <button id="btnAddAnggota" onclick="openAnggotaModal()" class="px-3.5 py-2 rounded-xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs font-bold">+ Tambah Anggota</button>
-                            </div>
-                        </div>
-                        <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
-                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                                <thead class="sticky top-0 bg-[#ecfdf5] text-[#064e3b] text-[11px] uppercase">
-                                    <tr>
-                                        <th class="py-3 px-4 font-bold">No</th>
-                                        <th class="py-3 px-4 font-bold">Tanggal Gabung</th>
-                                        <th class="py-3 px-4 font-bold">Nama Anggota</th>
-                                        <th class="py-3 px-4 font-bold">Domisili</th>
-                                        <th class="py-3 px-4 font-bold text-right">Simpanan Pokok</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="anggotaTableBody" class="divide-y divide-emerald-50"></tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- Sub-tab: Simpanan Berjangka -->
-                    <div id="subview-berjangka" class="hidden bg-white rounded-2xl border border-[#d1fae5] shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-[#d1fae5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <h3 class="text-base font-bold text-[#064e3b]">Simpanan Berjangka</h3>
-                                <p id="berjangkaSummaryText" class="text-xs text-slate-500">Total: Rp 14.000.000</p>
-                            </div>
-                            <button id="btnAddBerjangka" onclick="openBerjangkaModal()" class="px-3.5 py-2 rounded-xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs font-bold">+ Tambah Simpanan Berjangka</button>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse text-sm">
-                                <thead class="bg-[#ecfdf5] text-[#064e3b] text-[11px] uppercase">
-                                    <tr>
-                                        <th class="py-3 px-4 font-bold">No</th>
-                                        <th class="py-3 px-4 font-bold">Tanggal</th>
-                                        <th class="py-3 px-4 font-bold">Nama Penyetor</th>
-                                        <th class="py-3 px-4 font-bold">Unit</th>
-                                        <th class="py-3 px-4 font-bold text-right">Nominal</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="berjangkaTableBody" class="divide-y divide-emerald-50"></tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- Sub-tab: Pengeluaran -->
-                    <div id="subview-pengeluaran" class="hidden bg-white rounded-2xl border border-[#d1fae5] shadow-sm overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-[#d1fae5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <h3 class="text-base font-bold text-[#064e3b]">Pengeluaran Non-Pembiayaan</h3>
-                                <p id="pengeluaranSummaryText" class="text-xs text-slate-500">Total: Rp 10.150.000</p>
-                            </div>
-                            <button id="btnAddPengeluaran" onclick="openPengeluaranModal()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">+ Tambah Pengeluaran</button>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse text-sm">
-                                <thead class="bg-[#ecfdf5] text-[#064e3b] text-[11px] uppercase">
-                                    <tr>
-                                        <th class="py-3 px-4 font-bold">No</th>
-                                        <th class="py-3 px-4 font-bold">Tanggal</th>
-                                        <th class="py-3 px-4 font-bold">Keterangan</th>
-                                        <th class="py-3 px-4 font-bold text-right">Nominal</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="pengeluaranTableBody" class="divide-y divide-emerald-50"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ========================================== -->
-                <!-- VIEW 5: MANAJEMEN AKUN (CRUD LENGKAP)      -->
-                <!-- ========================================== -->
-                <section id="view-accounts" class="hidden space-y-6">
-                    <!-- Role Notice Banner for Non-Admin -->
-                    <div id="accountsReadonlyBanner" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold flex items-center gap-3">
-                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                        <span>Akses terbatas: hanya <strong>Admin</strong> yang dapat menambah, mengedit, atau menghapus akun pengguna. Anda tetap dapat mengganti password akun Anda sendiri di menu <strong>GitHub & Pengaturan</strong>.</span>
-                    </div>
-
-                    <!-- 4 Account KPI Cards -->
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-white rounded-2xl border border-[#d1fae5] p-4 shadow-sm">
-                            <p class="text-[11px] font-bold text-slate-500 uppercase">Total Akun</p>
-                            <p id="accKpiTotal" class="text-2xl font-extrabold text-[#064e3b] mt-1">1</p>
-                        </div>
-                        <div class="bg-white rounded-2xl border border-[#d1fae5] p-4 shadow-sm">
-                            <p class="text-[11px] font-bold text-slate-500 uppercase">Akun Aktif</p>
-                            <p id="accKpiActive" class="text-2xl font-extrabold text-emerald-600 mt-1">1</p>
-                        </div>
-                        <div class="bg-white rounded-2xl border border-[#d1fae5] p-4 shadow-sm">
-                            <p class="text-[11px] font-bold text-slate-500 uppercase">Jumlah Admin</p>
-                            <p id="accKpiAdmin" class="text-2xl font-extrabold text-[#047857] mt-1">1</p>
-                        </div>
-                        <div class="bg-white rounded-2xl border border-[#d1fae5] p-4 shadow-sm">
-                            <p class="text-[11px] font-bold text-slate-500 uppercase">Bendahara / Viewer</p>
-                            <p id="accKpiStaff" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
-                        </div>
-                    </div>
-
-                    <!-- Toolbar -->
-                    <div class="bg-white rounded-2xl border border-[#d1fae5] p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-                        <div class="flex flex-wrap items-center gap-2.5 flex-1">
-                            <input type="text" id="searchAccounts" oninput="renderAccounts()" placeholder="Cari nama lengkap atau username..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                            <select id="filterAccountRole" onchange="renderAccounts()" class="px-3 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs font-semibold text-[#064e3b]">
-                                <option value="ALL">Semua Role</option>
-                                <option value="Admin">Admin</option>
-                                <option value="Bendahara">Bendahara</option>
-                                <option value="Viewer">Viewer</option>
-                            </select>
-                            <select id="filterAccountStatus" onchange="renderAccounts()" class="px-3 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs font-semibold text-[#064e3b]">
-                                <option value="ALL">Semua Status</option>
-                                <option value="Aktif">Aktif</option>
-                                <option value="Nonaktif">Nonaktif</option>
-                            </select>
-                        </div>
-                        <button id="btnAddAccount" onclick="openAccountModal()" class="px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-2 shrink-0">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                            <span>Tambah Akun</span>
-                        </button>
-                    </div>
-
-                    <!-- Accounts Table -->
-                    <div class="bg-white rounded-2xl border border-[#d1fae5] shadow-sm overflow-hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse text-sm">
-                                <thead>
-                                    <tr class="bg-[#ecfdf5] text-[#064e3b] text-[11px] uppercase">
-                                        <th class="py-3.5 px-4 font-bold">Profil</th>
-                                        <th class="py-3.5 px-4 font-bold">Username</th>
-                                        <th class="py-3.5 px-4 font-bold">Role / Hak Akses</th>
-                                        <th class="py-3.5 px-4 font-bold">Status</th>
-                                        <th class="py-3.5 px-4 font-bold">Login Terakhir</th>
-                                        <th class="py-3.5 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="accountsTableBody" class="divide-y divide-emerald-50"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ========================================== -->
-                <!-- VIEW 6: GITHUB & PENGATURAN                -->
+                <!-- VIEW 6: SINKRONISASI (SHEETS + GITHUB)     -->
                 <!-- ========================================== -->
                 <section id="view-github" class="hidden space-y-6">
+                    <!-- KARTU 1: GOOGLE SPREADSHEET SYNC -->
+                    <div class="bg-white rounded-2xl border border-[#d1fae5] shadow-sm overflow-hidden">
+                        <div class="bg-gradient-to-r from-[#047857] to-[#10b981] px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-base flex items-center gap-2">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                                    <span>Koneksi Database Google Spreadsheet</span>
+                                </h3>
+                                <p class="text-xs text-emerald-50">Tarik data Live CSV dari kedua spreadsheet atau aktifkan Bridge 2-Arah Google Apps Script</p>
+                            </div>
+                            <button type="button" onclick="openAppsScriptModal()" class="px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold border border-white/30 transition shrink-0">
+                                Salin Kode Apps Script (Code.gs)
+                            </button>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl bg-[#ecfdf5]/60 border border-[#d1fae5] space-y-2.5">
+                                    <p class="text-xs font-extrabold text-[#064e3b] uppercase">Sheet 1: APLIKASI BMT (Setoran)</p>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Spreadsheet ID</label>
+                                        <input type="text" id="gsSetoranId" value="1_KrXnYi7hTb6tCmSLO-n67bM0dmU8REIKf7d4ZhCix8" class="w-full px-3 py-2 rounded-xl border border-[#d1fae5] bg-white text-xs font-mono">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Tab (default: SETORAN, alternatif: PEMASUKAN)</label>
+                                        <input type="text" id="gsSetoranTab" value="SETORAN" class="w-full px-3 py-2 rounded-xl border border-[#d1fae5] bg-white text-xs font-semibold">
+                                    </div>
+                                    <button type="button" onclick="pullSetoranFromSheets()" class="w-full py-2.5 rounded-xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs font-bold transition">
+                                        Tarik Data Setoran dari Google Sheets (Live CSV)
+                                    </button>
+                                </div>
+                                <div class="p-4 rounded-xl bg-[#ecfdf5]/60 border border-[#d1fae5] space-y-2.5">
+                                    <p class="text-xs font-extrabold text-[#064e3b] uppercase">Sheet 2: KEUANGAN BMT (Pembiayaan)</p>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Spreadsheet ID</label>
+                                        <input type="text" id="gsPembiayaanId" value="16eMvNAHkUosbJ-RKA4_XctufaGEU184J-MiwnbVgcag" class="w-full px-3 py-2 rounded-xl border border-[#d1fae5] bg-white text-xs font-mono">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Tab Pembiayaan</label>
+                                        <input type="text" id="gsPembiayaanTab" value="DATA PEMBIAYAAN" class="w-full px-3 py-2 rounded-xl border border-[#d1fae5] bg-white text-xs font-semibold">
+                                    </div>
+                                    <button type="button" onclick="pullPembiayaanFromSheets()" class="w-full py-2.5 rounded-xl bg-[#064e3b] hover:bg-[#022c22] text-white text-xs font-bold transition">
+                                        Tarik Data Pembiayaan dari Google Sheets
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Fallback Import CSV / Paste -->
+                            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="text-xs text-amber-900">
+                                    <p class="font-bold">Punya baris baru Setoran Nov–Des 2026 di Excel / Google Sheets?</p>
+                                    <p class="text-[11px] text-amber-800/90 mt-0.5">Copy-paste langsung atau upload CSV tanpa perlu membuka akses publik spreadsheet.</p>
+                                </div>
+                                <button type="button" onclick="openImportCsvModal()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0 transition">
+                                    Import CSV / Paste Spreadsheet
+                                </button>
+                            </div>
+
+                            <!-- Bridge 2-Arah Google Apps Script -->
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h4 class="text-xs font-extrabold text-[#064e3b]">Bridge 2-Arah Google Apps Script Web App (Opsional)</h4>
+                                        <p class="text-[11px] text-slate-500">Kirim otomatis setiap transaksi Pembiayaan/Setoran baru langsung ke Google Spreadsheet</p>
+                                    </div>
+                                    <label class="flex items-center gap-2 text-xs font-bold text-[#064e3b] cursor-pointer">
+                                        <input type="checkbox" id="gasAutoSend" onchange="saveSheetsConfig()" class="w-4 h-4 rounded border-emerald-300 text-emerald-600 focus:ring-emerald-500">
+                                        <span>Auto-Kirim ke Sheet</span>
+                                    </label>
+                                </div>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="url" id="gasWebAppUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" onchange="saveSheetsConfig()" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono">
+                                    <button type="button" onclick="testAppsScriptConnection()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shrink-0">Tes Koneksi</button>
+                                </div>
+                            </div>
+
+                            <div id="gsSyncLog" class="hidden p-3.5 rounded-xl border text-xs font-mono leading-relaxed"></div>
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <!-- GitHub Config -->
                         <div class="lg:col-span-2 bg-white rounded-2xl border border-[#d1fae5] shadow-sm overflow-hidden h-fit">
@@ -725,63 +657,8 @@
                                     <div class="relative">
                                         <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-sm">
                                         <button type="button" onclick="togglePasswordVisibility('ghToken', 'ghEyeSvg')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-700 p-1">
-                                            <svg id="ghEyeSvg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div class="flex flex-wrap gap-2.5 pt-2">
-                                    <button onclick="saveGitHubConfig(false)" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">Simpan Konfigurasi</button>
-                                    <button onclick="saveGitHubConfig(true)" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold transition">Tes Koneksi</button>
-                                    <button onclick="pushToGitHub()" class="px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs font-bold transition">Push ke GitHub</button>
-                                    <button onclick="pullFromGitHub()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">Pull dari GitHub</button>
-                                </div>
-
-                                <div id="ghMetaInfo" class="p-3 rounded-xl bg-emerald-50/70 border border-[#d1fae5] text-[11px] text-emerald-900 flex flex-wrap justify-between gap-2">
-                                    <span>SHA Terakhir: <strong id="ghLastSha" class="font-mono">-</strong></span>
-                                    <span>Sinkron Terakhir: <strong id="ghLastSync">-</strong></span>
-                                </div>
-                                <div id="ghSyncLog" class="hidden p-3.5 rounded-xl border text-xs font-mono leading-relaxed"></div>
-                            </div>
-                        </div>
-
-                        <!-- Right Column: Change Password, Shortcut, Export/Import -->
-                        <div class="space-y-5">
-                            <!-- Shortcut Manajemen Akun -->
-                            <button onclick="switchTab('accounts')" class="w-full text-left bg-gradient-to-br from-[#064e3b] to-[#047857] text-white rounded-2xl p-5 shadow-sm hover:shadow-md transition flex items-center justify-between">
-                                <div>
-                                    <p class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Shortcut</p>
-                                    <h4 class="text-base font-extrabold mt-0.5">Kelola Manajemen Akun</h4>
-                                    <p class="text-[11px] text-emerald-100 mt-0.5">Tambah, edit, hapus akun & atur role</p>
-                                </div>
-                                <svg class="w-6 h-6 text-emerald-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                            </button>
-
-                            <!-- Ganti Password Saya -->
-                            <div class="bg-white rounded-2xl border border-[#d1fae5] shadow-sm p-5 space-y-3">
-                                <div>
-                                    <h3 class="text-sm font-bold text-[#064e3b]">Ganti Password Saya</h3>
-                                    <p class="text-[11px] text-slate-500">Perbarui password untuk akun yang sedang login</p>
-                                </div>
-                                <form onsubmit="handleChangeMyPassword(event)" class="space-y-2.5">
-                                    <input type="password" id="myOldPassword" required placeholder="Password Lama" class="w-full px-3 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs">
-                                    <input type="password" id="myNewPassword" required minlength="6" placeholder="Password Baru (min. 6 karakter)" class="w-full px-3 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs">
-                                    <input type="password" id="myConfirmPassword" required minlength="6" placeholder="Konfirmasi Password Baru" class="w-full px-3 py-2 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/40 text-xs">
-                                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#064e3b] hover:bg-[#022c22] text-white text-xs font-bold transition">Simpan Password Baru</button>
-                                </form>
-                            </div>
-
-                            <!-- Backup & Export -->
-                            <div class="bg-white rounded-2xl border border-[#d1fae5] shadow-sm p-5 space-y-2.5">
-                                <h3 class="text-sm font-bold text-[#064e3b] mb-2">Backup & Export Data</h3>
-                                <button onclick="exportCSV('pembiayaan')" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/60 hover:bg-emerald-100 text-[#064e3b] text-xs font-bold text-left flex justify-between"><span>Export Pembiayaan (CSV)</span><span>↓</span></button>
-                                <button onclick="exportCSV('setoran')" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/60 hover:bg-emerald-100 text-[#064e3b] text-xs font-bold text-left flex justify-between"><span>Export Setoran (CSV)</span><span>↓</span></button>
-                                <button onclick="exportJSON()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/60 hover:bg-emerald-100 text-[#064e3b] text-xs font-bold text-left flex justify-between"><span>Backup Lengkap (JSON)</span><span>↓</span></button>
-                                <label class="w-full px-3.5 py-2.5 rounded-xl border border-dashed border-emerald-400 bg-white hover:bg-[#ecfdf5] text-[#064e3b] text-xs font-bold flex justify-between cursor-pointer">
-                                    <span>Import Backup (JSON)</span><span>↑</span>
-                                    <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
-                                </label>
-                                <div class="pt-2 border-t border-emerald-100">
+                                <div class="pt-2 border-t border-emerald-100 space-y-2">
+                                    <button type="button" onclick="mergeLatestInitialData()" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">Gabungkan Data Awal Terbaru</button>
                                     <button id="btnResetData" onclick="openResetDataModal()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">Reset Data Awal Spreadsheet</button>
                                 </div>
                             </div>
@@ -795,6 +672,61 @@
     <!-- ========================================== -->
     <!-- MODALS                                     -->
     <!-- ========================================== -->
+
+    <!-- Modal: Import CSV / Paste Setoran dari Spreadsheet -->
+    <div id="importCsvModal" class="no-print fixed inset-0 z-[92] hidden items-center justify-center bg-emerald-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-[#d1fae5] overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-gradient-to-r from-[#064e3b] to-[#047857] px-5 py-4 text-white flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-bold text-base">Import CSV / Paste Setoran dari Spreadsheet</h3>
+                    <p class="text-[11px] text-emerald-200">Mendukung TSV (copy-paste langsung dari Google Sheets/Excel) & CSV</p>
+                </div>
+                <button onclick="closeModal('importCsvModal')" class="text-emerald-200 hover:text-white">&times;</button>
+            </div>
+            <div class="p-5 space-y-4 overflow-y-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="px-3.5 py-2 rounded-xl border border-dashed border-emerald-400 bg-[#ecfdf5] hover:bg-emerald-100 text-[#064e3b] text-xs font-bold cursor-pointer">
+                        <span>Pilih File .CSV / .TSV</span>
+                        <input type="file" accept=".csv,.tsv,.txt" onchange="handleImportCsvFile(event)" class="hidden">
+                    </label>
+                    <span class="text-[11px] text-slate-500">Format: <code>Tanggal | Nama | Nominal</code> (atau ada kolom Bulan)</span>
+                </div>
+                <textarea id="importCsvText" rows="6" oninput="previewImportCsv()" placeholder="Contoh paste dari Google Sheets / Excel:&#10;15/11/2026	SHIDIK HABIE	Rp 1.084.000&#10;2026-12-05	KHUSNUL	1084000" class="w-full p-3.5 rounded-xl border border-[#d1fae5] bg-[#ecfdf5]/30 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                <div id="importCsvPreview" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-[#d1fae5] text-xs space-y-2"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('importCsvModal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                    <button type="button" onclick="previewImportCsv()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Cek Preview</button>
+                    <button type="button" id="btnConfirmImportCsv" onclick="confirmImportCsv()" disabled class="px-5 py-2 rounded-xl bg-[#047857] hover:bg-[#064e3b] disabled:bg-slate-300 text-white text-xs font-bold">Simpan Baris Baru</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Kode Google Apps Script (Code.gs) -->
+    <div id="appsScriptModal" class="no-print fixed inset-0 z-[92] hidden items-center justify-center bg-emerald-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-[#d1fae5] overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-gradient-to-r from-[#064e3b] to-[#047857] px-5 py-4 text-white flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-bold text-base">Kode Google Apps Script (Code.gs)</h3>
+                    <p class="text-[11px] text-emerald-200">Tempel di Extensions &gt; Apps Script pada Spreadsheet Anda</p>
+                </div>
+                <button onclick="closeModal('appsScriptModal')" class="text-emerald-200 hover:text-white">&times;</button>
+            </div>
+            <div class="p-5 space-y-3 overflow-y-auto">
+                <ol class="text-xs text-slate-600 list-decimal list-inside space-y-1">
+                    <li>Buka Google Spreadsheet Anda, lalu klik menu <strong>Extensions &gt; Apps Script</strong>.</li>
+                    <li>Hapus kode lama, lalu tempel kode di bawah ini dan klik <strong>Save</strong>.</li>
+                    <li>Klik <strong>Deploy &gt; New deployment &gt; Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).</li>
+                    <li>Salin URL <code>/exec</code> yang muncul ke kolom <strong>Bridge 2-Arah Google Apps Script Web App URL</strong>.</li>
+                </ol>
+                <textarea id="appsScriptCodeArea" readonly rows="13" class="w-full p-3.5 rounded-xl bg-slate-900 text-emerald-300 text-[11px] font-mono leading-relaxed"></textarea>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('appsScriptModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
+                    <button type="button" onclick="copyAppsScriptCode()" class="px-5 py-2 rounded-xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs font-bold">Salin Kode Code.gs</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Modal: Tambah / Edit Akun -->
     <div id="accountModal" class="no-print fixed inset-0 z-[90] hidden items-center justify-center bg-emerald-950/60 backdrop-blur-sm p-4">
@@ -1063,6 +995,7 @@
 
         const STATE_KEY = 'bmt_marota_state_v2';
         const GH_KEY = 'bmt_marota_gh_v2';
+        const GS_KEY = 'bmt_marota_gs_v1';
         const SESSION_KEY = 'bmt_marota_session_v2';
         const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 
@@ -1193,6 +1126,15 @@
         let state = null;
         let currentUser = null;
         let ghConfig = { owner:'', repo:'', branch:'main', path:'bmt-data.json', token:'', lastSha:'', lastSync:'', connected:false };
+        let gsConfig = {
+            setoranId: '1_KrXnYi7hTb6tCmSLO-n67bM0dmU8REIKf7d4ZhCix8',
+            setoranTab: 'SETORAN',
+            pembiayaanId: '16eMvNAHkUosbJ-RKA4_XctufaGEU184J-MiwnbVgcag',
+            pembiayaanTab: 'DATA PEMBIAYAAN',
+            gasUrl: '',
+            gasAutoSend: false
+        };
+        let pendingImportRows = [];
         let cashflowChartInstance = null;
         let statusChartInstance = null;
         let confirmCallback = null;
@@ -1219,6 +1161,10 @@
             try {
                 const rawGh = safeStorage.get(GH_KEY);
                 if (rawGh) ghConfig = { ...ghConfig, ...JSON.parse(rawGh) };
+            } catch (e) {}
+            try {
+                const rawGs = safeStorage.get(GS_KEY);
+                if (rawGs) gsConfig = { ...gsConfig, ...JSON.parse(rawGs) };
             } catch (e) {}
         }
 
@@ -1422,7 +1368,7 @@
             setoran: ['Setoran & Kwitansi', 'Catat angsuran nasabah & cetak kwitansi digital resmi'],
             simpanan: ['Simpanan & Pengeluaran', '87 Simpanan Pokok, Simpanan Berjangka, & Pengeluaran Non-Pembiayaan'],
             accounts: ['Manajemen Akun', 'Tambah, edit, hapus akun & kelola hak akses (Admin/Bendahara/Viewer)'],
-            github: ['GitHub & Pengaturan', 'Sinkronisasi GitHub REST API, backup JSON/CSV, & ganti password']
+            github: ['Sinkronisasi & Pengaturan', 'Google Sheets Live Sync, GitHub REST API, backup JSON/CSV, & ganti password']
         };
         function switchTab(tab) {
             Object.keys(META).forEach(k => {
@@ -1449,9 +1395,18 @@
             if (tab === 'accounts') renderAccounts();
             if (tab === 'github') renderGitHubForm();
         }
-        function toggleMobileMenu(show) {
-            document.getElementById('sidebar').classList.toggle('-translate-x-full', !show);
-            document.getElementById('mobileBackdrop').classList.toggle('hidden', !show);
+        function updateDataStatusBadges() {
+            const count = (state && Array.isArray(state.setoran)) ? state.setoran.length : 0;
+            let latest = '-';
+            if (count > 0) {
+                const sorted = [...state.setoran].sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
+                latest = sorted[0]?.tanggal || '-';
+            }
+            const source = (ghConfig.connected && ghConfig.repo) ? `GitHub` : 'DB Lokal';
+            const side = document.getElementById('sidebarDbStatus');
+            const head = document.getElementById('headerDataStatusText');
+            if (side) side.textContent = `${source} · ${count} setoran (s.d. ${latest})`;
+            if (head) head.textContent = `${source} · Terakhir: ${latest} · ${count} trx`;
         }
 
         // 7. DASHBOARD
@@ -1616,7 +1571,13 @@
                 const nextId = 'PMB-' + String(state.pembiayaan.length + 1).padStart(3, '0');
                 state.pembiayaan.unshift({ id: nextId, ...payload });
                 showToast(`Pembiayaan ${payload.nama} berhasil didaftarkan.`, 'success');
+                sendToAppsScript('pembiayaan', { id: nextId, ...payload });
             }
+            saveState(true);
+            closeModal('pembiayaanModal');
+            renderPembiayaan();
+            updateDataStatusBadges();
+        }
             saveState(true);
             closeModal('pembiayaanModal');
             renderPembiayaan();
@@ -1722,13 +1683,16 @@
             const nominal = Number(document.getElementById('strNominal').value);
             const bulan = monthFromDate(tanggal);
             const keterangan = (document.getElementById('strKeterangan').value || `SETORAN PEMBIAYAAN ${nama} BULAN ${bulan.toUpperCase()}`).trim();
-            state.setoran.push({ id: 'STR-' + String(state.setoran.length + 1).padStart(3, '0'), tanggal, bulan, nama, nominal, keterangan });
+            const newRec = { id: 'STR-' + String(state.setoran.length + 1).padStart(3, '0'), tanggal, bulan, nama, nominal, keterangan };
+            state.setoran.push(newRec);
             saveState(true);
+            sendToAppsScript('setoran', newRec);
             e.target.reset();
             document.getElementById('strTanggal').value = new Date().toISOString().split('T')[0];
             document.getElementById('selectedNasabahInfo').classList.add('hidden');
             populateNasabahDropdown();
             renderSetoran();
+            updateDataStatusBadges();
             showToast(`Setoran ${nama} (${formatRp(nominal)}) berhasil dicatat.`, 'success');
         }
         function deleteSetoran(id) {
@@ -1739,6 +1703,7 @@
                 state.setoran = state.setoran.filter(x => x.id !== id);
                 saveState(true);
                 renderSetoran();
+                updateDataStatusBadges();
                 showToast('Setoran berhasil dihapus.', 'info');
             });
         }
@@ -1749,11 +1714,36 @@
             tbody.innerHTML = '';
             const admin = isAdmin();
 
-            const list = [...state.setoran].reverse().filter(s =>
+            // Render badge jumlah transaksi per bulan (Jan–Des)
+            const badgeBox = document.getElementById('setoranMonthBadges');
+            if (badgeBox) {
+                badgeBox.innerHTML = '';
+                MONTHS.forEach(mo => {
+                    const cnt = state.setoran.filter(s => (s.bulan || '').toLowerCase() === mo.toLowerCase()).length;
+                    const active = bln.toLowerCase() === mo.toLowerCase();
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => {
+                        document.getElementById('filterBulanSetoran').value = active ? 'ALL' : mo;
+                        renderSetoran();
+                    };
+                    btn.className = `px-2 py-1 rounded-lg text-[10px] font-bold border transition ${
+                        active ? 'bg-[#064e3b] text-white border-[#064e3b]'
+                        : (cnt > 0 ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100' : 'bg-slate-50 text-slate-400 border-slate-200')
+                    }`;
+                    btn.textContent = `${mo.slice(0,3)}: ${cnt}`;
+                    badgeBox.appendChild(btn);
+                });
+            }
+
+            // Sort kronologis terbaru di atas
+            const sortedAll = [...state.setoran].sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (b.id || '').localeCompare(a.id || ''));
+            const list = sortedAll.filter(s =>
                 (s.nama.toLowerCase().includes(q) || s.id.toLowerCase().includes(q)) && (bln === 'ALL' || s.bulan.toLowerCase() === bln.toLowerCase())
             );
             const total = list.reduce((a, b) => a + Number(b.nominal || 0), 0);
             document.getElementById('setoranCountSubtitle').textContent = `Menampilkan ${list.length} transaksi • Total: ${formatRp(total)}`;
+            updateDataStatusBadges();
 
             if (!list.length) {
                 tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Tidak ada riwayat setoran.</td></tr>`;
@@ -1850,252 +1840,253 @@
             });
         }
         function openAnggotaModal() { openModal('anggotaModal'); }
-        function handleAddAnggota(e) {
-            e.preventDefault();
-            if (!canEditData()) return;
-            state.anggotaPokok.push({
-                id: 'AGT-' + String(state.anggotaPokok.length + 1).padStart(3, '0'),
-                tanggal: document.getElementById('agtTanggal').value.trim(),
-                nama: document.getElementById('agtNama').value.trim(),
-                domisili: document.getElementById('agtDomisili').value.trim().toUpperCase(),
-                nominal: Number(document.getElementById('agtNominal').value)
+        // 12. GOOGLE SHEETS SYNC, CSV/TSV PARSER, GITHUB REST API & EXPORT/IMPORT
+        function saveSheetsConfig() {
+            gsConfig.setoranId = (document.getElementById('gsSetoranId')?.value || '').trim();
+            gsConfig.setoranTab = (document.getElementById('gsSetoranTab')?.value || 'SETORAN').trim();
+            gsConfig.pembiayaanId = (document.getElementById('gsPembiayaanId')?.value || '').trim();
+            gsConfig.pembiayaanTab = (document.getElementById('gsPembiayaanTab')?.value || 'DATA PEMBIAYAAN').trim();
+            gsConfig.gasUrl = (document.getElementById('gasWebAppUrl')?.value || '').trim();
+            gsConfig.gasAutoSend = Boolean(document.getElementById('gasAutoSend')?.checked);
+            safeStorage.set(GS_KEY, JSON.stringify(gsConfig));
+        }
+        function setGsLog(msg, isError = false) {
+            const el = document.getElementById('gsSyncLog');
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.className = `p-3.5 rounded-xl border text-xs font-mono leading-relaxed ${isError ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-800'}`;
+            el.textContent = `[${new Date().toLocaleTimeString('id-ID')}] ${msg}`;
+        }
+        function parseRupiahNumber(raw) {
+            if (!raw) return 0;
+            let s = String(raw).replace(/rp\.?/gi, '').replace(/\s+/g, '').trim();
+            if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+            else s = s.replace(/[.,]/g, '');
+            const val = Number(s);
+            return Number.isFinite(val) ? Math.round(val) : 0;
+        }
+        function parseIndoDate(raw) {
+            if (!raw) return '';
+            const s = String(raw).trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+            const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (dmy) return `${dmy[3]}-${String(dmy[2]).padStart(2,'0')}-${String(dmy[1]).padStart(2,'0')}`;
+            const map = { januari:'01',jan:'01',februari:'02',feb:'02',maret:'03',mar:'03',april:'04',apr:'04',mei:'05',juni:'06',jun:'06',juli:'07',jul:'07',agustus:'08',agu:'08',ags:'08',september:'09',sep:'09',oktober:'10',okt:'10',november:'11',nov:'11',desember:'12',des:'12' };
+            const txt = s.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+            if (txt && map[txt[2]]) return `${txt[3]}-${map[txt[2]]}-${String(txt[1]).padStart(2,'0')}`;
+            return '';
+        }
+        function parseCsvLine(line, delimiter = ',') {
+            const out = []; let cur = ''; let inQ = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') { if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+                else if (ch === delimiter && !inQ) { out.push(cur.trim()); cur = ''; }
+                else cur += ch;
+            }
+            out.push(cur.trim());
+            return out;
+        }
+        function parseSetoranRowsFromText(text) {
+            const lines = (text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const rows = [];
+            lines.forEach(line => {
+                const delim = line.includes('\t') ? '\t' : (line.includes(';') ? ';' : ',');
+                const cols = parseCsvLine(line, delim);
+                if (cols.length < 3) return;
+                let tanggal = '', nama = '', nominal = 0;
+                for (const c of cols) {
+                    if (!tanggal) { const d = parseIndoDate(c); if (d) { tanggal = d; continue; } }
+                    const upper = c.toUpperCase();
+                    if (MONTHS.some(m => m.toUpperCase() === upper)) continue;
+                    const maybeNum = parseRupiahNumber(c);
+                    if (maybeNum >= 1000 && !/[a-zA-Z]{3,}/.test(c.replace(/rp/gi,''))) {
+                        if (!nominal) nominal = maybeNum;
+                        continue;
+                    }
+                    if (!nama && c.length >= 2 && !/^\d+$/.test(c) && !/^(no|tanggal|nama|nominal|bulan)$/i.test(c)) {
+                        nama = c.toUpperCase();
+                    }
+                }
+                if (tanggal && nama && nominal > 0) {
+                    const bulan = monthFromDate(tanggal);
+                    rows.push({ tanggal, bulan, nama, nominal, keterangan: `SETORAN PEMBIAYAAN ${nama} BULAN ${bulan.toUpperCase()}` });
+                }
             });
-            saveState(true); e.target.reset(); closeModal('anggotaModal'); renderSimpanan();
-            showToast('Anggota simpanan pokok berhasil ditambahkan.', 'success');
+            return rows;
         }
-        function openBerjangkaModal() { openModal('berjangkaModal'); }
-        function handleAddBerjangka(e) {
-            e.preventDefault();
-            if (!canEditData()) return;
-            const nom = Number(document.getElementById('sbNominal').value);
-            state.simpananBerjangka.push({
-                id: 'SB-' + String(state.simpananBerjangka.length + 1).padStart(3, '0'),
-                tanggal: document.getElementById('sbTanggal').value.trim() || '-',
-                nama: document.getElementById('sbNama').value.trim(),
-                nominal: nom,
-                unit: Math.max(1, Math.round(nom / 500000))
+        // Smart occurrence-based anti-duplicate merge (preserves legitimate same-day same-amount payments)
+        function mergeSetoranRows(existing, incoming) {
+            const keyCount = {};
+            const existingKeys = new Set();
+            existing.forEach(r => {
+                const base = `${r.tanggal}|${(r.nama||'').trim().toUpperCase()}|${Math.round(Number(r.nominal||0))}`;
+                keyCount[base] = (keyCount[base] || 0) + 1;
+                existingKeys.add(`${base}|#${keyCount[base]}`);
             });
-            saveState(true); e.target.reset(); closeModal('berjangkaModal'); renderSimpanan();
-            showToast('Simpanan berjangka berhasil ditambahkan.', 'success');
-        }
-        function openPengeluaranModal() {
-            document.getElementById('pngTanggal').value = new Date().toISOString().split('T')[0];
-            openModal('pengeluaranModal');
-        }
-        function handleAddPengeluaran(e) {
-            e.preventDefault();
-            if (!canEditData()) return;
-            state.pengeluaran.push({
-                id: 'PNG-' + String(state.pengeluaran.length + 1).padStart(3, '0'),
-                tanggal: document.getElementById('pngTanggal').value,
-                keterangan: document.getElementById('pngKeterangan').value.trim().toUpperCase(),
-                nominal: Number(document.getElementById('pngNominal').value)
+            const incCount = {};
+            const added = [];
+            incoming.forEach(r => {
+                const base = `${r.tanggal}|${(r.nama||'').trim().toUpperCase()}|${Math.round(Number(r.nominal||0))}`;
+                incCount[base] = (incCount[base] || 0) + 1;
+                const occKey = `${base}|#${incCount[base]}`;
+                if (!existingKeys.has(occKey)) {
+                    existingKeys.add(occKey);
+                    added.push(r);
+                }
             });
-            saveState(true); e.target.reset(); closeModal('pengeluaranModal'); renderSimpanan();
-            showToast('Pengeluaran berhasil dicatat.', 'success');
+            return added;
         }
-
-        // 11. MANAJEMEN AKUN (CRUD LENGKAP + ANTI-LOCKOUT)
-        const ROLE_DESCRIPTIONS = {
-            Admin: 'Akses penuh: kelola seluruh transaksi, Manajemen Akun, GitHub Sync, & Reset Data.',
-            Bendahara: 'Dapat input/edit Pembiayaan, Setoran, Simpanan, Pengeluaran, & cetak kwitansi (tidak dapat mengubah akun lain / Reset Data).',
-            Viewer: 'Mode lihat saja (read-only): melihat Dashboard, data transaksi, rekap laporan, & cetak kwitansi.'
-        };
-        function updateRoleDescription() {
-            const role = document.getElementById('accRole').value;
-            document.getElementById('accRoleDesc').textContent = ROLE_DESCRIPTIONS[role] || '';
+        async function pullSetoranFromSheets() {
+            saveSheetsConfig();
+            const url = `https://docs.google.com/spreadsheets/d/${gsConfig.setoranId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(gsConfig.setoranTab)}`;
+            setGsLog(`Menarik data dari ${gsConfig.setoranTab}...`);
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const csv = await res.text();
+                const parsed = parseSetoranRowsFromText(csv);
+                if (!parsed.length) throw new Error('Tidak ada baris setoran valid yang terbaca.');
+                const added = mergeSetoranRows(state.setoran, parsed);
+                added.forEach(r => {
+                    state.setoran.push({ id: 'STR-' + String(state.setoran.length + 1).padStart(3,'0'), ...r });
+                });
+                saveState(true);
+                renderSetoran(); updateDataStatusBadges();
+                setGsLog(`Sukses Live CSV: ${parsed.length} baris dibaca, ${added.length} transaksi baru ditambahkan.`);
+                showToast(`${added.length} setoran baru berhasil ditarik dari Google Sheets!`, 'success');
+            } catch (err) {
+                setGsLog(`Gagal tarik Live CSV (${err.message}). Pastikan akses Google Sheet diubah ke "Anyone with the link can view", atau gunakan tombol "Import CSV / Paste Spreadsheet".`, true);
+                showToast('Gagal tarik Google Sheets. Cek izin akses atau gunakan Import CSV.', 'error');
+            }
         }
-        function renderAccounts() {
-            const accs = state.accounts || [];
-            document.getElementById('accKpiTotal').textContent = accs.length;
-            document.getElementById('accKpiActive').textContent = accs.filter(a => a.status === 'Aktif').length;
-            document.getElementById('accKpiAdmin').textContent = accs.filter(a => a.role === 'Admin').length;
-            document.getElementById('accKpiStaff').textContent = accs.filter(a => a.role !== 'Admin').length;
-
-            const q = (document.getElementById('searchAccounts').value || '').toLowerCase();
-            const fRole = document.getElementById('filterAccountRole').value;
-            const fStat = document.getElementById('filterAccountStatus').value;
-            const tbody = document.getElementById('accountsTableBody');
-            tbody.innerHTML = '';
-
-            const admin = isAdmin();
-            const list = accs.filter(a =>
-                (a.name.toLowerCase().includes(q) || a.username.toLowerCase().includes(q)) &&
-                (fRole === 'ALL' || a.role === fRole) &&
-                (fStat === 'ALL' || a.status === fStat)
-            );
-            if (!list.length) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">Tidak ada akun yang sesuai filter.</td></tr>`;
+        async function pullPembiayaanFromSheets() {
+            saveSheetsConfig();
+            const url = `https://docs.google.com/spreadsheets/d/${gsConfig.pembiayaanId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(gsConfig.pembiayaanTab)}`;
+            setGsLog(`Menarik data dari ${gsConfig.pembiayaanTab}...`);
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const csv = await res.text();
+                setGsLog(`Berhasil terhubung ke ${gsConfig.pembiayaanTab} (${csv.split(/\r?\n/).length} baris terbaca).`);
+                showToast('Koneksi Sheet Pembiayaan berhasil!', 'success');
+            } catch (err) {
+                setGsLog(`Gagal tarik Sheet Pembiayaan (${err.message}). Pastikan Sheet sudah di-share "Anyone with the link can view".`, true);
+                showToast('Gagal tarik Sheet Pembiayaan.', 'error');
+            }
+        }
+        function openImportCsvModal() {
+            pendingImportRows = [];
+            document.getElementById('importCsvText').value = '';
+            document.getElementById('importCsvPreview').classList.add('hidden');
+            document.getElementById('btnConfirmImportCsv').disabled = true;
+            openModal('importCsvModal');
+        }
+        function handleImportCsvFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = ev => { document.getElementById('importCsvText').value = ev.target.result; previewImportCsv(); };
+            r.readAsText(file); e.target.value = '';
+        }
+        function previewImportCsv() {
+            const raw = document.getElementById('importCsvText').value;
+            const parsed = parseSetoranRowsFromText(raw);
+            const newRows = mergeSetoranRows(state.setoran, parsed);
+            pendingImportRows = newRows;
+            const box = document.getElementById('importCsvPreview');
+            box.classList.remove('hidden');
+            if (!parsed.length) {
+                box.innerHTML = `<span class="text-rose-700 font-semibold">Belum ada baris valid terdeteksi. Pastikan tiap baris berisi Tanggal, Nama, dan Nominal.</span>`;
+                document.getElementById('btnConfirmImportCsv').disabled = true;
                 return;
             }
-
-            list.forEach(a => {
-                const isSelf = currentUser && currentUser.id === a.id;
-                const avatarBg = a.role === 'Admin' ? 'bg-[#064e3b] text-white' : (a.role === 'Bendahara' ? 'bg-amber-500 text-white' : 'bg-slate-500 text-white');
-                const roleBadge = a.role === 'Admin'
-                    ? 'bg-emerald-900 text-white'
-                    : (a.role === 'Bendahara' ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-700 border border-slate-200');
-                const statusBadge = a.status === 'Aktif'
-                    ? 'bg-emerald-100 text-emerald-800'
-                    : 'bg-rose-100 text-rose-700';
-
-                tbody.innerHTML += `<tr class="hover:bg-[#ecfdf5]/50">
-                    <td class="py-3.5 px-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full ${avatarBg} font-bold text-xs flex items-center justify-center shrink-0">${(a.name || 'U').charAt(0).toUpperCase()}</div>
-                            <div>
-                                <div class="font-bold text-[#064e3b] flex items-center gap-1.5">
-                                    <span>${a.name}</span>
-                                    ${isSelf ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">Anda</span>` : ''}
-                                </div>
-                                <div class="text-[10px] text-slate-400">Dibuat: ${a.createdAt || '-'}</div>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="py-3.5 px-4 font-mono text-xs font-semibold text-slate-700">@${a.username}</td>
-                    <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${roleBadge}">${a.role}</span></td>
-                    <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${statusBadge}">${a.status}</span></td>
-                    <td class="py-3.5 px-4 text-xs text-slate-500">${a.lastLogin || '-'}</td>
-                    <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                        ${admin ? `<div class="flex items-center justify-center gap-1.5">
-                            <button onclick="openAccountModal('${a.id}')" title="Edit Akun" class="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                            </button>
-                            <button onclick="confirmDeleteAccount('${a.id}')" ${isSelf ? 'disabled title="Tidak dapat menghapus akun yang sedang login"' : 'title="Hapus Akun"'} class="p-2 rounded-lg transition ${isSelf ? 'bg-slate-100 text-slate-300 cursor-not-allowed' : 'bg-rose-50 hover:bg-rose-100 text-rose-700'}">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-                            </button>
-                        </div>` : `<span class="text-[11px] text-slate-400">Hanya Admin</span>`}
-                    </td>
-                </tr>`;
+            const totNew = newRows.reduce((s, r) => s + r.nominal, 0);
+            box.innerHTML = `<div class="font-bold text-[#064e3b]">Terdeteksi ${parsed.length} baris valid · <span class="text-emerald-700">${newRows.length} baris BARU</span> siap ditambahkan (${formatRp(totNew)}).</div>
+                <div class="max-h-32 overflow-y-auto divide-y divide-emerald-100 text-[11px]">${newRows.slice(0,8).map(r => `<div class="py-1 flex justify-between"><span>${r.tanggal} · <strong>${r.nama}</strong></span><span class="font-bold text-emerald-700">${formatRp(r.nominal)}</span></div>`).join('')}${newRows.length > 8 ? `<div class="py-1 text-slate-500">...dan ${newRows.length - 8} baris lainnya.</div>` : ''}</div>`;
+            document.getElementById('btnConfirmImportCsv').disabled = newRows.length === 0;
+        }
+        function confirmImportCsv() {
+            if (!pendingImportRows.length) return;
+            pendingImportRows.forEach(r => {
+                state.setoran.push({ id: 'STR-' + String(state.setoran.length + 1).padStart(3,'0'), ...r });
             });
-        }
-        function openAccountModal(editId = null) {
-            if (!isAdmin()) { showToast('Hanya Admin yang dapat mengelola akun.', 'error'); return; }
-            document.getElementById('accountForm').reset();
-            document.getElementById('accEditId').value = editId || '';
-            if (editId) {
-                const a = state.accounts.find(x => x.id === editId);
-                if (!a) return;
-                document.getElementById('accountModalTitle').textContent = 'Edit Akun Pengguna';
-                document.getElementById('accName').value = a.name;
-                document.getElementById('accUsername').value = a.username;
-                document.getElementById('accRole').value = a.role;
-                document.getElementById('accStatus').value = a.status;
-                document.getElementById('accPasswordLabel').textContent = 'Password Baru (kosongkan jika tidak mengganti)';
-                document.getElementById('accPassword').required = false;
-                document.getElementById('accPasswordConfirm').required = false;
-            } else {
-                document.getElementById('accountModalTitle').textContent = 'Tambah Akun Baru';
-                document.getElementById('accRole').value = 'Bendahara';
-                document.getElementById('accStatus').value = 'Aktif';
-                document.getElementById('accPasswordLabel').textContent = 'Password *';
-                document.getElementById('accPassword').required = true;
-                document.getElementById('accPasswordConfirm').required = true;
-            }
-            updateRoleDescription();
-            openModal('accountModal');
-        }
-        function handleSaveAccount(e) {
-            e.preventDefault();
-            if (!isAdmin()) return;
-            const editId = document.getElementById('accEditId').value;
-            const name = document.getElementById('accName').value.trim();
-            const username = document.getElementById('accUsername').value.trim().toLowerCase().replace(/\s+/g, '');
-            const pass = document.getElementById('accPassword').value;
-            const passConfirm = document.getElementById('accPasswordConfirm').value;
-            const role = document.getElementById('accRole').value;
-            const status = document.getElementById('accStatus').value;
-
-            if (!name || !username) { showToast('Nama lengkap dan username wajib diisi.', 'error'); return; }
-
-            // Uniqueness check
-            const dup = state.accounts.find(a => a.username.toLowerCase() === username && a.id !== editId);
-            if (dup) { showToast(`Username "@${username}" sudah digunakan akun lain.`, 'error'); return; }
-
-            // Password validation
-            if (!editId || pass.length > 0 || passConfirm.length > 0) {
-                if (pass.length < 6) { showToast('Password minimal 6 karakter.', 'error'); return; }
-                if (pass !== passConfirm) { showToast('Konfirmasi password tidak cocok.', 'error'); return; }
-            }
-
-            if (editId) {
-                const target = state.accounts.find(a => a.id === editId);
-                if (!target) return;
-                // Anti-lockout: prevent demoting/deactivating the last active Admin
-                const activeAdmins = state.accounts.filter(a => a.role === 'Admin' && a.status === 'Aktif');
-                if (target.role === 'Admin' && target.status === 'Aktif' && activeAdmins.length <= 1 && (role !== 'Admin' || status !== 'Aktif')) {
-                    showToast('Tidak dapat menonaktifkan atau menurunkan role satu-satunya Admin yang aktif.', 'error');
-                    return;
-                }
-                target.name = name;
-                target.username = username;
-                target.role = role;
-                target.status = status;
-                if (pass.length > 0) target.password = pass;
-
-                // Real-time session sync if editing own profile
-                if (currentUser && currentUser.id === target.id) {
-                    currentUser = target;
-                    syncProfileUI();
-                }
-                showToast(`Akun @${username} berhasil diperbarui.`, 'success');
-            } else {
-                const newAcc = {
-                    id: 'ACC-' + String(Date.now()).slice(-5),
-                    name, username, password: pass, role, status,
-                    createdAt: new Date().toISOString().split('T')[0],
-                    lastLogin: '-'
-                };
-                state.accounts.push(newAcc);
-                showToast(`Akun @${username} (${role}) berhasil ditambahkan.`, 'success');
-            }
             saveState(true);
-            closeModal('accountModal');
-            renderAccounts();
+            closeModal('importCsvModal');
+            renderSetoran();
+            updateDataStatusBadges();
+            showToast(`${pendingImportRows.length} setoran baru berhasil diimpor!`, 'success');
+            pendingImportRows = [];
         }
-        function confirmDeleteAccount(id) {
-            if (!isAdmin()) return;
-            const target = state.accounts.find(a => a.id === id);
-            if (!target) return;
-            if (currentUser && currentUser.id === target.id) {
-                showToast('Tidak dapat menghapus akun yang sedang digunakan login.', 'error');
-                return;
-            }
-            const activeAdmins = state.accounts.filter(a => a.role === 'Admin' && a.status === 'Aktif');
-            if (target.role === 'Admin' && target.status === 'Aktif' && activeAdmins.length <= 1) {
-                showToast('Tidak dapat menghapus satu-satunya Admin yang aktif.', 'error');
-                return;
-            }
-            openConfirmModal(
-                'Hapus Akun?',
-                `Apakah Anda yakin ingin menghapus akun "${target.name}" (@${target.username}) secara permanen?`,
-                'Ya, Hapus Akun',
-                () => {
-                    state.accounts = state.accounts.filter(a => a.id !== id);
-                    saveState(true);
-                    renderAccounts();
-                    showToast(`Akun @${target.username} telah dihapus.`, 'info');
-                }
-            );
-        }
-        function handleChangeMyPassword(e) {
-            e.preventDefault();
-            if (!currentUser) return;
-            const oldP = document.getElementById('myOldPassword').value;
-            const newP = document.getElementById('myNewPassword').value;
-            const conP = document.getElementById('myConfirmPassword').value;
-            if (oldP !== currentUser.password) { showToast('Password lama tidak sesuai.', 'error'); return; }
-            if (newP.length < 6) { showToast('Password baru minimal 6 karakter.', 'error'); return; }
-            if (newP !== conP) { showToast('Konfirmasi password baru tidak cocok.', 'error'); return; }
-            const acc = state.accounts.find(a => a.id === currentUser.id);
-            if (acc) { acc.password = newP; currentUser = acc; }
+        function mergeLatestInitialData() {
+            const added = mergeSetoranRows(state.setoran, INITIAL_STATE.setoran);
+            added.forEach(r => {
+                state.setoran.push({ id: 'STR-' + String(state.setoran.length + 1).padStart(3,'0'), ...r });
+            });
             saveState(true);
-            e.target.reset();
-            showToast('Password akun Anda berhasil diperbarui!', 'success');
+            renderSetoran(); renderDashboard(); updateDataStatusBadges();
+            showToast(added.length > 0 ? `${added.length} data setoran awal terbaru (termasuk Nov 2026) digabungkan!` : 'Semua 45 data setoran awal sudah lengkap di aplikasi.', 'success');
         }
-
-        // 12. GITHUB REST API & EXPORT/IMPORT
+        function openAppsScriptModal() {
+            const code = `// Tempel di Google Spreadsheet > Extensions > Apps Script > Deploy as Web App
+function doGet(e) {
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', message: 'BMT Marota Bridge Aktif' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  var body = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (body.type === 'setoran') {
+    var sh = ss.getSheetByName('SETORAN') || ss.getSheets()[0];
+    sh.appendRow([body.data.tanggal, body.data.bulan.toUpperCase(), body.data.nama, body.data.nominal, body.data.keterangan]);
+  } else if (body.type === 'pembiayaan') {
+    var sh2 = ss.getSheetByName('DATA PEMBIAYAAN') || ss.getSheets()[0];
+    sh2.appendRow([body.data.tanggal, body.data.nama, body.data.wilayah, body.data.keperluan, body.data.nominal, body.data.tenor, body.data.lokasi]);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'saved' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+            document.getElementById('appsScriptCodeArea').value = code;
+            openModal('appsScriptModal');
+        }
+        function copyAppsScriptCode() {
+            const area = document.getElementById('appsScriptCodeArea');
+            area.select();
+            try { document.execCommand('copy'); showToast('Kode Code.gs berhasil disalin!', 'success'); }
+            catch (e) { showToast('Silakan blok & salin manual kode Code.gs.', 'info'); }
+        }
+        async function testAppsScriptConnection() {
+            saveSheetsConfig();
+            if (!gsConfig.gasUrl) { showToast('Masukkan URL Web App Google Apps Script terlebih dahulu.', 'error'); return; }
+            setGsLog('Menguji koneksi Bridge Google Apps Script...');
+            try {
+                const res = await fetch(gsConfig.gasUrl);
+                const txt = await res.text();
+                setGsLog(`Respon Bridge: ${txt}`);
+                showToast('Bridge Google Apps Script terhubung!', 'success');
+            } catch (err) {
+                setGsLog(`Gagal terhubung ke Apps Script: ${err.message}`, true);
+                showToast('Gagal tes koneksi Apps Script.', 'error');
+            }
+        }
+        async function sendToAppsScript(type, data) {
+            if (!gsConfig.gasAutoSend || !gsConfig.gasUrl) return;
+            try {
+                await fetch(gsConfig.gasUrl, {
+                    method: 'POST', mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type, data })
+                });
+            } catch (e) {}
+        }
         function renderGitHubForm() {
+            if (document.getElementById('gsSetoranId')) document.getElementById('gsSetoranId').value = gsConfig.setoranId;
+            if (document.getElementById('gsSetoranTab')) document.getElementById('gsSetoranTab').value = gsConfig.setoranTab;
+            if (document.getElementById('gsPembiayaanId')) document.getElementById('gsPembiayaanId').value = gsConfig.pembiayaanId;
+            if (document.getElementById('gsPembiayaanTab')) document.getElementById('gsPembiayaanTab').value = gsConfig.pembiayaanTab;
+            if (document.getElementById('gasWebAppUrl')) document.getElementById('gasWebAppUrl').value = gsConfig.gasUrl || '';
+            if (document.getElementById('gasAutoSend')) document.getElementById('gasAutoSend').checked = Boolean(gsConfig.gasAutoSend);
+
             document.getElementById('ghOwner').value = ghConfig.owner || '';
             document.getElementById('ghRepo').value = ghConfig.repo || '';
             document.getElementById('ghBranch').value = ghConfig.branch || 'main';
@@ -2297,6 +2288,7 @@
         // 13. BOOTSTRAP
         window.onload = function () {
             loadState();
+            updateDataStatusBadges();
             const today = new Date().toISOString().split('T')[0];
             const strTgl = document.getElementById('strTanggal');
             if (strTgl) strTgl.value = today;
