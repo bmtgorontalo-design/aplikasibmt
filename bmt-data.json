@@ -1,1251 +1,1198 @@
 {
-  "accounts": [
-    {
-      "id": "ACC-001",
-      "name": "Abdul Rasyid Zakaria",
-      "username": "admin",
-      "password": "bmtmarota2026",
-      "role": "Admin",
-      "status": "Aktif",
-      "createdAt": "2026-01-01",
-      "lastLogin": "25/12/26, 17.11"
-    }
-  ],
   "pembiayaan": [
     {
-      "id": "PMB-001",
+      "id": "pem-1",
       "tanggal": "2026-01-02",
-      "bulan": "Januari",
       "nama": "SHIDIK HABIE",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "GORONTALO",
-      "keperluan": "TIKET PESAWAT",
-      "nominal": 10000000,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "TIKET PESAWAT",
+      "pokok": 10000000,
       "tenor": 12,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-002",
+      "id": "pem-2",
       "tanggal": "2026-01-23",
-      "bulan": "Januari",
       "nama": "YAMAS SHADIKIN",
-      "wilayah": "KOTA GORONTALO",
-      "lokasi": "GORONTALO",
-      "keperluan": "KASUR",
-      "nominal": 2200000,
+      "kab": "KOTA GORONTALO",
+      "barang": "KASUR",
+      "pokok": 2200000,
       "tenor": 6,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-003",
+      "id": "pem-3",
       "tanggal": "2026-01-30",
-      "bulan": "Januari",
       "nama": "H. SUDARMONO",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "GORONTALO",
-      "keperluan": "TIKET PESAWAT",
-      "nominal": 10000000,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "TIKET PESAWAT",
+      "pokok": 10000000,
       "tenor": 1,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-004",
+      "id": "pem-4",
       "tanggal": "2026-02-04",
-      "bulan": "Februari",
       "nama": "ABDUL RASYID ZAKARIA",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "GORONTALO",
-      "keperluan": "TIKET KAPAL",
-      "nominal": 1500000,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "TIKET KAPAL",
+      "pokok": 1500000,
       "tenor": 5,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-005",
+      "id": "pem-5",
       "tanggal": "2026-02-07",
-      "bulan": "Februari",
       "nama": "ILHAM WAHYUDI",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "GORONTALO",
-      "keperluan": "ROMBONG PENTOL",
-      "nominal": 3000000,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "ROMBONG PENTOL",
+      "pokok": 3000000,
       "tenor": 10,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-006",
+      "id": "pem-6",
       "tanggal": "2026-02-15",
-      "bulan": "Februari",
       "nama": "LUKMAN ARBIE",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "GORONTALO",
-      "keperluan": "TIKET PESAWAT",
-      "nominal": 10834760,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "TIKET PESAWAT",
+      "pokok": 10834760,
       "tenor": 1,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-007",
+      "id": "pem-7",
       "tanggal": "2026-02-21",
-      "bulan": "Februari",
       "nama": "EDI SUCIPTO",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "GORONTALO",
-      "keperluan": "MOTOR SEKEN",
-      "nominal": 3000000,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "MOTOR SEKEN",
+      "pokok": 3000000,
       "tenor": 3,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-008",
+      "id": "pem-8",
       "tanggal": "2026-02-25",
-      "bulan": "Februari",
       "nama": "ZAINUL F",
-      "wilayah": "KABUPATEN GORONTALO",
-      "lokasi": "GORONTALO",
-      "keperluan": "HANDPHONE",
-      "nominal": 2000000,
+      "kab": "KABUPATEN GORONTALO",
+      "barang": "HANDPHONE",
+      "pokok": 2000000,
       "tenor": 4,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-009",
+      "id": "pem-9",
       "tanggal": "2026-03-02",
-      "bulan": "Maret",
       "nama": "AHMAD ZAINUR",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "GORONTALO",
-      "keperluan": "TIKET PESAWAT",
-      "nominal": 1811000,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "TIKET PESAWAT",
+      "pokok": 1811000,
       "tenor": 1,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-010",
+      "id": "pem-10",
       "tanggal": "2026-03-17",
-      "bulan": "Maret",
       "nama": "H. SUROSO AR",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "GORONTALO",
-      "keperluan": "TIKET PESAWAT",
-      "nominal": 11612900,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "TIKET PESAWAT",
+      "pokok": 11612900,
       "tenor": 1,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-011",
+      "id": "pem-11",
       "tanggal": "2026-04-27",
-      "bulan": "April",
       "nama": "KHUSNUL SOLEHA",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "GORONTALO",
-      "keperluan": "TIKET PESAWAT",
-      "nominal": 4466884,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "TIKET PESAWAT",
+      "pokok": 4466884,
       "tenor": 1,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-012",
+      "id": "pem-12",
       "tanggal": "2026-05-16",
-      "bulan": "Mei",
       "nama": "AHMAD ZAINUR 2",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "BONGO",
-      "keperluan": "HANDPHONE",
-      "nominal": 3000000,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "HANDPHONE",
+      "pokok": 3000000,
       "tenor": 5,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "BONGO"
     },
     {
-      "id": "PMB-013",
+      "id": "pem-13",
       "tanggal": "2026-06-01",
-      "bulan": "Juni",
       "nama": "KHUSNUL",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "Gorontalo",
-      "keperluan": "MOTOR",
-      "nominal": 10000000,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "MOTOR",
+      "pokok": 10000000,
       "tenor": 12,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-014",
+      "id": "pem-14",
       "tanggal": "2026-07-01",
-      "bulan": "Juli",
       "nama": "SUROSO ABDUL ROHMAN",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "GORONTALO",
-      "keperluan": "TIKET",
-      "nominal": 2750000,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "TIKET",
+      "pokok": 2750000,
       "tenor": 1,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-015",
+      "id": "pem-15",
       "tanggal": "2026-07-24",
-      "bulan": "Juli",
       "nama": "AHMAD BERLIAN",
-      "wilayah": "KOTA GORONTALO",
-      "lokasi": "GORONTALO",
-      "keperluan": "PINTU & JENDELA RUMAH",
-      "nominal": 10000000,
+      "kab": "KOTA GORONTALO",
+      "barang": "PINTU & JENDELA RUMAH",
+      "pokok": 10000000,
       "tenor": 10,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     },
     {
-      "id": "PMB-016",
+      "id": "pem-16",
       "tanggal": "2026-09-07",
-      "bulan": "September",
       "nama": "ABDULLAH ALMAKHI",
-      "wilayah": "KABUPATEN BOALEMO",
-      "lokasi": "HARAPAN",
-      "keperluan": "KASUR",
-      "nominal": 5000000,
+      "kab": "KABUPATEN BOALEMO",
+      "barang": "KASUR",
+      "pokok": 5000000,
       "tenor": 10,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "HARAPAN"
     },
     {
-      "id": "PMB-017",
+      "id": "pem-17",
       "tanggal": "2026-07-21",
-      "bulan": "Juli",
       "nama": "LUKMAN A",
-      "wilayah": "KABUPATEN GORONTALO",
-      "lokasi": "GORONTALO",
-      "keperluan": "TIKET",
-      "nominal": 2635000,
+      "kab": "KABUPATEN GORONTALO",
+      "barang": "TIKET",
+      "pokok": 2635000,
       "tenor": 4,
-      "marginRate": 2.5
+      "marginPct": 2.5,
+      "wilayah": "GORONTALO"
     }
   ],
   "setoran": [
     {
-      "id": "STR-001",
+      "id": "set-1",
       "tanggal": "2026-02-11",
-      "bulan": "Februari",
       "nama": "SHIDIK HABIE",
       "nominal": 1084000,
-      "keterangan": "SETORAN PEMBIAYAAN SHIDIK HABIE BULAN FEBRUARI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-002",
+      "id": "set-2",
       "tanggal": "2026-02-14",
-      "bulan": "Februari",
       "nama": "H. SUDARMONO",
       "nominal": 10250000,
-      "keterangan": "SETORAN PEMBIAYAAN H. SUDARMONO BULAN FEBRUARI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-003",
+      "id": "set-3",
       "tanggal": "2026-02-15",
-      "bulan": "Februari",
       "nama": "YAMAS SHADIKIN",
       "nominal": 421667,
-      "keterangan": "SETORAN PEMBIAYAAN YAMAS SHADIKIN BULAN FEBRUARI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-004",
+      "id": "set-4",
       "tanggal": "2026-03-03",
-      "bulan": "Maret",
       "nama": "AHMAD ZAINUR",
       "nominal": 1856275,
-      "keterangan": "SETORAN PEMBIAYAAN AHMAD ZAINUR BULAN MARET"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-005",
+      "id": "set-5",
       "tanggal": "2026-03-07",
-      "bulan": "Maret",
       "nama": "ABDUL RASYID ZAKARIA",
       "nominal": 337500,
-      "keterangan": "SETORAN PEMBIAYAAN ABDUL RASYID ZAKARIA BULAN MARET"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-006",
+      "id": "set-6",
       "tanggal": "2026-03-08",
-      "bulan": "Maret",
       "nama": "SHIDIK HABIE",
       "nominal": 1084000,
-      "keterangan": "SETORAN PEMBIAYAAN SHIDIK HABIE BULAN MARET"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-007",
+      "id": "set-7",
       "tanggal": "2026-03-09",
-      "bulan": "Maret",
       "nama": "ILHAM WAHYUDI",
       "nominal": 375000,
-      "keterangan": "SETORAN PEMBIAYAAN ILHAM WAHYUDI BULAN MARET"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-008",
+      "id": "set-8",
       "tanggal": "2026-03-09",
-      "bulan": "Maret",
       "nama": "LUKMAN ARBIE",
       "nominal": 11105629,
-      "keterangan": "SETORAN PEMBIAYAAN LUKMAN ARBIE BULAN MARET"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-009",
+      "id": "set-9",
       "tanggal": "2026-03-18",
-      "bulan": "Maret",
       "nama": "YAMAS SHADIKIN",
       "nominal": 422000,
-      "keterangan": "SETORAN PEMBIAYAAN YAMAS SHADIKIN BULAN MARET"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-010",
+      "id": "set-10",
       "tanggal": "2026-04-02",
-      "bulan": "April",
       "nama": "SHIDIK HABIE",
       "nominal": 1084000,
-      "keterangan": "SETORAN PEMBIAYAAN SHIDIK HABIE BULAN APRIL"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-011",
+      "id": "set-11",
       "tanggal": "2026-04-07",
-      "bulan": "April",
       "nama": "EDI SUCIPTO",
       "nominal": 1075000,
-      "keterangan": "SETORAN PEMBIAYAAN EDI SUCIPTO BULAN APRIL"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-012",
+      "id": "set-12",
       "tanggal": "2026-04-08",
-      "bulan": "April",
       "nama": "H. SUROSO AR",
       "nominal": 11903223,
-      "keterangan": "SETORAN PEMBIAYAAN H. SUROSO AR BULAN APRIL"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-013",
+      "id": "set-13",
       "tanggal": "2026-04-08",
-      "bulan": "April",
       "nama": "ABDUL RASYID ZAKARIA",
       "nominal": 337500,
-      "keterangan": "SETORAN PEMBIAYAAN ABDUL RASYID ZAKARIA BULAN APRIL"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-014",
+      "id": "set-14",
       "tanggal": "2026-04-09",
-      "bulan": "April",
       "nama": "ILHAM WAHYUDI",
       "nominal": 374000,
-      "keterangan": "SETORAN PEMBIAYAAN ILHAM WAHYUDI BULAN APRIL"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-015",
+      "id": "set-15",
       "tanggal": "2026-04-13",
-      "bulan": "April",
       "nama": "EDI SUCIPTO",
       "nominal": 1075000,
-      "keterangan": "SETORAN PEMBIAYAAN EDI SUCIPTO BULAN APRIL"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-016",
+      "id": "set-16",
       "tanggal": "2026-04-24",
-      "bulan": "April",
       "nama": "YAMAS SHADIKIN",
       "nominal": 422000,
-      "keterangan": "SETORAN PEMBIAYAAN YAMAS SHADIKIN BULAN APRIL"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-017",
+      "id": "set-17",
       "tanggal": "2026-05-07",
-      "bulan": "Mei",
       "nama": "ABDUL RASYID ZAKARIA",
       "nominal": 337500,
-      "keterangan": "SETORAN PEMBIAYAAN ABDUL RASYID ZAKARIA BULAN MEI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-018",
+      "id": "set-18",
       "tanggal": "2026-05-10",
-      "bulan": "Mei",
       "nama": "YAMAS SHADIKIN",
       "nominal": 422000,
-      "keterangan": "SETORAN PEMBIAYAAN YAMAS SHADIKIN BULAN MEI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-019",
+      "id": "set-19",
       "tanggal": "2026-05-08",
-      "bulan": "Mei",
       "nama": "EDI SUCIPTO",
       "nominal": 1075000,
-      "keterangan": "SETORAN PEMBIAYAAN EDI SUCIPTO BULAN MEI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-020",
+      "id": "set-20",
       "tanggal": "2026-05-08",
-      "bulan": "Mei",
       "nama": "ILHAM WAHYUDI",
       "nominal": 375000,
-      "keterangan": "SETORAN PEMBIAYAAN ILHAM WAHYUDI BULAN MEI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-021",
+      "id": "set-21",
       "tanggal": "2026-05-08",
-      "bulan": "Mei",
       "nama": "ZAINUL F",
       "nominal": 2200000,
-      "keterangan": "SETORAN PEMBIAYAAN ZAINUL F BULAN MEI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-022",
+      "id": "set-22",
       "tanggal": "2026-05-30",
-      "bulan": "Mei",
       "nama": "KHUSNUL SOLEHA",
       "nominal": 4578556,
-      "keterangan": "SETORAN PEMBIAYAAN KHUSNUL SOLEHA BULAN MEI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-023",
+      "id": "set-23",
       "tanggal": "2026-06-02",
-      "bulan": "Juni",
       "nama": "SHIDIK HABIE",
       "nominal": 1084000,
-      "keterangan": "SETORAN PEMBIAYAAN SHIDIK HABIE BULAN JUNI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-024",
+      "id": "set-24",
       "tanggal": "2026-06-05",
-      "bulan": "Juni",
       "nama": "ABDUL RASYID ZAKARIA",
       "nominal": 337500,
-      "keterangan": "SETORAN PEMBIAYAAN ABDUL RASYID ZAKARIA BULAN JUNI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-025",
+      "id": "set-25",
+      "tanggal": "2026-06-09",
+      "nama": "AHMAD ZAINUR 2",
+      "nominal": 675000,
+      "ket": "Angsuran pembiayaan"
+    },
+    {
+      "id": "set-26",
       "tanggal": "2026-07-06",
-      "bulan": "Juli",
       "nama": "YAMAS SHADIKIN",
       "nominal": 422000,
-      "keterangan": "SETORAN PEMBIAYAAN YAMAS SHADIKIN BULAN JULI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-026",
+      "id": "set-27",
       "tanggal": "2026-07-07",
-      "bulan": "Juli",
       "nama": "SHIDIK HABIE",
       "nominal": 1084000,
-      "keterangan": "SETORAN PEMBIAYAAN SHIDIK HABIE BULAN JULI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-027",
+      "id": "set-28",
       "tanggal": "2026-07-11",
-      "bulan": "Juli",
       "nama": "ABDUL RASYID ZAKARIA",
       "nominal": 337500,
-      "keterangan": "SETORAN PEMBIAYAAN ABDUL RASYID ZAKARIA BULAN JULI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-028",
+      "id": "set-29",
       "tanggal": "2026-07-17",
-      "bulan": "Juli",
       "nama": "SUROSO ABDUL ROHMAN",
       "nominal": 2818750,
-      "keterangan": "SETORAN PEMBIAYAAN SUROSO ABDUL ROHMAN BULAN JULI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-029",
+      "id": "set-30",
       "tanggal": "2026-07-18",
-      "bulan": "Juli",
       "nama": "ILHAM WAHYUDI",
       "nominal": 375000,
-      "keterangan": "SETORAN PEMBIAYAAN ILHAM WAHYUDI BULAN JULI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-030",
+      "id": "set-31",
       "tanggal": "2026-07-18",
-      "bulan": "Juli",
       "nama": "ILHAM WAHYUDI",
       "nominal": 375000,
-      "keterangan": "SETORAN PEMBIAYAAN ILHAM WAHYUDI BULAN JULI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-031",
+      "id": "set-32",
       "tanggal": "2026-07-20",
-      "bulan": "Juli",
       "nama": "AHMAD ZAINUR 2",
       "nominal": 675000,
-      "keterangan": "SETORAN PEMBIAYAAN AHMAD ZAINUR 2 BULAN JULI"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-032",
+      "id": "set-33",
       "tanggal": "2026-08-05",
-      "bulan": "Agustus",
       "nama": "YAMAS SHADIKIN",
       "nominal": 422000,
-      "keterangan": "SETORAN PEMBIAYAAN YAMAS SHADIKIN BULAN AGUSTUS"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-033",
+      "id": "set-34",
       "tanggal": "2026-08-07",
-      "bulan": "Agustus",
       "nama": "SHIDIK HABIE",
       "nominal": 1084000,
-      "keterangan": "SETORAN PEMBIAYAAN SHIDIK HABIE BULAN AGUSTUS"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-034",
-      "tanggal": "2026-08-22",
-      "bulan": "Agustus",
-      "nama": "AHMAD ZAINUR 2",
-      "nominal": 675000,
-      "keterangan": "SETORAN PEMBIAYAAN AHMAD ZAINUR 2 BULAN AGUSTUS"
-    },
-    {
-      "id": "STR-035",
-      "tanggal": "2026-09-04",
-      "bulan": "September",
-      "nama": "AHMAD BERLIAN",
-      "nominal": 1250000,
-      "keterangan": "SETORAN PEMBIAYAAN AHMAD BERLIAN BULAN SEPTEMBER"
-    },
-    {
-      "id": "STR-036",
-      "tanggal": "2026-06-09",
-      "bulan": "Juni",
-      "nama": "AHMAD ZAINUR 2",
-      "nominal": 675000,
-      "keterangan": "SETORAN PEMBIAYAAN AHMAD ZAINUR 2 BULAN JUNI"
-    },
-    {
-      "id": "STR-037",
-      "tanggal": "2026-09-08",
-      "bulan": "September",
-      "nama": "KHUSNUL",
-      "nominal": 1084000,
-      "keterangan": "SETORAN PEMBIAYAAN KHUSNUL BULAN SEPTEMBER"
-    },
-    {
-      "id": "STR-038",
-      "tanggal": "2026-09-10",
-      "bulan": "September",
-      "nama": "AHMAD ZAINUR 2",
-      "nominal": 675000,
-      "keterangan": "SETORAN PEMBIAYAAN AHMAD ZAINUR 2 BULAN SEPTEMBER"
-    },
-    {
-      "id": "STR-039",
-      "tanggal": "2026-09-10",
-      "bulan": "September",
-      "nama": "AHMAD ZAINUR 2",
-      "nominal": 675000,
-      "keterangan": "SETORAN PEMBIAYAAN AHMAD ZAINUR 2 BULAN SEPTEMBER"
-    },
-    {
-      "id": "STR-040",
-      "tanggal": "2026-10-06",
-      "bulan": "Oktober",
-      "nama": "SHIDIK HABIE",
-      "nominal": 1084000,
-      "keterangan": "SETORAN PEMBIAYAAN SHIDIK HABIE BULAN OKTOBER"
-    },
-    {
-      "id": "STR-041",
-      "tanggal": "2026-10-10",
-      "bulan": "Oktober",
-      "nama": "ILHAM WAHYUDI",
-      "nominal": 750000,
-      "keterangan": "SETORAN PEMBIAYAAN ILHAM WAHYUDI BULAN OKTOBER"
-    },
-    {
-      "id": "STR-042",
-      "tanggal": "2026-10-11",
-      "bulan": "Oktober",
-      "nama": "KHUSNUL",
-      "nominal": 1084000,
-      "keterangan": "SETORAN PEMBIAYAAN KHUSNUL BULAN OKTOBER"
-    },
-    {
-      "id": "STR-043",
+      "id": "set-35",
       "tanggal": "2026-08-18",
-      "bulan": "Agustus",
       "nama": "ILHAM WAHYUDI",
       "nominal": 375000,
-      "keterangan": "SETORAN PEMBIAYAAN ILHAM WAHYUDI BULAN AGUSTUS"
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-044",
-      "tanggal": "2026-10-24",
-      "bulan": "Oktober",
-      "nama": "ABDULLAH ALMAKHI",
-      "nominal": 625000,
-      "keterangan": "SETORAN PEMBIAYAAN ABDULLAH ALMAKHI BULAN OKTOBER"
+      "id": "set-36",
+      "tanggal": "2026-08-22",
+      "nama": "AHMAD ZAINUR 2",
+      "nominal": 675000,
+      "ket": "Angsuran pembiayaan"
     },
     {
-      "id": "STR-045",
-      "tanggal": "2026-11-11",
-      "bulan": "November",
+      "id": "set-37",
+      "tanggal": "2026-09-04",
+      "nama": "AHMAD BERLIAN",
+      "nominal": 1250000,
+      "ket": "Angsuran pembiayaan"
+    },
+    {
+      "id": "set-38",
+      "tanggal": "2026-09-08",
       "nama": "KHUSNUL",
       "nominal": 1084000,
-      "keterangan": "SETORAN PEMBIAYAAN KHUSNUL BULAN NOVEMBER"
+      "ket": "Angsuran pembiayaan"
+    },
+    {
+      "id": "set-39",
+      "tanggal": "2026-09-10",
+      "nama": "AHMAD ZAINUR 2",
+      "nominal": 675000,
+      "ket": "Angsuran pembiayaan"
+    },
+    {
+      "id": "set-40",
+      "tanggal": "2026-09-10",
+      "nama": "AHMAD ZAINUR 2",
+      "nominal": 675000,
+      "ket": "Angsuran pembiayaan"
+    },
+    {
+      "id": "set-41",
+      "tanggal": "2026-10-06",
+      "nama": "SHIDIK HABIE",
+      "nominal": 1084000,
+      "ket": "Angsuran pembiayaan"
+    },
+    {
+      "id": "set-42",
+      "tanggal": "2026-10-10",
+      "nama": "ILHAM WAHYUDI",
+      "nominal": 750000,
+      "ket": "Angsuran pembiayaan"
+    },
+    {
+      "id": "set-43",
+      "tanggal": "2026-10-11",
+      "nama": "KHUSNUL",
+      "nominal": 1084000,
+      "ket": "Angsuran pembiayaan"
+    },
+    {
+      "id": "set-44",
+      "tanggal": "2026-10-24",
+      "nama": "ABDULLAH ALMAKHI",
+      "nominal": 625000,
+      "ket": "Angsuran pembiayaan"
+    },
+    {
+      "id": "set-45",
+      "tanggal": "2026-11-11",
+      "nama": "KHUSNUL",
+      "nominal": 1084000,
+      "ket": "Angsuran pembiayaan"
     }
   ],
   "pengeluaran": [
     {
-      "id": "PNG-001",
+      "id": "peng-1",
       "tanggal": "2026-01-01",
-      "keterangan": "ASET TAK GERAK",
+      "ket": "ASET TAK GERAK",
       "nominal": 9550000
     },
     {
-      "id": "PNG-002",
+      "id": "peng-2",
       "tanggal": "2026-02-13",
-      "keterangan": "PEMBAYARAN BIAYA APLIKASI BMT",
+      "ket": "PEMBAYARAN BIAYA APLIKASI BMT",
       "nominal": 600000
     }
   ],
   "simpananBerjangka": [
     {
-      "id": "SB-001",
+      "id": "ber-1",
       "tanggal": "-",
       "nama": "Alfa Sabila Rosyad",
       "nominal": 1000000,
-      "unit": 2
+      "jml": 2
     },
     {
-      "id": "SB-002",
+      "id": "ber-2",
       "tanggal": "-",
       "nama": "Dian Ardansyah",
       "nominal": 1000000,
-      "unit": 2
+      "jml": 2
     },
     {
-      "id": "SB-003",
+      "id": "ber-3",
       "tanggal": "-",
       "nama": "Mahfud Wahidin",
       "nominal": 1000000,
-      "unit": 2
+      "jml": 2
     },
     {
-      "id": "SB-004",
+      "id": "ber-4",
       "tanggal": "-",
       "nama": "Putri Suciaty Danial",
       "nominal": 2000000,
-      "unit": 4
+      "jml": 4
     },
     {
-      "id": "SB-005",
+      "id": "ber-5",
       "tanggal": "-",
       "nama": "Ahmad Berlian",
       "nominal": 4000000,
-      "unit": 8
+      "jml": 8
     },
     {
-      "id": "SB-006",
-      "tanggal": "19 Februari 2026",
+      "id": "ber-6",
+      "tanggal": "2026-02-19",
       "nama": "Asni Arif Arbie",
       "nominal": 5000000,
-      "unit": 10
+      "jml": 10
     }
   ],
-  "anggotaPokok": [
+  "simpananPokok": [
     {
-      "id": "AGT-001",
-      "tanggal": "Februari 2023",
+      "id": "pok-1",
+      "bulan": "Februari 2023",
       "nama": "Alisty Amirudin",
-      "domisili": "TELAGA",
+      "wilayah": "TELAGA",
       "nominal": 500000
     },
     {
-      "id": "AGT-002",
-      "tanggal": "Februari 2023",
+      "id": "pok-2",
+      "bulan": "Februari 2023",
       "nama": "Alisty Amirudin2",
-      "domisili": "TELAGA",
+      "wilayah": "TELAGA",
       "nominal": 500000
     },
     {
-      "id": "AGT-003",
-      "tanggal": "September 2026",
+      "id": "pok-3",
+      "bulan": "September 2026",
       "nama": "Alyrva Amirudin",
-      "domisili": "TELAGA",
+      "wilayah": "TELAGA",
       "nominal": 500000
     },
     {
-      "id": "AGT-004",
-      "tanggal": "September 2026",
+      "id": "pok-4",
+      "bulan": "September 2026",
       "nama": "Alyrva Amirudin2",
-      "domisili": "TELAGA",
+      "wilayah": "TELAGA",
       "nominal": 500000
     },
     {
-      "id": "AGT-005",
-      "tanggal": "Juli 2022",
+      "id": "pok-5",
+      "bulan": "Juli 2022",
       "nama": "Alyza Amirudin",
-      "domisili": "TELAGA",
+      "wilayah": "TELAGA",
       "nominal": 500000
     },
     {
-      "id": "AGT-006",
-      "tanggal": "Juli 2022",
+      "id": "pok-6",
+      "bulan": "Juli 2022",
       "nama": "Alyza Amirudin2",
-      "domisili": "TELAGA",
+      "wilayah": "TELAGA",
       "nominal": 500000
     },
     {
-      "id": "AGT-007",
-      "tanggal": "Februari 2023",
+      "id": "pok-7",
+      "bulan": "Februari 2023",
       "nama": "Amanda Sevina",
-      "domisili": "DEMBE",
+      "wilayah": "DEMBE",
       "nominal": 500000
     },
     {
-      "id": "AGT-008",
-      "tanggal": "Februari 2023",
+      "id": "pok-8",
+      "bulan": "Februari 2023",
       "nama": "Amanda Sevina2",
-      "domisili": "DEMBE",
+      "wilayah": "DEMBE",
       "nominal": 500000
     },
     {
-      "id": "AGT-009",
-      "tanggal": "April 2026",
+      "id": "pok-9",
+      "bulan": "April 2026",
       "nama": "Ammar Ayasyahreza",
-      "domisili": "PALMA",
+      "wilayah": "PALMA",
       "nominal": 500000
     },
     {
-      "id": "AGT-010",
-      "tanggal": "April 2026",
+      "id": "pok-10",
+      "bulan": "April 2026",
       "nama": "Ammar Ayasyahreza2",
-      "domisili": "PALMA",
+      "wilayah": "PALMA",
       "nominal": 500000
     },
     {
-      "id": "AGT-011",
-      "tanggal": "Februari 2023",
+      "id": "pok-11",
+      "bulan": "Februari 2023",
       "nama": "Futikha Rizquna Zella",
-      "domisili": "ISIMU",
+      "wilayah": "ISIMU",
       "nominal": 500000
     },
     {
-      "id": "AGT-012",
-      "tanggal": "Februari 2023",
+      "id": "pok-12",
+      "bulan": "Februari 2023",
       "nama": "Futikha Rizquna Zella2",
-      "domisili": "ISIMU",
+      "wilayah": "ISIMU",
       "nominal": 500000
     },
     {
-      "id": "AGT-013",
-      "tanggal": "April 2026",
+      "id": "pok-13",
+      "bulan": "April 2026",
       "nama": "Hammad Fahreza",
-      "domisili": "PALMA",
+      "wilayah": "PALMA",
       "nominal": 500000
     },
     {
-      "id": "AGT-014",
-      "tanggal": "April 2026",
+      "id": "pok-14",
+      "bulan": "April 2026",
       "nama": "Hammad Fahreza2",
-      "domisili": "PALMA",
+      "wilayah": "PALMA",
       "nominal": 500000
     },
     {
-      "id": "AGT-015",
-      "tanggal": "Januari 2023",
+      "id": "pok-15",
+      "bulan": "Januari 2023",
       "nama": "Harsono",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-016",
-      "tanggal": "Januari 2023",
+      "id": "pok-16",
+      "bulan": "Januari 2023",
       "nama": "Iskandar Pakaya",
-      "domisili": "TAMALATE",
+      "wilayah": "TAMALATE",
       "nominal": 500000
     },
     {
-      "id": "AGT-017",
-      "tanggal": "Januari 2023",
+      "id": "pok-17",
+      "bulan": "Januari 2023",
       "nama": "Iskandar Pakaya2",
-      "domisili": "TAMALATE",
+      "wilayah": "TAMALATE",
       "nominal": 500000
     },
     {
-      "id": "AGT-018",
-      "tanggal": "Januari 2023",
+      "id": "pok-18",
+      "bulan": "Januari 2023",
       "nama": "Laila Lamadi Setiawan",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-019",
-      "tanggal": "Januari 2024",
+      "id": "pok-19",
+      "bulan": "Januari 2024",
       "nama": "M. Sukamto",
-      "domisili": "TAPA",
+      "wilayah": "TAPA",
       "nominal": 500000
     },
     {
-      "id": "AGT-020",
-      "tanggal": "Januari 2024",
+      "id": "pok-20",
+      "bulan": "Januari 2024",
       "nama": "M. Sukamto2",
-      "domisili": "TAPA",
+      "wilayah": "TAPA",
       "nominal": 500000
     },
     {
-      "id": "AGT-021",
-      "tanggal": "April 2026",
+      "id": "pok-21",
+      "bulan": "April 2026",
       "nama": "Mahfud Wahidin",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-022",
-      "tanggal": "Februari 2022",
+      "id": "pok-22",
+      "bulan": "Februari 2022",
       "nama": "Muchlis Budiono",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-023",
-      "tanggal": "Februari 2022",
+      "id": "pok-23",
+      "bulan": "Februari 2022",
       "nama": "Sri Dayani Ismail",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-024",
-      "tanggal": "April 2026",
+      "id": "pok-24",
+      "bulan": "April 2026",
       "nama": "Ahmad Berlian",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-025",
-      "tanggal": "Maret 2026",
+      "id": "pok-25",
+      "bulan": "Maret 2026",
       "nama": "Santi Muhamaram",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-026",
-      "tanggal": "Maret 2024",
+      "id": "pok-26",
+      "bulan": "Maret 2024",
       "nama": "Tamy Herpan D",
-      "domisili": "PALMA",
+      "wilayah": "PALMA",
       "nominal": 500000
     },
     {
-      "id": "AGT-027",
-      "tanggal": "Mei 2020",
+      "id": "pok-27",
+      "bulan": "Mei 2020",
       "nama": "Agus Supriono",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-028",
-      "tanggal": "Juni 2022",
+      "id": "pok-28",
+      "bulan": "Juni 2022",
       "nama": "Ahmad Junaedi",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-029",
-      "tanggal": "Maret 2020",
+      "id": "pok-29",
+      "bulan": "Maret 2020",
       "nama": "Alfa Sabila",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-030",
-      "tanggal": "April 2026",
+      "id": "pok-30",
+      "bulan": "April 2026",
       "nama": "Amiruddin",
-      "domisili": "TELAGA",
+      "wilayah": "TELAGA",
       "nominal": 500000
     },
     {
-      "id": "AGT-031",
-      "tanggal": "Februari 2022",
+      "id": "pok-31",
+      "bulan": "Februari 2022",
       "nama": "Asni Arbie",
-      "domisili": "TAMALATE",
+      "wilayah": "TAMALATE",
       "nominal": 500000
     },
     {
-      "id": "AGT-032",
-      "tanggal": "Maret 2020",
+      "id": "pok-32",
+      "bulan": "Maret 2020",
       "nama": "Asti Ariani",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-033",
-      "tanggal": "Maret 2020",
+      "id": "pok-33",
+      "bulan": "Maret 2020",
       "nama": "Astri Sahid",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-034",
-      "tanggal": "Juni 2021",
+      "id": "pok-34",
+      "bulan": "Juni 2021",
       "nama": "Aton Meli",
-      "domisili": "TAPA",
+      "wilayah": "TAPA",
       "nominal": 500000
     },
     {
-      "id": "AGT-035",
-      "tanggal": "April 2026",
+      "id": "pok-35",
+      "bulan": "April 2026",
       "nama": "Bambang Shobri",
-      "domisili": "SIPATANA",
+      "wilayah": "SIPATANA",
       "nominal": 500000
     },
     {
-      "id": "AGT-036",
-      "tanggal": "April 2026",
+      "id": "pok-36",
+      "bulan": "April 2026",
       "nama": "Bilqis Malika",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-037",
-      "tanggal": "April 2026",
+      "id": "pok-37",
+      "bulan": "April 2026",
       "nama": "Budy Santoso",
-      "domisili": "LIMBOTO",
+      "wilayah": "LIMBOTO",
       "nominal": 500000
     },
     {
-      "id": "AGT-038",
-      "tanggal": "April 2026",
+      "id": "pok-38",
+      "bulan": "April 2026",
       "nama": "Budy Santoso2",
-      "domisili": "LIMBOTO",
+      "wilayah": "LIMBOTO",
       "nominal": 500000
     },
     {
-      "id": "AGT-039",
-      "tanggal": "Mei 2020",
+      "id": "pok-39",
+      "bulan": "Mei 2020",
       "nama": "Desy T Kasim",
-      "domisili": "SIPATANA",
+      "wilayah": "SIPATANA",
       "nominal": 500000
     },
     {
-      "id": "AGT-040",
-      "tanggal": "Maret 2020",
+      "id": "pok-40",
+      "bulan": "Maret 2020",
       "nama": "Dian Ardiyansyah",
-      "domisili": "LIMBOTO",
+      "wilayah": "LIMBOTO",
       "nominal": 500000
     },
     {
-      "id": "AGT-041",
-      "tanggal": "Mei 2020",
+      "id": "pok-41",
+      "bulan": "Mei 2020",
       "nama": "Diana Puspasari",
-      "domisili": "PALMA",
+      "wilayah": "PALMA",
       "nominal": 500000
     },
     {
-      "id": "AGT-042",
-      "tanggal": "Mei 2020",
+      "id": "pok-42",
+      "bulan": "Mei 2020",
       "nama": "Een Heni Winarti",
-      "domisili": "PANGEYA",
+      "wilayah": "PANGEYA",
       "nominal": 500000
     },
     {
-      "id": "AGT-043",
-      "tanggal": "Mei 2020",
+      "id": "pok-43",
+      "bulan": "Mei 2020",
       "nama": "Eli Fahmawaty",
-      "domisili": "SIDOMUKTI",
+      "wilayah": "SIDOMUKTI",
       "nominal": 500000
     },
     {
-      "id": "AGT-044",
-      "tanggal": "Maret 2025",
+      "id": "pok-44",
+      "bulan": "Maret 2025",
       "nama": "Ferdawaty Usman",
-      "domisili": "PALMA",
+      "wilayah": "PALMA",
       "nominal": 500000
     },
     {
-      "id": "AGT-045",
-      "tanggal": "April 2026",
+      "id": "pok-45",
+      "bulan": "April 2026",
       "nama": "Fitriyanto Zainul",
-      "domisili": "ISIMU",
+      "wilayah": "ISIMU",
       "nominal": 500000
     },
     {
-      "id": "AGT-046",
-      "tanggal": "Mei 2020",
+      "id": "pok-46",
+      "bulan": "Mei 2020",
       "nama": "Fitriyanto Zainul2",
-      "domisili": "ISIMU",
+      "wilayah": "ISIMU",
       "nominal": 500000
     },
     {
-      "id": "AGT-047",
-      "tanggal": "April 2026",
+      "id": "pok-47",
+      "bulan": "April 2026",
       "nama": "H. Baso Desra",
-      "domisili": "LAKEYA",
+      "wilayah": "LAKEYA",
       "nominal": 500000
     },
     {
-      "id": "AGT-048",
-      "tanggal": "April 2026",
+      "id": "pok-48",
+      "bulan": "April 2026",
       "nama": "Imron syaifulloh",
-      "domisili": "BATUDAA",
+      "wilayah": "BATUDAA",
       "nominal": 500000
     },
     {
-      "id": "AGT-049",
-      "tanggal": "Maret 2020",
+      "id": "pok-49",
+      "bulan": "Maret 2020",
       "nama": "Jamali",
-      "domisili": "PAGUAT",
+      "wilayah": "PAGUAT",
       "nominal": 500000
     },
     {
-      "id": "AGT-050",
-      "tanggal": "April 2026",
+      "id": "pok-50",
+      "bulan": "April 2026",
       "nama": "Lukman Arbie",
-      "domisili": "SIDOMUKTI",
+      "wilayah": "SIDOMUKTI",
       "nominal": 500000
     },
     {
-      "id": "AGT-051",
-      "tanggal": "Mei 2020",
+      "id": "pok-51",
+      "bulan": "Mei 2020",
       "nama": "Mia Lamadi",
-      "domisili": "TELAGA",
+      "wilayah": "TELAGA",
       "nominal": 500000
     },
     {
-      "id": "AGT-052",
-      "tanggal": "Maret 2020",
+      "id": "pok-52",
+      "bulan": "Maret 2020",
       "nama": "Moh. Syahid",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-053",
-      "tanggal": "Maret 2020",
+      "id": "pok-53",
+      "bulan": "Maret 2020",
       "nama": "Mohammad Shodiq",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-054",
-      "tanggal": "Maret 2020",
+      "id": "pok-54",
+      "bulan": "Maret 2020",
       "nama": "Mohammad Shodiq",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-055",
-      "tanggal": "Juni 2022",
+      "id": "pok-55",
+      "bulan": "Juni 2022",
       "nama": "Muhawanah",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-056",
-      "tanggal": "Mei 2020",
+      "id": "pok-56",
+      "bulan": "Mei 2020",
       "nama": "Mutia Baso",
-      "domisili": "LAKEYA",
+      "wilayah": "LAKEYA",
       "nominal": 500000
     },
     {
-      "id": "AGT-057",
-      "tanggal": "September 2026",
+      "id": "pok-57",
+      "bulan": "September 2026",
       "nama": "Nasrun Yusuf",
-      "domisili": "TMN SURYA",
+      "wilayah": "TMN SURYA",
       "nominal": 500000
     },
     {
-      "id": "AGT-058",
-      "tanggal": "Maret 2020",
+      "id": "pok-58",
+      "bulan": "Maret 2020",
       "nama": "Ningsih Sudarmono",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-059",
-      "tanggal": "Mei 2020",
+      "id": "pok-59",
+      "bulan": "Mei 2020",
       "nama": "Nonik Suroso",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-060",
-      "tanggal": "September 2026",
+      "id": "pok-60",
+      "bulan": "September 2026",
       "nama": "Nur Ainun Laya",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-061",
-      "tanggal": "Mei 2020",
+      "id": "pok-61",
+      "bulan": "Mei 2020",
       "nama": "Nurezki Radji",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-062",
-      "tanggal": "Maret 2020",
+      "id": "pok-62",
+      "bulan": "Maret 2020",
       "nama": "Nuri Fauzi",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-063",
-      "tanggal": "April 2026",
+      "id": "pok-63",
+      "bulan": "April 2026",
       "nama": "Nurul Hasanah",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-064",
-      "tanggal": "Maret 2020",
+      "id": "pok-64",
+      "bulan": "Maret 2020",
       "nama": "Olivia Alfa",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-065",
-      "tanggal": "Februari 2022",
+      "id": "pok-65",
+      "bulan": "Februari 2022",
       "nama": "Putri Suciaty Danial",
-      "domisili": "TAMALATE",
+      "wilayah": "TAMALATE",
       "nominal": 500000
     },
     {
-      "id": "AGT-066",
-      "tanggal": "Mei 2020",
+      "id": "pok-66",
+      "bulan": "Mei 2020",
       "nama": "Qoyum Supardi",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-067",
-      "tanggal": "Mei 2020",
+      "id": "pok-67",
+      "bulan": "Mei 2020",
       "nama": "Rafina Mamonto",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-068",
-      "tanggal": "Juni 2021",
+      "id": "pok-68",
+      "bulan": "Juni 2021",
       "nama": "Ranti Isa",
-      "domisili": "TAPA",
+      "wilayah": "TAPA",
       "nominal": 500000
     },
     {
-      "id": "AGT-069",
-      "tanggal": "Februari 2022",
+      "id": "pok-69",
+      "bulan": "Februari 2022",
       "nama": "Rizka Budiono",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-070",
-      "tanggal": "April 2026",
+      "id": "pok-70",
+      "bulan": "April 2026",
       "nama": "Safrun Monoarfa",
-      "domisili": "PALMA",
+      "wilayah": "PALMA",
       "nominal": 500000
     },
     {
-      "id": "AGT-071",
-      "tanggal": "Januari 2023",
+      "id": "pok-71",
+      "bulan": "Januari 2023",
       "nama": "Setiawan",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-072",
-      "tanggal": "April 2026",
+      "id": "pok-72",
+      "bulan": "April 2026",
       "nama": "Shidik Habie",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-073",
-      "tanggal": "Maret 2020",
+      "id": "pok-73",
+      "bulan": "Maret 2020",
       "nama": "Shopia Rizka",
-      "domisili": "LIMBOTO",
+      "wilayah": "LIMBOTO",
       "nominal": 500000
     },
     {
-      "id": "AGT-074",
-      "tanggal": "September 2026",
+      "id": "pok-74",
+      "bulan": "September 2026",
       "nama": "Sidin Laya",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-075",
-      "tanggal": "Mei 2020",
+      "id": "pok-75",
+      "bulan": "Mei 2020",
       "nama": "Siska F Ahmad",
-      "domisili": "BATUDAA",
+      "wilayah": "BATUDAA",
       "nominal": 500000
     },
     {
-      "id": "AGT-076",
-      "tanggal": "September 2026",
+      "id": "pok-76",
+      "bulan": "September 2026",
       "nama": "Sri Yulianty Mozin",
-      "domisili": "TMN SURYA",
+      "wilayah": "TMN SURYA",
       "nominal": 500000
     },
     {
-      "id": "AGT-077",
-      "tanggal": "Maret 2020",
+      "id": "pok-77",
+      "bulan": "Maret 2020",
       "nama": "Sudarmono",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-078",
-      "tanggal": "Januari 2023",
+      "id": "pok-78",
+      "bulan": "Januari 2023",
       "nama": "Sukini Harsono",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-079",
-      "tanggal": "April 2026",
+      "id": "pok-79",
+      "bulan": "April 2026",
       "nama": "Sukirman",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-080",
-      "tanggal": "Mei 2020",
+      "id": "pok-80",
+      "bulan": "Mei 2020",
       "nama": "Sulkan Hadi",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-081",
-      "tanggal": "Mei 2020",
+      "id": "pok-81",
+      "bulan": "Mei 2020",
       "nama": "Suparti",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-082",
-      "tanggal": "April 2026",
+      "id": "pok-82",
+      "bulan": "April 2026",
       "nama": "Suroso AR",
-      "domisili": "BONGO",
+      "wilayah": "BONGO",
       "nominal": 500000
     },
     {
-      "id": "AGT-083",
-      "tanggal": "Maret 2020",
+      "id": "pok-83",
+      "bulan": "Maret 2020",
       "nama": "Susandrawaty Arbie",
-      "domisili": "PAGUAT",
+      "wilayah": "PAGUAT",
       "nominal": 500000
     },
     {
-      "id": "AGT-084",
-      "tanggal": "Maret 2026",
+      "id": "pok-84",
+      "bulan": "Maret 2026",
       "nama": "Sutikno",
-      "domisili": "MOODU",
+      "wilayah": "MOODU",
       "nominal": 500000
     },
     {
-      "id": "AGT-085",
-      "tanggal": "Mei 2020",
+      "id": "pok-85",
+      "bulan": "Mei 2020",
       "nama": "Yanto Suud",
-      "domisili": "PANGEYA",
+      "wilayah": "PANGEYA",
       "nominal": 500000
     },
     {
-      "id": "AGT-086",
-      "tanggal": "April 2026",
+      "id": "pok-86",
+      "bulan": "April 2026",
       "nama": "Yusvella Nur Hikmah",
-      "domisili": "ISIMU",
+      "wilayah": "ISIMU",
       "nominal": 500000
     },
     {
-      "id": "AGT-087",
-      "tanggal": "Mei 2020",
+      "id": "pok-87",
+      "bulan": "Mei 2020",
       "nama": "Yusvella Nur Hikmah2",
-      "domisili": "ISIMU",
+      "wilayah": "ISIMU",
       "nominal": 500000
     }
-  ]
+  ],
+  "accounts": [
+    {
+      "id": "acc-admin",
+      "name": "Administrator BMT",
+      "username": "admin",
+      "password": "bmtmarota2026",
+      "role": "Admin",
+      "active": true,
+      "note": "Akun pengurus utama"
+    },
+    {
+      "id": "acc-my339sp4-gw25",
+      "name": "Administrator Utama",
+      "username": "jaka",
+      "password": "jaka123",
+      "role": "Bendahara",
+      "active": true,
+      "note": ""
+    }
+  ],
+  "updatedAt": "2026-12-25T14:31:44.008Z"
 }
