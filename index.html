@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMT MAROTA GORONTALO — Sistem Manajemen Keuangan Syariah</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            950: '#022C22',
+                            900: '#064E3B',
+                            800: '#065F46',
+                            700: '#047857',
+                            600: '#059669',
+                            500: '#10B981',
+                            100: '#D1FAE5',
+                            50: '#ECFDF5',
+                        },
+                        mint: {
+                            bg: '#F0FDF4',
+                            soft: '#ECFDF5',
+                        },
+                        gold: {
+                            600: '#D97706',
+                            500: '#F59E0B',
+                            100: '#FEF3C7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F0FDF4;
+            color: #064E3B;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ECFDF5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A7F3D0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+
+        /* Smooth transitions */
+        .nav-item {
+            transition: all 0.2s ease;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.08), 0 8px 10px -6px rgba(6, 78, 59, 0.04);
+        }
+
+        /* Print Styles for Digital Receipt */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #receiptPrintArea, #receiptPrintArea * {
+                visibility: visible;
+            }
+            #receiptPrintArea {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                background: white !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F0FDF4] text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobileBackdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-emerald-950/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+
+    <div class="min-h-screen flex">
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[#064E3B] text-white flex flex-col shadow-xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+            <!-- Brand Header -->
+            <div class="p-6 border-b border-emerald-800/70 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-950/40 border border-emerald-300/30">
+                        <i class="fa-solid fa-mosque text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-base tracking-tight text-white leading-tight">BMT MAROTA</h1>
+                        <p class="text-[11px] font-medium text-emerald-300 tracking-wider uppercase">Gorontalo • Syariah</p>
+                    </div>
+                </div>
+                <button onclick="toggleMobileMenu(false)" class="lg:hidden text-emerald-200 hover:text-white p-2 rounded-lg">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+                <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-emerald-400/80 mb-2">Menu Utama</p>
+                
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-800/70">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span>Dashboard & Rekap</span>
+                </button>
+
+                <button onclick="switchTab('pembiayaan')" id="nav-pembiayaan" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-800/70">
+                    <i class="fa-solid fa-hand-holding-dollar w-5 text-center"></i>
+                    <span>Pendaftaran & Pembiayaan</span>
+                </button>
+
+                <button onclick="switchTab('setoran')" id="nav-setoran" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-800/70">
+                    <i class="fa-solid fa-receipt w-5 text-center"></i>
+                    <span>Pembayaran Setoran</span>
+                </button>
+
+                <button onclick="switchTab('simpanan')" id="nav-simpanan" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-800/70">
+                    <i class="fa-solid fa-vault w-5 text-center"></i>
+                    <span>Simpanan & Pengeluaran</span>
+                </button>
+
+                <div class="pt-4 mt-4 border-t border-emerald-800/70">
+                    <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-emerald-400/80 mb-2">Integrasi & Data</p>
+                    <button onclick="switchTab('github')" id="nav-github" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-800/70">
+                        <i class="fa-brands fa-github w-5 text-center text-base"></i>
+                        <span>Sinkronisasi GitHub</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="p-4 m-4 rounded-2xl bg-emerald-950/60 border border-emerald-800/60">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs font-semibold text-emerald-200">Tahun Buku 2026</span>
+                </div>
+                <p class="text-[11px] text-emerald-300/80 leading-relaxed">
+                    Data tersimpan otomatis di browser (LocalStorage) & siap disinkronkan ke GitHub.
+                </p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT WRAPPER -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- TOPBAR -->
+            <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#D1FAE5] px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleMobileMenu(true)" class="lg:hidden p-2.5 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div>
+                        <h2 id="pageTitle" class="text-lg sm:text-xl font-bold text-[#064E3B] tracking-tight">Dashboard & Rekap Keuangan</h2>
+                        <p id="pageSubtitle" class="text-xs text-slate-500 hidden sm:block">Ringkasan kinerja keuangan syariah BMT Marota Gorontalo</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- GitHub Status Badge -->
+                    <button onclick="switchTab('github')" id="ghStatusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100">
+                        <i class="fa-brands fa-github text-sm"></i>
+                        <span id="ghStatusText">Mode Lokal</span>
+                    </button>
+
+                    <!-- Quick Action Button -->
+                    <button onclick="switchTab('setoran')" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-semibold shadow-sm transition">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Catat Setoran</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+                <!-- ========================================== -->
+                <!-- TAB 1: DASHBOARD & REKAP KEUANGAN          -->
+                <!-- ========================================== -->
+                <section id="view-dashboard" class="space-y-6">
+                    <!-- Filter Bar -->
+                    <div class="bg-white rounded-2xl border border-[#D1FAE5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                                <i class="fa-solid fa-calendar-check text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-[#064E3B]">Filter Rekapitulasi 2026</h3>
+                                <p class="text-xs text-slate-500">Pilih periode untuk melihat statistik tahunan atau bulanan</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="dashMonthFilter" onchange="renderDashboard()" class="w-full sm:w-52 px-4 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="ALL">Rekap Tahunan (Semua Bulan)</option>
+                                <option value="Januari">Januari 2026</option>
+                                <option value="Februari">Februari 2026</option>
+                                <option value="Maret">Maret 2026</option>
+                                <option value="April">April 2026</option>
+                                <option value="Mei">Mei 2026</option>
+                                <option value="Juni">Juni 2026</option>
+                                <option value="Juli">Juli 2026</option>
+                                <option value="Agustus">Agustus 2026</option>
+                                <option value="September">September 2026</option>
+                                <option value="Oktober">Oktober 2026</option>
+                                <option value="November">November 2026</option>
+                                <option value="Desember">Desember 2026</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+                        <!-- Card 1: Total Modal & Simpanan -->
+                        <div class="card-hover bg-white rounded-2xl border border-[#D1FAE5] p-5 shadow-sm relative overflow-hidden">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Modal & Simpanan</p>
+                                    <h3 id="kpiTotalModal" class="text-2xl font-extrabold text-[#064E3B] mt-1.5">Rp 0</h3>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-building-columns text-lg"></i>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-emerald-50 flex items-center justify-between text-xs text-slate-600">
+                                <span>Pokok: <strong id="kpiModalPokok" class="text-emerald-800">Rp 43,5jt</strong></span>
+                                <span>Berjangka: <strong id="kpiSimpananBerjangka" class="text-amber-600">Rp 14jt</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Total Pembiayaan -->
+                        <div class="card-hover bg-white rounded-2xl border border-[#D1FAE5] p-5 shadow-sm">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pembiayaan Disalurkan</p>
+                                    <h3 id="kpiTotalPembiayaan" class="text-2xl font-extrabold text-[#047857] mt-1.5">Rp 0</h3>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-amber-50 text-[#D97706] flex items-center justify-center">
+                                    <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-emerald-50 flex items-center justify-between text-xs text-slate-600">
+                                <span id="kpiCountPembiayaan">0 Transaksi</span>
+                                <span class="text-emerald-700 font-semibold" id="kpiTotalTagihan">Tagihan: Rp 0</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Total Setoran Masuk -->
+                        <div class="card-hover bg-white rounded-2xl border border-[#D1FAE5] p-5 shadow-sm">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Setoran Masuk</p>
+                                    <h3 id="kpiTotalSetoran" class="text-2xl font-extrabold text-[#10B981] mt-1.5">Rp 0</h3>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-emerald-100/70 text-emerald-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-money-bill-trend-up text-lg"></i>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-emerald-50 flex items-center justify-between text-xs text-slate-600">
+                                <span id="kpiCountSetoran">0 Kali Setor</span>
+                                <span class="text-amber-600 font-semibold" id="kpiPiutang">Piutang: Rp 0</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Sisa Kas / Modal -->
+                        <div class="card-hover bg-gradient-to-br from-[#064E3B] to-[#047857] rounded-2xl p-5 shadow-md text-white">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-emerald-200 uppercase tracking-wider">Sisa Kas Likuid (Total)</p>
+                                    <h3 id="kpiSisaKas" class="text-2xl font-extrabold text-white mt-1.5">Rp 0</h3>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-white/15 text-emerald-200 flex items-center justify-center">
+                                    <i class="fa-solid fa-wallet text-lg"></i>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-white/15 flex flex-col gap-1 text-[11px] text-emerald-100">
+                                <div class="flex justify-between">
+                                    <span>Versi Modal Pokok Saja (43.5jt):</span>
+                                    <strong id="kpiSisaKasPokok" class="text-amber-300">Rp 0</strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Pengeluaran Non-Pembiayaan:</span>
+                                    <span id="kpiPengeluaran">Rp 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Bar Chart: Cashflow Bulanan -->
+                        <div class="lg:col-span-2 bg-white rounded-2xl border border-[#D1FAE5] p-5 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-base font-bold text-[#064E3B]">Arus Kas Pembiayaan vs Setoran (2026)</h3>
+                                    <p class="text-xs text-slate-500">Perbandingan penyaluran pembiayaan dan penerimaan setoran per bulan</p>
+                                </div>
+                            </div>
+                            <div class="h-72 w-full">
+                                <canvas id="cashflowChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Doughnut Chart: Status Pembiayaan -->
+                        <div class="bg-white rounded-2xl border border-[#D1FAE5] p-5 shadow-sm flex flex-col">
+                            <div class="mb-4">
+                                <h3 class="text-base font-bold text-[#064E3B]">Status Pelunasan</h3>
+                                <p class="text-xs text-slate-500">Proporsi nasabah Lunas vs Berjalan</p>
+                            </div>
+                            <div class="flex-1 flex items-center justify-center relative min-h-[220px]">
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                            <div id="statusSummaryBadges" class="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-emerald-50">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Recap Table -->
+                    <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-[#D1FAE5] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-base font-bold text-[#064E3B]">Rekapitulasi Keuangan Bulanan 2026</h3>
+                                <p class="text-xs text-slate-500">Ringkasan mutasi pembiayaan, setoran masuk, dan selisih arus kas</p>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#ECFDF5] text-[#064E3B] text-xs uppercase tracking-wider">
+                                        <th class="py-3.5 px-5 font-bold">Bulan</th>
+                                        <th class="py-3.5 px-5 font-bold text-right">Pembiayaan Keluar</th>
+                                        <th class="py-3.5 px-5 font-bold text-right">Setoran Masuk</th>
+                                        <th class="py-3.5 px-5 font-bold text-right">Arus Kas Bersih</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="monthlyRecapBody" class="divide-y divide-emerald-50 text-sm">
+                                    <!-- Filled by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- TAB 2: PENDAFTARAN & DATA PEMBIAYAAN       -->
+                <!-- ========================================== -->
+                <section id="view-pembiayaan" class="hidden space-y-6">
+                    <!-- Form Pendaftaran Pembiayaan -->
+                    <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden">
+                        <div class="bg-gradient-to-r from-[#064E3B] to-[#047857] px-6 py-4 text-white flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-file-signature text-emerald-300 text-xl"></i>
+                                <div>
+                                    <h3 class="font-bold text-base">Pendaftaran Pembiayaan Baru</h3>
+                                    <p class="text-xs text-emerald-200">Akad Murabahah • Kalkulator Margin Syariah Otomatis</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="formPembiayaan" onsubmit="handleTambahPembiayaan(event)" class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Tanggal Akad</label>
+                                    <input type="date" id="pmbTanggal" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Nama Lengkap Nasabah</label>
+                                    <input type="text" id="pmbNama" required placeholder="Contoh: AHMAD FAUZI" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Kabupaten / Kota</label>
+                                    <select id="pmbKabupaten" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <option value="KABUPATEN BOALEMO">KABUPATEN BOALEMO</option>
+                                        <option value="KOTA GORONTALO">KOTA GORONTALO</option>
+                                        <option value="KABUPATEN GORONTALO">KABUPATEN GORONTALO</option>
+                                        <option value="KABUPATEN BONE BOLANGO">KABUPATEN BONE BOLANGO</option>
+                                        <option value="KABUPATEN POHUWATO">KABUPATEN POHUWATO</option>
+                                        <option value="KABUPATEN GORONTALO UTARA">KABUPATEN GORONTALO UTARA</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Domisili / Desa</label>
+                                    <input type="text" id="pmbDomisili" required placeholder="Contoh: BONGO / GORONTALO" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Keperluan / Objek</label>
+                                    <input type="text" id="pmbKeperluan" required placeholder="Contoh: MODAL USAHA / MOTOR" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Nominal Pokok (Rp)</label>
+                                    <input type="number" id="pmbNominal" required min="100000" step="50000" placeholder="5000000" oninput="updateSimulasiPembiayaan()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Tenor (Bulan)</label>
+                                    <input type="number" id="pmbTenor" required min="1" max="36" value="10" oninput="updateSimulasiPembiayaan()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Margin (%/Bulan)</label>
+                                    <input type="number" id="pmbMargin" required min="0" max="10" step="0.1" value="2.5" oninput="updateSimulasiPembiayaan()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                            </div>
+
+                            <!-- Real-time Simulation Box -->
+                            <div class="mt-5 p-4 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5] grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                                <div>
+                                    <p class="text-xs text-emerald-700 font-medium">Estimasi Total Margin</p>
+                                    <p id="simTotalMargin" class="text-lg font-extrabold text-[#064E3B]">Rp 0</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-emerald-700 font-medium">Total Kewajiban Nasabah</p>
+                                    <p id="simTotalTagihan" class="text-lg font-extrabold text-[#047857]">Rp 0</p>
+                                </div>
+                                <div class="sm:border-l sm:border-emerald-200 sm:pl-4">
+                                    <p class="text-xs text-amber-700 font-semibold">Cicilan per Bulan</p>
+                                    <p id="simCicilan" class="text-xl font-extrabold text-[#D97706]">Rp 0</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 flex justify-end">
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-sm font-bold shadow-md shadow-emerald-900/10 transition flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>Simpan Pembiayaan Baru</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Daftar Pembiayaan -->
+                    <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-[#D1FAE5] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-base font-bold text-[#064E3B]">Daftar Pembiayaan Nasabah</h3>
+                                <p class="text-xs text-slate-500">Pantau progres pelunasan, sisa kewajiban, dan status akad</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <div class="relative flex-1 sm:flex-initial">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                    <input type="text" id="searchPembiayaan" oninput="renderPembiayaan()" placeholder="Cari nasabah / keperluan..." class="w-full sm:w-56 pl-9 pr-3.5 py-2 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <select id="filterStatusPembiayaan" onchange="renderPembiayaan()" class="px-3.5 py-2 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-xs font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <option value="ALL">Semua Status</option>
+                                    <option value="BERJALAN">Berjalan</option>
+                                    <option value="LUNAS">Lunas</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#ECFDF5] text-[#064E3B] text-xs uppercase tracking-wider">
+                                        <th class="py-3.5 px-4 font-bold">ID & Tanggal</th>
+                                        <th class="py-3.5 px-4 font-bold">Nasabah & Keperluan</th>
+                                        <th class="py-3.5 px-4 font-bold text-right">Pokok & Tenor</th>
+                                        <th class="py-3.5 px-4 font-bold text-right">Total Kewajiban</th>
+                                        <th class="py-3.5 px-4 font-bold">Progres Pelunasan</th>
+                                        <th class="py-3.5 px-4 font-bold text-center">Status & Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pembiayaanTableBody" class="divide-y divide-emerald-50 text-sm">
+                                    <!-- Filled by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- TAB 3: PEMBAYARAN SETORAN                  -->
+                <!-- ========================================== -->
+                <section id="view-setoran" class="hidden space-y-6">
+                    <!-- Form Input Setoran -->
+                    <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden">
+                        <div class="bg-gradient-to-r from-[#064E3B] to-[#047857] px-6 py-4 text-white flex items-center gap-3">
+                            <i class="fa-solid fa-money-bill-wave text-emerald-300 text-xl"></i>
+                            <div>
+                                <h3 class="font-bold text-base">Input Pembayaran Setoran</h3>
+                                <p class="text-xs text-emerald-200">Pilih nasabah untuk mengisi rekomendasi cicilan secara otomatis</p>
+                            </div>
+                        </div>
+
+                        <form id="formSetoran" onsubmit="handleTambahSetoran(event)" class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Tanggal Setoran</label>
+                                    <input type="date" id="strTanggal" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Pilih Nasabah Pembiayaan</label>
+                                    <select id="strNasabah" required onchange="onSelectNasabahSetoran()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <!-- Filled by JS -->
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Nominal Setoran (Rp)</label>
+                                    <input type="number" id="strNominal" required min="10000" step="1000" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                            </div>
+
+                            <!-- Info Nasabah Terpilih -->
+                            <div id="selectedNasabahInfo" class="hidden mt-4 p-4 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5]">
+                                <!-- Filled by JS -->
+                            </div>
+
+                            <div class="mt-5 flex justify-end">
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-sm font-bold shadow-md transition flex items-center gap-2">
+                                    <i class="fa-solid fa-check-double"></i>
+                                    <span>Simpan Pembayaran Setoran</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Riwayat Setoran -->
+                    <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-[#D1FAE5] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-base font-bold text-[#064E3B]">Riwayat Pembayaran Setoran</h3>
+                                <p id="setoranCountSubtitle" class="text-xs text-slate-500">Menampilkan seluruh riwayat angsuran nasabah</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <div class="relative flex-1 sm:flex-initial">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                    <input type="text" id="searchSetoran" oninput="renderSetoran()" placeholder="Cari nama nasabah..." class="w-full sm:w-52 pl-9 pr-3.5 py-2 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <select id="filterBulanSetoran" onchange="renderSetoran()" class="px-3.5 py-2 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-xs font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <option value="ALL">Semua Bulan</option>
+                                    <option value="JANUARI">Januari</option>
+                                    <option value="FEBRUARI">Februari</option>
+                                    <option value="MARET">Maret</option>
+                                    <option value="APRIL">April</option>
+                                    <option value="MEI">Mei</option>
+                                    <option value="JUNI">Juni</option>
+                                    <option value="JULI">Juli</option>
+                                    <option value="AGUSTUS">Agustus</option>
+                                    <option value="SEPTEMBER">September</option>
+                                    <option value="OKTOBER">Oktober</option>
+                                    <option value="NOVEMBER">November</option>
+                                    <option value="DESEMBER">Desember</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#ECFDF5] text-[#064E3B] text-xs uppercase tracking-wider">
+                                        <th class="py-3.5 px-4 font-bold">No</th>
+                                        <th class="py-3.5 px-4 font-bold">Tanggal</th>
+                                        <th class="py-3.5 px-4 font-bold">Bulan</th>
+                                        <th class="py-3.5 px-4 font-bold">Nama Nasabah</th>
+                                        <th class="py-3.5 px-4 font-bold text-right">Nominal Setoran</th>
+                                        <th class="py-3.5 px-4 font-bold text-center">Kwitansi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="setoranTableBody" class="divide-y divide-emerald-50 text-sm">
+                                    <!-- Filled by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- TAB 4: SIMPANAN & PENGELUARAN              -->
+                <!-- ========================================== -->
+                <section id="view-simpanan" class="hidden space-y-6">
+                    <!-- Simpanan Pokok Anggota -->
+                    <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-[#D1FAE5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#ECFDF5]/60">
+                            <div>
+                                <h3 class="text-base font-bold text-[#064E3B]">Modal / Simpanan Pokok Anggota</h3>
+                                <p class="text-xs text-slate-600">87 Unit Simpanan Anggota @ Rp 500.000 = <strong class="text-emerald-800">Rp 43.500.000</strong></p>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold self-start sm:self-auto">
+                                Total: Rp 43.500.000
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Daftar Anggota Utama BMT Marota Gorontalo</p>
+                            <div id="anggotaPokokGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Simpanan Berjangka -->
+                        <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden flex flex-col">
+                            <div class="p-5 border-b border-[#D1FAE5] flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-base font-bold text-[#064E3B]">Simpanan Berjangka</h3>
+                                    <p class="text-xs text-slate-500">Investasi / simpanan khusus anggota</p>
+                                </div>
+                                <span id="totalBerjangkaBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Rp 14.000.000</span>
+                            </div>
+
+                            <!-- Form Tambah Simpanan Berjangka -->
+                            <form onsubmit="handleTambahBerjangka(event)" class="p-4 bg-[#F0FDF4] border-b border-[#D1FAE5] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="text" id="sbNama" required placeholder="Nama Penyetor" class="px-3 py-2 rounded-xl border border-[#D1FAE5] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input type="text" id="sbAlamat" required placeholder="Alamat / Domisili" class="px-3 py-2 rounded-xl border border-[#D1FAE5] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input type="number" id="sbNominal" required min="500000" step="500000" placeholder="Nominal (Rp)" class="px-3 py-2 rounded-xl border border-[#D1FAE5] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> Tambah Simpanan
+                                </button>
+                            </form>
+
+                            <div class="overflow-x-auto flex-1">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-[#ECFDF5] text-[#064E3B] text-[11px] uppercase">
+                                            <th class="py-3 px-4 font-bold">Tanggal & Nama</th>
+                                            <th class="py-3 px-4 font-bold">Unit</th>
+                                            <th class="py-3 px-4 font-bold text-right">Nominal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="berjangkaTableBody" class="divide-y divide-emerald-50 text-xs">
+                                        <!-- Filled by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Pengeluaran Non-Pembiayaan -->
+                        <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden flex flex-col">
+                            <div class="p-5 border-b border-[#D1FAE5] flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-base font-bold text-[#064E3B]">Pengeluaran Non-Pembiayaan</h3>
+                                    <p class="text-xs text-slate-500">Aset, operasional & biaya sistem BMT</p>
+                                </div>
+                                <span id="totalPengeluaranBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Rp 10.150.000</span>
+                            </div>
+
+                            <!-- Form Tambah Pengeluaran -->
+                            <form onsubmit="handleTambahPengeluaran(event)" class="p-4 bg-[#F0FDF4] border-b border-[#D1FAE5] grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <input type="text" id="pngKeterangan" required placeholder="Keterangan Pengeluaran" class="sm:col-span-2 px-3 py-2 rounded-xl border border-[#D1FAE5] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input type="number" id="pngNominal" required min="10000" step="10000" placeholder="Nominal (Rp)" class="px-3 py-2 rounded-xl border border-[#D1FAE5] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input type="date" id="pngTanggal" required class="sm:col-span-2 px-3 py-2 rounded-xl border border-[#D1FAE5] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> Catat Biaya
+                                </button>
+                            </form>
+
+                            <div class="overflow-x-auto flex-1">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-[#ECFDF5] text-[#064E3B] text-[11px] uppercase">
+                                            <th class="py-3 px-4 font-bold">Tanggal</th>
+                                            <th class="py-3 px-4 font-bold">Keterangan</th>
+                                            <th class="py-3 px-4 font-bold text-right">Nominal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pengeluaranTableBody" class="divide-y divide-emerald-50 text-xs">
+                                        <!-- Filled by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- TAB 5: SINKRONISASI GITHUB & EXPORT        -->
+                <!-- ========================================== -->
+                <section id="view-github" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- GitHub Config & Sync -->
+                        <div class="lg:col-span-2 bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden">
+                            <div class="bg-gradient-to-r from-[#064E3B] to-[#047857] px-6 py-4 text-white flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-brands fa-github text-2xl"></i>
+                                    <div>
+                                        <h3 class="font-bold text-base">Integrasi GitHub REST API</h3>
+                                        <p class="text-xs text-emerald-200">Simpan & muat database JSON BMT Marota langsung ke Repository GitHub Anda</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6 space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-[#064E3B] mb-1.5">GitHub Username / Owner</label>
+                                        <input type="text" id="ghOwner" placeholder="contoh: bmt-marota" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Nama Repository</label>
+                                        <input type="text" id="ghRepo" placeholder="contoh: keuangan-bmt-2026" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Branch</label>
+                                        <input type="text" id="ghBranch" value="main" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Path File JSON</label>
+                                        <input type="text" id="ghPath" value="data/bmt-marota-data.json" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Personal Access Token (PAT - Classic / Fine-grained dengan akses Contents)</label>
+                                    <div class="relative">
+                                        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <button type="button" onclick="toggleTokenVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-700 p-1">
+                                            <i id="tokenEyeIcon" class="fa-solid fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 mt-1">Token hanya disimpan di browser lokal Anda dan dikirim langsung ke <code>api.github.com</code>.</p>
+                                </div>
+
+                                <div class="pt-2 flex flex-wrap items-center gap-3">
+                                    <button onclick="saveGitHubConfig(true)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition flex items-center gap-2">
+                                        <i class="fa-solid fa-plug"></i>
+                                        <span>Simpan & Tes Koneksi</span>
+                                    </button>
+                                    <button onclick="pushToGitHub()" id="btnPushGH" class="px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold transition flex items-center gap-2">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                        <span>Push / Simpan ke GitHub</span>
+                                    </button>
+                                    <button onclick="pullFromGitHub()" id="btnPullGH" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition flex items-center gap-2">
+                                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                                        <span>Pull / Muat dari GitHub</span>
+                                    </button>
+                                </div>
+
+                                <!-- Sync Log Box -->
+                                <div id="ghSyncLog" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700"></div>
+                            </div>
+                        </div>
+
+                        <!-- Export / Import / Reset -->
+                        <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm p-6 space-y-4">
+                            <div>
+                                <h3 class="text-base font-bold text-[#064E3B]">Export & Manajemen Data</h3>
+                                <p class="text-xs text-slate-500">Unduh laporan spreadsheet atau cadangkan data JSON</p>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <button onclick="exportCSV('pembiayaan')" class="w-full px-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] hover:bg-emerald-100 text-[#064E3B] text-xs font-bold transition flex items-center justify-between">
+                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-csv text-emerald-600 text-base"></i> Export Pembiayaan (CSV)</span>
+                                    <i class="fa-solid fa-download text-emerald-600"></i>
+                                </button>
+
+                                <button onclick="exportCSV('setoran')" class="w-full px-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] hover:bg-emerald-100 text-[#064E3B] text-xs font-bold transition flex items-center justify-between">
+                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-csv text-emerald-600 text-base"></i> Export Setoran (CSV)</span>
+                                    <i class="fa-solid fa-download text-emerald-600"></i>
+                                </button>
+
+                                <button onclick="exportJSON()" class="w-full px-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] hover:bg-emerald-100 text-[#064E3B] text-xs font-bold transition flex items-center justify-between">
+                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-code text-amber-600 text-base"></i> Backup Lengkap (JSON)</span>
+                                    <i class="fa-solid fa-download text-amber-600"></i>
+                                </button>
+
+                                <label class="w-full px-4 py-3 rounded-xl border border-dashed border-emerald-400 bg-white hover:bg-[#F0FDF4] text-[#064E3B] text-xs font-bold transition flex items-center justify-between cursor-pointer">
+                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-import text-emerald-700 text-base"></i> Import Backup (JSON)</span>
+                                    <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
+                                    <i class="fa-solid fa-upload text-emerald-700"></i>
+                                </label>
+                            </div>
+
+                            <div class="pt-4 border-t border-emerald-100">
+                                <button onclick="openResetModal()" class="w-full px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    <span>Reset ke Data Awal Spreadsheet</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL KWITANSI DIGITAL                     -->
+    <!-- ========================================== -->
+    <div id="receiptModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-emerald-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border border-[#D1FAE5]">
+            <div id="receiptPrintArea" class="p-6 bg-white">
+                <!-- Receipt Header -->
+                <div class="text-center border-b-2 border-dashed border-emerald-200 pb-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-[#064E3B] text-white flex items-center justify-center mx-auto mb-2">
+                        <i class="fa-solid fa-mosque text-xl"></i>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-[#064E3B] tracking-tight">BMT MAROTA GORONTALO</h3>
+                    <p class="text-[11px] text-slate-500">Lembaga Keuangan Mikro Syariah • Gorontalo</p>
+                    <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">Kwitansi Setoran Resmi</span>
+                </div>
+
+                <!-- Receipt Details -->
+                <div class="space-y-2.5 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">No. Referensi</span>
+                        <strong id="rcpId" class="text-slate-800 font-mono">-</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Tanggal Bayar</span>
+                        <strong id="rcpTanggal" class="text-slate-800">-</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Bulan Angsuran</span>
+                        <strong id="rcpBulan" class="text-slate-800">-</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Nama Nasabah</span>
+                        <strong id="rcpNama" class="text-[#064E3B] font-bold">-</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Keperluan Akad</span>
+                        <strong id="rcpKeperluan" class="text-slate-800">-</strong>
+                    </div>
+
+                    <div class="my-3 py-3 border-y-2 border-dashed border-emerald-200 flex justify-between items-center">
+                        <span class="text-xs font-bold text-[#064E3B] uppercase">Nominal Diterima</span>
+                        <span id="rcpNominal" class="text-xl font-extrabold text-[#047857]">Rp 0</span>
+                    </div>
+
+                    <div class="flex justify-between text-[11px]">
+                        <span class="text-slate-500">Total Sudah Disetor</span>
+                        <strong id="rcpTotalSetor" class="text-emerald-700">Rp 0</strong>
+                    </div>
+                    <div class="flex justify-between text-[11px]">
+                        <span class="text-slate-500">Sisa Kewajiban</span>
+                        <strong id="rcpSisa" class="text-amber-600">Rp 0</strong>
+                    </div>
+                    <div class="flex justify-between text-[11px]">
+                        <span class="text-slate-500">Status Pembiayaan</span>
+                        <strong id="rcpStatus" class="text-emerald-800">-</strong>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 text-center">
+                    <p class="text-[10px] text-slate-400 italic">"Semoga transaksi ini membawa keberkahan bagi kita semua."</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Dicetak secara digital dari Sistem BMT Marota Gorontalo</p>
+                </div>
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="no-print px-6 py-4 bg-[#F0FDF4] border-t border-[#D1FAE5] flex items-center justify-end gap-2.5">
+                <button onclick="closeReceiptModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
+                    Tutup
+                </button>
+                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold transition flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Cetak Kwitansi</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL KONFIRMASI RESET DATA                -->
+    <!-- ========================================== -->
+    <div id="resetModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-emerald-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-rose-100">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+            </div>
+            <h3 class="text-center font-bold text-base text-slate-800">Reset ke Data Awal?</h3>
+            <p class="text-center text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Semua perubahan lokal akan dikembalikan ke data awal spreadsheet BMT Marota Gorontalo (17 Pembiayaan & 45 Setoran).
+            </p>
+            <div class="mt-5 flex items-center justify-center gap-2.5">
+                <button onclick="closeResetModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    Batal
+                </button>
+                <button onclick="confirmResetData()" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                    Ya, Reset Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC & DATA                    -->
+    <!-- ========================================== -->
+    <script>
+        // ==========================================
+        // 1. INITIAL DATA (EXACT FROM SPREADSHEETS)
+        // ==========================================
+        const ANGGOTA_POKOK_SAMPLE = [
+            { nama: "Dian Ardiyansyah", domisili: "Limboto" },
+            { nama: "M. Shodiq", domisili: "Bongo" },
+            { nama: "Nuri Fauzi", domisili: "Moodu" },
+            { nama: "H. Sudarmono", domisili: "Bongo" },
+            { nama: "Alfa Sabila", domisili: "Moodu" },
+            { nama: "Jamali", domisili: "Paguat" },
+            { nama: "Moh. Syahid", domisili: "Moodu" },
+            { nama: "Shidik Habie", domisili: "Bongo" },
+            { nama: "Amiruddin", domisili: "Telaga" },
+            { nama: "H. Sukirman", domisili: "Bongo" },
+            { nama: "Suroso AR", domisili: "Bongo" },
+            { nama: "Lukman Arbie", domisili: "Sidomukti" },
+            { nama: "Ahmad Berlian", domisili: "Moodu" },
+            { nama: "Asni Arbie", domisili: "Tamalate" },
+            { nama: "Mahfud Wahidin", domisili: "Bongo" },
+            { nama: "Putri Suciaty Danial", domisili: "Tamalate" }
+        ];
+
+        const INITIAL_DATA = {
+            modalPokokAnggota: 43500000,
+            simpananBerjangka: [
+                { id: 1, tanggal: "2026-01-01", nama: "Alfa Sabila Rosyad", alamat: "Moodu", nominal: 1000000, unit: 2 },
+                { id: 2, tanggal: "2026-01-01", nama: "Dian Ardansyah", alamat: "Limboto", nominal: 1000000, unit: 2 },
+                { id: 3, tanggal: "2026-01-01", nama: "Mahfud Wahidin", alamat: "Bongo", nominal: 1000000, unit: 2 },
+                { id: 4, tanggal: "2026-01-01", nama: "Putri Suciaty Danial", alamat: "Tamalate", nominal: 2000000, unit: 4 },
+                { id: 5, tanggal: "2026-01-01", nama: "Ahmad Berlian", alamat: "Kota Gorontalo", nominal: 4000000, unit: 8 },
+                { id: 6, tanggal: "2026-02-19", nama: "Asni Arif Arbie", alamat: "Kota Gorontalo", nominal: 5000000, unit: 10 }
+            ],
+            pembiayaan: [
+                { id: "PMB-001", tanggal: "2026-01-02", bulan: "Januari", nama: "SHIDIK HABIE", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET PESAWAT", nominal: 10000000, tenor: 12, marginPersen: 2.5 },
+                { id: "PMB-002", tanggal: "2026-01-23", bulan: "Januari", nama: "YAMAS SHADIKIN", kabupaten: "KOTA GORONTALO", domisili: "GORONTALO", keperluan: "KASUR", nominal: 2200000, tenor: 6, marginPersen: 2.5 },
+                { id: "PMB-003", tanggal: "2026-01-30", bulan: "Januari", nama: "H. SUDARMONO", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET PESAWAT", nominal: 10000000, tenor: 1, marginPersen: 2.5 },
+                { id: "PMB-004", tanggal: "2026-02-04", bulan: "Februari", nama: "ABDUL RASYID ZAKARIA", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET KAPAL", nominal: 1500000, tenor: 5, marginPersen: 2.5 },
+                { id: "PMB-005", tanggal: "2026-02-07", bulan: "Februari", nama: "ILHAM WAHYUDI", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "ROMBONG PENTOL", nominal: 3000000, tenor: 10, marginPersen: 2.5 },
+                { id: "PMB-006", tanggal: "2026-02-15", bulan: "Februari", nama: "LUKMAN ARBIE", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET PESAWAT", nominal: 10834760, tenor: 1, marginPersen: 2.5 },
+                { id: "PMB-007", tanggal: "2026-02-21", bulan: "Februari", nama: "EDI SUCIPTO", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "MOTOR SEKEN", nominal: 3000000, tenor: 3, marginPersen: 2.5 },
+                { id: "PMB-008", tanggal: "2026-02-25", bulan: "Februari", nama: "ZAINUL F", kabupaten: "KABUPATEN GORONTALO", domisili: "GORONTALO", keperluan: "HANDPHONE", nominal: 2000000, tenor: 4, marginPersen: 2.5 },
+                { id: "PMB-009", tanggal: "2026-03-02", bulan: "Maret", nama: "AHMAD ZAINUR", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET PESAWAT", nominal: 1811000, tenor: 1, marginPersen: 2.5 },
+                { id: "PMB-010", tanggal: "2026-03-17", bulan: "Maret", nama: "H. SUROSO AR", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET PESAWAT", nominal: 11612900, tenor: 1, marginPersen: 2.5 },
+                { id: "PMB-011", tanggal: "2026-04-27", bulan: "April", nama: "KHUSNUL SOLEHA", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET PESAWAT", nominal: 4466884, tenor: 1, marginPersen: 2.5 },
+                { id: "PMB-012", tanggal: "2026-05-16", bulan: "Mei", nama: "AHMAD ZAINUR 2", kabupaten: "KABUPATEN BOALEMO", domisili: "BONGO", keperluan: "HANDPHONE", nominal: 3000000, tenor: 5, marginPersen: 2.5 },
+                { id: "PMB-013", tanggal: "2026-06-01", bulan: "Juni", nama: "KHUSNUL", kabupaten: "KABUPATEN BOALEMO", domisili: "Gorontalo", keperluan: "MOTOR", nominal: 10000000, tenor: 12, marginPersen: 2.5 },
+                { id: "PMB-014", tanggal: "2026-07-01", bulan: "Juli", nama: "SUROSO ABDUL ROHMAN", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET", nominal: 2750000, tenor: 1, marginPersen: 2.5 },
+                { id: "PMB-015", tanggal: "2026-07-24", bulan: "Juli", nama: "AHMAD BERLIAN", kabupaten: "KOTA GORONTALO", domisili: "GORONTALO", keperluan: "PINTU & JENDELA RUMAH", nominal: 10000000, tenor: 10, marginPersen: 2.5 },
+                { id: "PMB-016", tanggal: "2026-09-07", bulan: "September", nama: "ABDULLAH ALMAKHI", kabupaten: "KABUPATEN BOALEMO", domisili: "HARAPAN", keperluan: "KASUR", nominal: 5000000, tenor: 10, marginPersen: 2.5 },
+                { id: "PMB-017", tanggal: "2026-07-21", bulan: "Juli", nama: "LUKMAN A", kabupaten: "KABUPATEN GORONTALO", domisili: "GORONTALO", keperluan: "TIKET", nominal: 2635000, tenor: 4, marginPersen: 2.5 }
+            ],
+            setoran: [
+                { id: "STR-001", tanggal: "2026-02-11", bulan: "FEBRUARI", nama: "SHIDIK HABIE", nominal: 1084000 },
+                { id: "STR-002", tanggal: "2026-02-14", bulan: "FEBRUARI", nama: "H. SUDARMONO", nominal: 10250000 },
+                { id: "STR-003", tanggal: "2026-02-15", bulan: "FEBRUARI", nama: "YAMAS SHADIKIN", nominal: 421667 },
+                { id: "STR-004", tanggal: "2026-03-03", bulan: "MARET", nama: "AHMAD ZAINUR", nominal: 1856275 },
+                { id: "STR-005", tanggal: "2026-03-07", bulan: "MARET", nama: "ABDUL RASYID ZAKARIA", nominal: 337500 },
+                { id: "STR-006", tanggal: "2026-03-08", bulan: "MARET", nama: "SHIDIK HABIE", nominal: 1084000 },
+                { id: "STR-007", tanggal: "2026-03-09", bulan: "MARET", nama: "ILHAM WAHYUDI", nominal: 375000 },
+                { id: "STR-008", tanggal: "2026-03-09", bulan: "MARET", nama: "LUKMAN ARBIE", nominal: 11105629 },
+                { id: "STR-009", tanggal: "2026-03-18", bulan: "MARET", nama: "YAMAS SHADIKIN", nominal: 422000 },
+                { id: "STR-010", tanggal: "2026-04-02", bulan: "APRIL", nama: "SHIDIK HABIE", nominal: 1084000 },
+                { id: "STR-011", tanggal: "2026-04-07", bulan: "APRIL", nama: "EDI SUCIPTO", nominal: 1075000 },
+                { id: "STR-012", tanggal: "2026-04-08", bulan: "APRIL", nama: "H. SUROSO AR", nominal: 11903223 },
+                { id: "STR-013", tanggal: "2026-04-08", bulan: "APRIL", nama: "ABDUL RASYID ZAKARIA", nominal: 337500 },
+                { id: "STR-014", tanggal: "2026-04-09", bulan: "APRIL", nama: "ILHAM WAHYUDI", nominal: 374000 },
+                { id: "STR-015", tanggal: "2026-04-13", bulan: "APRIL", nama: "EDI SUCIPTO", nominal: 1075000 },
+                { id: "STR-016", tanggal: "2026-04-24", bulan: "APRIL", nama: "YAMAS SHADIKIN", nominal: 422000 },
+                { id: "STR-017", tanggal: "2026-05-07", bulan: "MEI", nama: "ABDUL RASYID ZAKARIA", nominal: 337500 },
+                { id: "STR-018", tanggal: "2026-05-10", bulan: "MEI", nama: "YAMAS SHADIKIN", nominal: 422000 },
+                { id: "STR-019", tanggal: "2026-05-08", bulan: "MEI", nama: "EDI SUCIPTO", nominal: 1075000 },
+                { id: "STR-020", tanggal: "2026-05-08", bulan: "MEI", nama: "ILHAM WAHYUDI", nominal: 375000 },
+                { id: "STR-021", tanggal: "2026-05-08", bulan: "MEI", nama: "ZAINUL F", nominal: 2200000 },
+                { id: "STR-022", tanggal: "2026-05-30", bulan: "MEI", nama: "KHUSNUL SOLEHA", nominal: 4578556 },
+                { id: "STR-023", tanggal: "2026-06-02", bulan: "JUNI", nama: "SHIDIK HABIE", nominal: 1084000 },
+                { id: "STR-024", tanggal: "2026-06-05", bulan: "JUNI", nama: "ABDUL RASYID ZAKARIA", nominal: 337500 },
+                { id: "STR-025", tanggal: "2026-06-09", bulan: "JUNI", nama: "AHMAD ZAINUR 2", nominal: 675000 },
+                { id: "STR-026", tanggal: "2026-07-06", bulan: "JULI", nama: "YAMAS SHADIKIN", nominal: 422000 },
+                { id: "STR-027", tanggal: "2026-07-07", bulan: "JULI", nama: "SHIDIK HABIE", nominal: 1084000 },
+                { id: "STR-028", tanggal: "2026-07-11", bulan: "JULI", nama: "ABDUL RASYID ZAKARIA", nominal: 337500 },
+                { id: "STR-029", tanggal: "2026-07-17", bulan: "JULI", nama: "SUROSO ABDUL ROHMAN", nominal: 2818750 },
+                { id: "STR-030", tanggal: "2026-07-18", bulan: "JULI", nama: "ILHAM WAHYUDI", nominal: 375000 },
+                { id: "STR-031", tanggal: "2026-07-18", bulan: "JULI", nama: "ILHAM WAHYUDI", nominal: 375000 },
+                { id: "STR-032", tanggal: "2026-07-20", bulan: "JULI", nama: "AHMAD ZAINUR 2", nominal: 675000 },
+                { id: "STR-033", tanggal: "2026-08-05", bulan: "AGUSTUS", nama: "YAMAS SHADIKIN", nominal: 422000 },
+                { id: "STR-034", tanggal: "2026-08-07", bulan: "AGUSTUS", nama: "SHIDIK HABIE", nominal: 1084000 },
+                { id: "STR-035", tanggal: "2026-08-18", bulan: "AGUSTUS", nama: "ILHAM WAHYUDI", nominal: 375000 },
+                { id: "STR-036", tanggal: "2026-08-22", bulan: "AGUSTUS", nama: "AHMAD ZAINUR 2", nominal: 675000 },
+                { id: "STR-037", tanggal: "2026-09-04", bulan: "SEPTEMBER", nama: "AHMAD BERLIAN", nominal: 1250000 },
+                { id: "STR-038", tanggal: "2026-09-08", bulan: "SEPTEMBER", nama: "KHUSNUL", nominal: 1084000 },
+                { id: "STR-039", tanggal: "2026-09-10", bulan: "SEPTEMBER", nama: "AHMAD ZAINUR 2", nominal: 675000 },
+                { id: "STR-040", tanggal: "2026-09-10", bulan: "SEPTEMBER", nama: "AHMAD ZAINUR 2", nominal: 675000 },
+                { id: "STR-041", tanggal: "2026-10-06", bulan: "OKTOBER", nama: "SHIDIK HABIE", nominal: 1084000 },
+                { id: "STR-042", tanggal: "2026-10-10", bulan: "OKTOBER", nama: "ILHAM WAHYUDI", nominal: 750000 },
+                { id: "STR-043", tanggal: "2026-10-11", bulan: "OKTOBER", nama: "KHUSNUL", nominal: 1084000 },
+                { id: "STR-044", tanggal: "2026-10-24", bulan: "OKTOBER", nama: "ABDULLAH ALMAKHI", nominal: 625000 },
+                { id: "STR-045", tanggal: "2026-11-11", bulan: "NOVEMBER", nama: "KHUSNUL", nominal: 1084000 }
+            ],
+            pengeluaran: [
+                { id: "PNG-001", tanggal: "2026-01-01", keterangan: "ASET TAK GERAK", nominal: 9550000 },
+                { id: "PNG-002", tanggal: "2026-02-13", keterangan: "PEMBAYARAN BIAYA APLIKASI BMT", nominal: 600000 }
+            ]
+        };
+
+        const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        const STORAGE_KEY = "bmt_marota_gorontalo_data_v1";
+        const GH_CONFIG_KEY = "bmt_marota_gorontalo_gh_v1";
+
+        let appData = null;
+        let ghConfig = { owner: "", repo: "", branch: "main", path: "data/bmt-marota-data.json", token: "", connected: false };
+        let cashflowChartInstance = null;
+        let statusChartInstance = null;
+
+        // ==========================================
+        // 2. INITIALIZATION & STORAGE
+        // ==========================================
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    appData = JSON.parse(saved);
+                } else {
+                    appData = JSON.parse(JSON.stringify(INITIAL_DATA));
+                    saveState();
+                }
+            } catch (e) {
+                console.error("Error loading state:", e);
+                appData = JSON.parse(JSON.stringify(INITIAL_DATA));
+            }
+
+            try {
+                const savedGH = localStorage.getItem(GH_CONFIG_KEY);
+                if (savedGH) {
+                    ghConfig = { ...ghConfig, ...JSON.parse(savedGH) };
+                }
+            } catch (e) {
+                console.error("Error loading GH config:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                console.error("Error saving state:", e);
+            }
+        }
+
+        // ==========================================
+        // 3. HELPERS & CALCULATIONS
+        // ==========================================
+        function formatRp(num) {
+            const val = Math.round(Number(num) || 0);
+            const prefix = val < 0 ? "-Rp " : "Rp ";
+            return prefix + Math.abs(val).toLocaleString("id-ID");
+        }
+
+        function getMonthNameFromDate(dateStr) {
+            if (!dateStr) return "Januari";
+            const parts = dateStr.split("-");
+            const idx = parseInt(parts[1], 10) - 1;
+            return MONTHS[idx] || "Januari";
+        }
+
+        function calcPembiayaanMetrics(p) {
+            const marginPersen = Number(p.marginPersen ?? 2.5);
+            const tenor = Number(p.tenor || 1);
+            const nominal = Number(p.nominal || 0);
+            const totalMargin = nominal * (marginPersen / 100) * tenor;
+            const totalKewajiban = Math.round(nominal + totalMargin);
+            const cicilanPerBulan = Math.ceil(totalKewajiban / tenor);
+
+            const totalSetoran = appData.setoran
+                .filter(s => s.nama.trim().toUpperCase() === p.nama.trim().toUpperCase())
+                .reduce((sum, s) => sum + Number(s.nominal || 0), 0);
+
+            const sisaTagihan = Math.max(0, totalKewajiban - totalSetoran);
+            const isLunas = totalSetoran >= (totalKewajiban - 5000);
+            const progress = Math.min(100, Math.round((totalSetoran / totalKewajiban) * 100));
+
+            return {
+                totalMargin,
+                totalKewajiban,
+                cicilanPerBulan,
+                totalSetoran,
+                sisaTagihan: isLunas ? 0 : sisaTagihan,
+                status: isLunas ? "LUNAS" : "BERJALAN",
+                progress: isLunas ? 100 : progress
+            };
+        }
+
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            const colors = {
+                success: "bg-[#064E3B] text-white border-emerald-400",
+                error: "bg-rose-700 text-white border-rose-400",
+                info: "bg-amber-600 text-white border-amber-300"
+            };
+            const icons = {
+                success: "fa-circle-check text-emerald-300",
+                error: "fa-circle-xmark text-rose-200",
+                info: "fa-circle-info text-amber-200"
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border-l-4 shadow-lg text-xs font-semibold transform transition-all duration-300 translate-x-4 opacity-0 ${colors[type] || colors.success}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-x-4", "opacity-0");
+            });
+
+            setTimeout(() => {
+                toast.classList.add("translate-x-4", "opacity-0");
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ==========================================
+        // 4. NAVIGATION & UI
+        // ==========================================
+        const PAGE_META = {
+            dashboard: { title: "Dashboard & Rekap Keuangan", sub: "Ringkasan kinerja keuangan syariah BMT Marota Gorontalo" },
+            pembiayaan: { title: "Pendaftaran & Data Pembiayaan", sub: "Kelola akad murabahah, kalkulator margin, dan progres pelunasan" },
+            setoran: { title: "Pembayaran Setoran", sub: "Catat angsuran nasabah dan cetak kwitansi digital resmi" },
+            simpanan: { title: "Simpanan & Pengeluaran", sub: "Modal pokok anggota, simpanan berjangka, dan biaya operasional" },
+            github: { title: "Sinkronisasi GitHub & Export", sub: "Hubungkan database JSON ke GitHub Repository & unduh laporan CSV" }
+        };
+
+        function switchTab(tabId) {
+            ["dashboard", "pembiayaan", "setoran", "simpanan", "github"].forEach(id => {
+                document.getElementById(`view-${id}`).classList.add("hidden");
+                const navBtn = document.getElementById(`nav-${id}`);
+                navBtn.classList.remove("bg-[#10B981]", "text-white", "shadow-md");
+                navBtn.classList.add("text-emerald-100", "hover:bg-emerald-800/70");
+            });
+
+            document.getElementById(`view-${tabId}`).classList.remove("hidden");
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            activeBtn.classList.add("bg-[#10B981]", "text-white", "shadow-md");
+            activeBtn.classList.remove("text-emerald-100", "hover:bg-emerald-800/70");
+
+            document.getElementById("pageTitle").textContent = PAGE_META[tabId].title;
+            document.getElementById("pageSubtitle").textContent = PAGE_META[tabId].sub;
+
+            toggleMobileMenu(false);
+
+            if (tabId === "dashboard") renderDashboard();
+            if (tabId === "pembiayaan") renderPembiayaan();
+            if (tabId === "setoran") { populateNasabahDropdown(); renderSetoran(); }
+            if (tabId === "simpanan") renderSimpanan();
+            if (tabId === "github") renderGitHubForm();
+        }
+
+        function toggleMobileMenu(show) {
+            const sidebar = document.getElementById("sidebar");
+            const backdrop = document.getElementById("mobileBackdrop");
+            if (show) {
+                sidebar.classList.remove("-translate-x-full");
+                backdrop.classList.remove("hidden");
+            } else {
+                sidebar.classList.add("-translate-x-full");
+                backdrop.classList.add("hidden");
+            }
+        }
+
+        function updateGitHubBadge() {
+            const badge = document.getElementById("ghStatusBadge");
+            const text = document.getElementById("ghStatusText");
+            if (ghConfig.connected && ghConfig.owner && ghConfig.repo) {
+                badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100";
+                text.textContent = `Tersambung: ${ghConfig.repo}`;
+            } else {
+                badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100";
+                text.textContent = "Mode Lokal";
+            }
+        }
+
+        // ==========================================
+        // 5. DASHBOARD & CHARTS
+        // ==========================================
+        function renderDashboard() {
+            const selectedMonth = document.getElementById("dashMonthFilter").value;
+
+            const modalPokok = appData.modalPokokAnggota;
+            const totalBerjangka = appData.simpananBerjangka.reduce((s, x) => s + Number(x.nominal || 0), 0);
+            const totalModal = modalPokok + totalBerjangka;
+
+            const filteredPembiayaan = selectedMonth === "ALL"
+                ? appData.pembiayaan
+                : appData.pembiayaan.filter(p => p.bulan.toLowerCase() === selectedMonth.toLowerCase());
+
+            const filteredSetoran = selectedMonth === "ALL"
+                ? appData.setoran
+                : appData.setoran.filter(s => s.bulan.toLowerCase() === selectedMonth.toLowerCase());
+
+            const totalPembiayaan = filteredPembiayaan.reduce((s, p) => s + Number(p.nominal || 0), 0);
+            const totalSetoran = filteredSetoran.reduce((s, x) => s + Number(x.nominal || 0), 0);
+            const totalPengeluaran = appData.pengeluaran.reduce((s, x) => s + Number(x.nominal || 0), 0);
+
+            // Global liquidity always uses all-time cashflow
+            const allPembiayaan = appData.pembiayaan.reduce((s, p) => s + Number(p.nominal || 0), 0);
+            const allSetoran = appData.setoran.reduce((s, x) => s + Number(x.nominal || 0), 0);
+            const sisaKasTotal = (modalPokok + totalBerjangka + allSetoran) - (allPembiayaan + totalPengeluaran);
+            const sisaKasPokok = (modalPokok + allSetoran) - (allPembiayaan + totalPengeluaran);
+
+            let totalTagihan = 0;
+            let totalPiutang = 0;
+            let countLunas = 0;
+            let countBerjalan = 0;
+
+            appData.pembiayaan.forEach(p => {
+                const m = calcPembiayaanMetrics(p);
+                totalTagihan += m.totalKewajiban;
+                totalPiutang += m.sisaTagihan;
+                if (m.status === "LUNAS") countLunas++;
+                else countBerjalan++;
+            });
+
+            document.getElementById("kpiTotalModal").textContent = formatRp(totalModal);
+            document.getElementById("kpiModalPokok").textContent = formatRp(modalPokok);
+            document.getElementById("kpiSimpananBerjangka").textContent = formatRp(totalBerjangka);
+            document.getElementById("kpiTotalPembiayaan").textContent = formatRp(totalPembiayaan);
+            document.getElementById("kpiCountPembiayaan").textContent = `${filteredPembiayaan.length} Transaksi`;
+            document.getElementById("kpiTotalTagihan").textContent = `Tagihan: ${formatRp(totalTagihan)}`;
+            document.getElementById("kpiTotalSetoran").textContent = formatRp(totalSetoran);
+            document.getElementById("kpiCountSetoran").textContent = `${filteredSetoran.length} Kali Setor`;
+            document.getElementById("kpiPiutang").textContent = `Piutang: ${formatRp(totalPiutang)}`;
+            document.getElementById("kpiSisaKas").textContent = formatRp(sisaKasTotal);
+            document.getElementById("kpiSisaKasPokok").textContent = formatRp(sisaKasPokok);
+            document.getElementById("kpiPengeluaran").textContent = formatRp(totalPengeluaran);
+
+            // Monthly Recap Table & Chart Data
+            const monthlyPembiayaan = [];
+            const monthlySetoran = [];
+            const tbody = document.getElementById("monthlyRecapBody");
+            tbody.innerHTML = "";
+
+            MONTHS.forEach(m => {
+                const pSum = appData.pembiayaan
+                    .filter(p => p.bulan.toLowerCase() === m.toLowerCase())
+                    .reduce((s, x) => s + Number(x.nominal || 0), 0);
+                const sSum = appData.setoran
+                    .filter(s => s.bulan.toLowerCase() === m.toLowerCase())
+                    .reduce((s, x) => s + Number(x.nominal || 0), 0);
+
+                monthlyPembiayaan.push(pSum);
+                monthlySetoran.push(sSum);
+
+                if (pSum > 0 || sSum > 0) {
+                    const net = sSum - pSum;
+                    const tr = document.createElement("tr");
+                    tr.className = "hover:bg-[#F0FDF4] transition";
+                    tr.innerHTML = `
+                        <td class="py-3 px-5 font-bold text-[#064E3B]">${m} 2026</td>
+                        <td class="py-3 px-5 text-right font-semibold text-amber-700">${formatRp(pSum)}</td>
+                        <td class="py-3 px-5 text-right font-semibold text-emerald-700">${formatRp(sSum)}</td>
+                        <td class="py-3 px-5 text-right font-bold ${net >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${net >= 0 ? '+' : ''}${formatRp(net)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                }
+            });
+
+            // Render Bar Chart
+            const ctxBar = document.getElementById("cashflowChart").getContext("2d");
+            if (cashflowChartInstance) cashflowChartInstance.destroy();
+            cashflowChartInstance = new Chart(ctxBar, {
+                type: "bar",
+                data: {
+                    labels: MONTHS.map(m => m.slice(0, 3)),
+                    datasets: [
+                        {
+                            label: "Pembiayaan Keluar",
+                            data: monthlyPembiayaan,
+                            backgroundColor: "#D97706",
+                            borderRadius: 6,
+                        },
+                        {
+                            label: "Setoran Masuk",
+                            data: monthlySetoran,
+                            backgroundColor: "#10B981",
+                            borderRadius: 6,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: "top", labels: { font: { family: "Plus Jakarta Sans", size: 11, weight: "600" } } }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: val => "Rp " + (val / 1000000).toFixed(0) + "jt",
+                                font: { family: "Plus Jakarta Sans", size: 11 }
+                            },
+                            grid: { color: "#ECFDF5" }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: "Plus Jakarta Sans", size: 11 } }
+                        }
+                    }
+                }
+            });
+
+            // Render Doughnut Chart
+            const ctxDoughnut = document.getElementById("statusChart").getContext("2d");
+            if (statusChartInstance) statusChartInstance.destroy();
+            statusChartInstance = new Chart(ctxDoughnut, {
+                type: "doughnut",
+                data: {
+                    labels: ["Lunas", "Berjalan"],
+                    datasets: [{
+                        data: [countLunas, countBerjalan],
+                        backgroundColor: ["#10B981", "#F59E0B"],
+                        borderWidth: 0,
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: "70%",
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            document.getElementById("statusSummaryBadges").innerHTML = `
+                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-center">
+                    <p class="text-[11px] font-semibold text-emerald-700">Lunas</p>
+                    <p class="text-lg font-extrabold text-[#064E3B]">${countLunas} <span class="text-xs font-normal">Akad</span></p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100 text-center">
+                    <p class="text-[11px] font-semibold text-amber-700">Berjalan</p>
+                    <p class="text-lg font-extrabold text-amber-800">${countBerjalan} <span class="text-xs font-normal">Akad</span></p>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 6. PEMBIAYAAN MODULE
+        // ==========================================
+        function updateSimulasiPembiayaan() {
+            const nominal = Number(document.getElementById("pmbNominal").value || 0);
+            const tenor = Number(document.getElementById("pmbTenor").value || 1);
+            const margin = Number(document.getElementById("pmbMargin").value || 0);
+
+            const totalMargin = nominal * (margin / 100) * tenor;
+            const totalTagihan = Math.round(nominal + totalMargin);
+            const cicilan = tenor > 0 ? Math.ceil(totalTagihan / tenor) : 0;
+
+            document.getElementById("simTotalMargin").textContent = formatRp(totalMargin);
+            document.getElementById("simTotalTagihan").textContent = formatRp(totalTagihan);
+            document.getElementById("simCicilan").textContent = formatRp(cicilan);
+        }
+
+        function handleTambahPembiayaan(e) {
+            e.preventDefault();
+            const tanggal = document.getElementById("pmbTanggal").value;
+            const nama = document.getElementById("pmbNama").value.trim().toUpperCase();
+            const kabupaten = document.getElementById("pmbKabupaten").value;
+            const domisili = document.getElementById("pmbDomisili").value.trim().toUpperCase();
+            const keperluan = document.getElementById("pmbKeperluan").value.trim().toUpperCase();
+            const nominal = Number(document.getElementById("pmbNominal").value);
+            const tenor = Number(document.getElementById("pmbTenor").value);
+            const marginPersen = Number(document.getElementById("pmbMargin").value);
+
+            const nextNum = String(appData.pembiayaan.length + 1).padStart(3, "0");
+            const newItem = {
+                id: `PMB-${nextNum}`,
+                tanggal,
+                bulan: getMonthNameFromDate(tanggal),
+                nama,
+                kabupaten,
+                domisili,
+                keperluan,
+                nominal,
+                tenor,
+                marginPersen
+            };
+
+            appData.pembiayaan.unshift(newItem);
+            saveState();
+            e.target.reset();
+            document.getElementById("pmbTanggal").value = new Date().toISOString().split("T")[0];
+            document.getElementById("pmbTenor").value = 10;
+            document.getElementById("pmbMargin").value = 2.5;
+            updateSimulasiPembiayaan();
+
+            renderPembiayaan();
+            showToast(`Pembiayaan ${nama} (${formatRp(nominal)}) berhasil ditambahkan!`, "success");
+        }
+
+        function renderPembiayaan() {
+            const q = (document.getElementById("searchPembiayaan").value || "").toLowerCase();
+            const statusFilter = document.getElementById("filterStatusPembiayaan").value;
+            const tbody = document.getElementById("pembiayaanTableBody");
+            tbody.innerHTML = "";
+
+            const rows = appData.pembiayaan.filter(p => {
+                const m = calcPembiayaanMetrics(p);
+                const matchText = p.nama.toLowerCase().includes(q) || p.keperluan.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+                const matchStatus = statusFilter === "ALL" || m.status === statusFilter;
+                return matchText && matchStatus;
+            });
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">Tidak ada data pembiayaan yang cocok.</td></tr>`;
+                return;
+            }
+
+            rows.forEach(p => {
+                const m = calcPembiayaanMetrics(p);
+                const isLunas = m.status === "LUNAS";
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-[#F0FDF4]/80 transition";
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                        <span class="font-mono text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">${p.id}</span>
+                        <div class="text-xs text-slate-500 mt-1">${p.tanggal}</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-bold text-[#064E3B] text-sm">${p.nama}</div>
+                        <div class="text-xs text-slate-500">${p.keperluan} • ${p.domisili}</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                        <div class="font-bold text-slate-800">${formatRp(p.nominal)}</div>
+                        <div class="text-xs text-slate-500">${p.tenor} bln (${p.marginPersen}%/bln)</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                        <div class="font-bold text-[#047857]">${formatRp(m.totalKewajiban)}</div>
+                        <div class="text-[11px] text-amber-700 font-medium">Cicilan: ${formatRp(m.cicilanPerBulan)}/bln</div>
+                    </td>
+                    <td class="py-3.5 px-4 min-w-[180px]">
+                        <div class="flex justify-between text-[11px] mb-1">
+                            <span class="font-semibold text-emerald-700">Masuk: ${formatRp(m.totalSetoran)}</span>
+                            <span class="font-bold text-slate-700">${m.progress}%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-emerald-100 overflow-hidden">
+                            <div class="h-full rounded-full ${isLunas ? 'bg-emerald-500' : 'bg-amber-500'}" style="width: ${m.progress}%"></div>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-1">Sisa: <strong class="${isLunas ? 'text-emerald-600' : 'text-rose-600'}">${formatRp(m.sisaTagihan)}</strong></div>
+                    </td>
+                    <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                        <div class="flex flex-col items-center gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isLunas ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                ${m.status}
+                            </span>
+                            ${!isLunas ? `<button onclick="quickBayar('${p.nama.replace(/'/g, "\\'")}')" class="text-[11px] font-bold text-[#047857] hover:underline flex items-center gap-1"><i class="fa-solid fa-money-bill-wave"></i> Bayar</button>` : ''}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function quickBayar(nama) {
+            switchTab("setoran");
+            const select = document.getElementById("strNasabah");
+            select.value = nama;
+            onSelectNasabahSetoran();
+            document.getElementById("strNominal").focus();
+        }
+
+        // ==========================================
+        // 7. SETORAN & KWITANSI MODULE
+        // ==========================================
+        function populateNasabahDropdown() {
+            const select = document.getElementById("strNasabah");
+            const currentVal = select.value;
+            select.innerHTML = `<option value="">-- Pilih Nasabah --</option>`;
+
+            appData.pembiayaan.forEach(p => {
+                const m = calcPembiayaanMetrics(p);
+                const opt = document.createElement("option");
+                opt.value = p.nama;
+                opt.textContent = `${p.nama} — ${m.status === 'LUNAS' ? 'LUNAS' : 'Sisa ' + formatRp(m.sisaTagihan)}`;
+                select.appendChild(opt);
+            });
+
+            if (currentVal) select.value = currentVal;
+        }
+
+        function onSelectNasabahSetoran() {
+            const nama = document.getElementById("strNasabah").value;
+            const infoBox = document.getElementById("selectedNasabahInfo");
+            if (!nama) {
+                infoBox.classList.add("hidden");
+                return;
+            }
+
+            const p = appData.pembiayaan.find(x => x.nama === nama);
+            if (!p) return;
+            const m = calcPembiayaanMetrics(p);
+
+            const rekomendasi = m.sisaTagihan > 0 ? Math.min(m.cicilanPerBulan, m.sisaTagihan) : m.cicilanPerBulan;
+            document.getElementById("strNominal").value = rekomendasi;
+
+            infoBox.classList.remove("hidden");
+            infoBox.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs font-bold text-[#064E3B]">${p.nama} (${p.keperluan})</p>
+                        <p class="text-[11px] text-slate-600">Total Kewajiban: <strong>${formatRp(m.totalKewajiban)}</strong> • Sudah Setor: <strong class="text-emerald-700">${formatRp(m.totalSetoran)}</strong></p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <p class="text-[11px] text-slate-500">Sisa Tagihan</p>
+                            <p class="text-sm font-extrabold ${m.status === 'LUNAS' ? 'text-emerald-600' : 'text-amber-600'}">${formatRp(m.sisaTagihan)}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${m.status === 'LUNAS' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${m.progress}%</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleTambahSetoran(e) {
+            e.preventDefault();
+            const tanggal = document.getElementById("strTanggal").value;
+            const nama = document.getElementById("strNasabah").value;
+            const nominal = Number(document.getElementById("strNominal").value);
+
+            if (!nama || nominal <= 0) return;
+
+            const nextNum = String(appData.setoran.length + 1).padStart(3, "0");
+            const newSetoran = {
+                id: `STR-${nextNum}`,
+                tanggal,
+                bulan: getMonthNameFromDate(tanggal).toUpperCase(),
+                nama,
+                nominal
+            };
+
+            appData.setoran.push(newSetoran);
+            saveState();
+            e.target.reset();
+            document.getElementById("strTanggal").value = new Date().toISOString().split("T")[0];
+            document.getElementById("selectedNasabahInfo").classList.add("hidden");
+
+            populateNasabahDropdown();
+            renderSetoran();
+            showToast(`Setoran ${nama} sebesar ${formatRp(nominal)} berhasil dicatat!`, "success");
+        }
+
+        function renderSetoran() {
+            const q = (document.getElementById("searchSetoran").value || "").toLowerCase();
+            const bulanFilter = document.getElementById("filterBulanSetoran").value;
+            const tbody = document.getElementById("setoranTableBody");
+            tbody.innerHTML = "";
+
+            const list = [...appData.setoran].reverse().filter(s => {
+                const matchName = s.nama.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+                const matchBulan = bulanFilter === "ALL" || s.bulan.toUpperCase() === bulanFilter;
+                return matchName && matchBulan;
+            });
+
+            const totalShown = list.reduce((sum, x) => sum + Number(x.nominal || 0), 0);
+            document.getElementById("setoranCountSubtitle").textContent = `Menampilkan ${list.length} transaksi • Total: ${formatRp(totalShown)}`;
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">Tidak ada riwayat setoran.</td></tr>`;
+                return;
+            }
+
+            list.forEach((s, idx) => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-[#F0FDF4]/80 transition";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 text-xs font-mono text-slate-500">${list.length - idx}</td>
+                    <td class="py-3 px-4 text-xs font-medium text-slate-700 whitespace-nowrap">${s.tanggal}</td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold">${s.bulan}</span></td>
+                    <td class="py-3 px-4 font-bold text-[#064E3B]">${s.nama}</td>
+                    <td class="py-3 px-4 text-right font-extrabold text-[#047857] whitespace-nowrap">${formatRp(s.nominal)}</td>
+                    <td class="py-3 px-4 text-center">
+                        <button onclick="openReceiptModal('${s.id}')" class="px-3 py-1.5 rounded-lg bg-[#ECFDF5] hover:bg-emerald-200 text-[#064E3B] text-xs font-bold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-receipt"></i> Kwitansi
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openReceiptModal(setoranId) {
+            const s = appData.setoran.find(x => x.id === setoranId);
+            if (!s) return;
+
+            const p = appData.pembiayaan.find(x => x.nama.trim().toUpperCase() === s.nama.trim().toUpperCase());
+            const m = p ? calcPembiayaanMetrics(p) : null;
+
+            document.getElementById("rcpId").textContent = s.id;
+            document.getElementById("rcpTanggal").textContent = s.tanggal;
+            document.getElementById("rcpBulan").textContent = s.bulan;
+            document.getElementById("rcpNama").textContent = s.nama;
+            document.getElementById("rcpKeperluan").textContent = p ? p.keperluan : "Pembiayaan BMT";
+            document.getElementById("rcpNominal").textContent = formatRp(s.nominal);
+            document.getElementById("rcpTotalSetor").textContent = m ? formatRp(m.totalSetoran) : formatRp(s.nominal);
+            document.getElementById("rcpSisa").textContent = m ? formatRp(m.sisaTagihan) : "-";
+            document.getElementById("rcpStatus").textContent = m ? m.status : "TERCATAT";
+
+            const modal = document.getElementById("receiptModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById("receiptModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // ==========================================
+        // 8. SIMPANAN & PENGELUARAN MODULE
+        // ==========================================
+        function renderSimpanan() {
+            // Anggota Pokok Grid
+            const grid = document.getElementById("anggotaPokokGrid");
+            grid.innerHTML = "";
+            ANGGOTA_POKOK_SAMPLE.forEach(a => {
+                const div = document.createElement("div");
+                div.className = "p-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/60 flex items-center gap-3";
+                div.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">${a.nama.charAt(0)}</div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-[#064E3B] truncate">${a.nama}</p>
+                        <p class="text-[11px] text-slate-500 truncate">${a.domisili}</p>
+                    </div>
+                `;
+                grid.appendChild(div);
+            });
+
+            // Simpanan Berjangka Table
+            const totalSB = appData.simpananBerjangka.reduce((s, x) => s + Number(x.nominal || 0), 0);
+            document.getElementById("totalBerjangkaBadge").textContent = formatRp(totalSB);
+            const sbBody = document.getElementById("berjangkaTableBody");
+            sbBody.innerHTML = "";
+            appData.simpananBerjangka.forEach(sb => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-[#F0FDF4]";
+                tr.innerHTML = `
+                    <td class="py-3 px-4">
+                        <div class="font-bold text-[#064E3B]">${sb.nama}</div>
+                        <div class="text-[11px] text-slate-500">${sb.tanggal} • ${sb.alamat}</div>
+                    </td>
+                    <td class="py-3 px-4 font-semibold text-slate-600">${sb.unit} Unit</td>
+                    <td class="py-3 px-4 text-right font-bold text-emerald-700">${formatRp(sb.nominal)}</td>
+                `;
+                sbBody.appendChild(tr);
+            });
+
+            // Pengeluaran Table
+            const totalPNG = appData.pengeluaran.reduce((s, x) => s + Number(x.nominal || 0), 0);
+            document.getElementById("totalPengeluaranBadge").textContent = formatRp(totalPNG);
+            const pngBody = document.getElementById("pengeluaranTableBody");
+            pngBody.innerHTML = "";
+            appData.pengeluaran.forEach(pg => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-[#F0FDF4]";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${pg.tanggal}</td>
+                    <td class="py-3 px-4 font-bold text-slate-800">${pg.keterangan}</td>
+                    <td class="py-3 px-4 text-right font-bold text-rose-600 whitespace-nowrap">${formatRp(pg.nominal)}</td>
+                `;
+                pngBody.appendChild(tr);
+            });
+        }
+
+        function handleTambahBerjangka(e) {
+            e.preventDefault();
+            const nama = document.getElementById("sbNama").value.trim();
+            const alamat = document.getElementById("sbAlamat").value.trim();
+            const nominal = Number(document.getElementById("sbNominal").value);
+            const unit = Math.max(1, Math.round(nominal / 500000));
+
+            appData.simpananBerjangka.push({
+                id: appData.simpananBerjangka.length + 1,
+                tanggal: new Date().toISOString().split("T")[0],
+                nama, alamat, nominal, unit
+            });
+            saveState();
+            e.target.reset();
+            renderSimpanan();
+            showToast(`Simpanan berjangka ${nama} (${formatRp(nominal)}) ditambahkan.`, "success");
+        }
+
+        function handleTambahPengeluaran(e) {
+            e.preventDefault();
+            const keterangan = document.getElementById("pngKeterangan").value.trim().toUpperCase();
+            const nominal = Number(document.getElementById("pngNominal").value);
+            const tanggal = document.getElementById("pngTanggal").value;
+
+            const nextId = `PNG-${String(appData.pengeluaran.length + 1).padStart(3, "0")}`;
+            appData.pengeluaran.push({ id: nextId, tanggal, keterangan, nominal });
+            saveState();
+            e.target.reset();
+            document.getElementById("pngTanggal").value = new Date().toISOString().split("T")[0];
+            renderSimpanan();
+            showToast(`Pengeluaran ${keterangan} dicatat.`, "info");
+        }
+
+        // ==========================================
+        // 9. GITHUB REST API INTEGRATION & EXPORT
+        // ==========================================
+        function renderGitHubForm() {
+            document.getElementById("ghOwner").value = ghConfig.owner || "";
+            document.getElementById("ghRepo").value = ghConfig.repo || "";
+            document.getElementById("ghBranch").value = ghConfig.branch || "main";
+            document.getElementById("ghPath").value = ghConfig.path || "data/bmt-marota-data.json";
+            document.getElementById("ghToken").value = ghConfig.token || "";
+        }
+
+        function toggleTokenVisibility() {
+            const input = document.getElementById("ghToken");
+            const icon = document.getElementById("tokenEyeIcon");
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        }
+
+        function setSyncLog(msg, isError = false) {
+            const box = document.getElementById("ghSyncLog");
+            box.classList.remove("hidden");
+            box.className = `p-3.5 rounded-xl border text-xs font-mono ${isError ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-800'}`;
+            box.textContent = `[${new Date().toLocaleTimeString("id-ID")}] ${msg}`;
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = "";
+            bytes.forEach(b => binary += String.fromCharCode(b));
+            return btoa(binary);
+        }
+
+        function base64ToUtf8(b64) {
+            const binary = atob(b64.replace(/\s/g, ""));
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+        }
+
+        async function saveGitHubConfig(testConnection = false) {
+            ghConfig.owner = document.getElementById("ghOwner").value.trim();
+            ghConfig.repo = document.getElementById("ghRepo").value.trim();
+            ghConfig.branch = document.getElementById("ghBranch").value.trim() || "main";
+            ghConfig.path = document.getElementById("ghPath").value.trim() || "data/bmt-marota-data.json";
+            ghConfig.token = document.getElementById("ghToken").value.trim();
+
+            if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
+                showToast("Harap lengkapi Owner, Repository, dan Personal Access Token.", "error");
+                return false;
+            }
+
+            if (testConnection) {
+                setSyncLog("Menguji koneksi ke GitHub API...");
+                try {
+                    const res = await fetch(`https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}`, {
+                        headers: {
+                            "Authorization": `Bearer ${ghConfig.token}`,
+                            "Accept": "application/vnd.github+json"
+                        }
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}: Repository tidak ditemukan atau token tidak valid.`);
+                    const repoInfo = await res.json();
+                    ghConfig.connected = true;
+                    localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+                    updateGitHubBadge();
+                    setSyncLog(`Berhasil tersambung ke ${repoInfo.full_name} (Default branch: ${repoInfo.default_branch}).`);
+                    showToast("Koneksi GitHub berhasil!", "success");
+                    return true;
+                } catch (err) {
+                    ghConfig.connected = false;
+                    localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+                    updateGitHubBadge();
+                    setSyncLog(`Gagal tersambung: ${err.message}`, true);
+                    showToast("Gagal tersambung ke GitHub.", "error");
+                    return false;
+                }
+            }
+            localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+            return true;
+        }
+
+        async function pushToGitHub() {
+            const ok = await saveGitHubConfig(false);
+            if (!ok) return;
+
+            setSyncLog("Mengambil metadata file & mengirim data ke GitHub...");
+            const apiUrl = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}`;
+            const headers = {
+                "Authorization": `Bearer ${ghConfig.token}`,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+            };
+
+            try {
+                let sha = undefined;
+                const getRes = await fetch(`${apiUrl}?ref=${ghConfig.branch}`, { headers });
+                if (getRes.ok) {
+                    const existing = await getRes.json();
+                    sha = existing.sha;
+                }
+
+                const payload = {
+                    message: `Update data BMT Marota Gorontalo (${new Date().toLocaleString("id-ID")})`,
+                    content: utf8ToBase64(JSON.stringify(appData, null, 2)),
+                    branch: ghConfig.branch
+                };
+                if (sha) payload.sha = sha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: "PUT",
+                    headers,
+                    body: JSON.stringify(payload)
+                });
+
+                if (!putRes.ok) {
+                    const errJson = await putRes.json();
+                    throw new Error(errJson.message || `HTTP ${putRes.status}`);
+                }
+
+                ghConfig.connected = true;
+                localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+                updateGitHubBadge();
+                setSyncLog(`Data berhasil disimpan (Push) ke ${ghConfig.owner}/${ghConfig.repo}/${ghConfig.path}!`);
+                showToast("Berhasil Push data ke GitHub!", "success");
+            } catch (err) {
+                setSyncLog(`Gagal Push ke GitHub: ${err.message}`, true);
+                showToast("Gagal Push ke GitHub.", "error");
+            }
+        }
+
+        async function pullFromGitHub() {
+            const ok = await saveGitHubConfig(false);
+            if (!ok) return;
+
+            setSyncLog("Mengunduh data terbaru dari GitHub...");
+            const apiUrl = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}?ref=${ghConfig.branch}`;
+            try {
+                const res = await fetch(apiUrl, {
+                    headers: {
+                        "Authorization": `Bearer ${ghConfig.token}`,
+                        "Accept": "application/vnd.github+json"
+                    }
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}: File tidak ditemukan di repository.`);
+                const fileData = await res.json();
+                const decoded = JSON.parse(base64ToUtf8(fileData.content));
+
+                if (!decoded.pembiayaan || !decoded.setoran) {
+                    throw new Error("Format JSON tidak sesuai dengan struktur BMT Marota.");
+                }
+
+                appData = decoded;
+                saveState();
+                ghConfig.connected = true;
+                localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+                updateGitHubBadge();
+                setSyncLog(`Berhasil memuat (Pull) ${appData.pembiayaan.length} pembiayaan & ${appData.setoran.length} setoran dari GitHub!`);
+                showToast("Data berhasil dimuat dari GitHub!", "success");
+            } catch (err) {
+                setSyncLog(`Gagal Pull dari GitHub: ${err.message}`, true);
+                showToast("Gagal Pull dari GitHub.", "error");
+            }
+        }
+
+        // Export CSV & JSON
+        function exportCSV(type) {
+            let csv = "";
+            let filename = "";
+
+            if (type === "pembiayaan") {
+                csv = "ID,Tanggal,Bulan,Nama,Kabupaten,Domisili,Keperluan,Nominal Pokok,Tenor,Margin (%/bln),Total Kewajiban,Total Setoran,Sisa Tagihan,Status\n";
+                appData.pembiayaan.forEach(p => {
+                    const m = calcPembiayaanMetrics(p);
+                    csv += `"${p.id}","${p.tanggal}","${p.bulan}","${p.nama}","${p.kabupaten}","${p.domisili}","${p.keperluan}",${p.nominal},${p.tenor},${p.marginPersen},${m.totalKewajiban},${m.totalSetoran},${m.sisaTagihan},"${m.status}"\n`;
+                });
+                filename = "BMT-Marota-Pembiayaan-2026.csv";
+            } else {
+                csv = "ID,Tanggal,Bulan,Nama Nasabah,Nominal Setoran\n";
+                appData.setoran.forEach(s => {
+                    csv += `"${s.id}","${s.tanggal}","${s.bulan}","${s.nama}",${s.nominal}\n`;
+                });
+                filename = "BMT-Marota-Setoran-2026.csv";
+            }
+
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`File ${filename} berhasil diunduh.`, "success");
+        }
+
+        function exportJSON() {
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `bmt-marota-backup-${new Date().toISOString().split("T")[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Backup JSON berhasil diunduh.", "success");
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed.pembiayaan || !parsed.setoran) throw new Error("Format tidak valid");
+                    appData = parsed;
+                    saveState();
+                    showToast("Backup JSON berhasil diimpor!", "success");
+                    switchTab("dashboard");
+                } catch (err) {
+                    showToast("File JSON tidak valid.", "error");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = "";
+        }
+
+        function openResetModal() {
+            const m = document.getElementById("resetModal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+
+        function closeResetModal() {
+            const m = document.getElementById("resetModal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        function confirmResetData() {
+            appData = JSON.parse(JSON.stringify(INITIAL_DATA));
+            saveState();
+            closeResetModal();
+            showToast("Data berhasil dikembalikan ke data awal spreadsheet.", "info");
+            switchTab("dashboard");
+        }
+
+        // ==========================================
+        // 10. BOOTSTRAP APP
+        // ==========================================
+        window.onload = function () {
+            loadState();
+            updateGitHubBadge();
+
+            // Set default dates on forms
+            const today = new Date().toISOString().split("T")[0];
+            document.getElementById("pmbTanggal").value = today;
+            document.getElementById("strTanggal").value = today;
+            document.getElementById("pngTanggal").value = today;
+
+            switchTab("dashboard");
+        };
+    </script>
+</body>
+</html>
