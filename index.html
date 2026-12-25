@@ -116,10 +116,76 @@
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
+    <!-- ========================================== -->
+    <!-- HALAMAN LOGIN (LOGIN GATE)                 -->
+    <!-- ========================================== -->
+    <div id="loginGate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#022C22] via-[#064E3B] to-[#047857] relative overflow-hidden">
+        <!-- Decorative Background Circles -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+
+        <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-emerald-200/40 overflow-hidden relative z-10">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-[#064E3B] to-[#047857] p-8 text-center text-white">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center mx-auto mb-4 shadow-lg border border-emerald-300/30">
+                    <i class="fa-solid fa-mosque text-3xl text-white"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold tracking-tight">BMT MAROTA GORONTALO</h1>
+                <p class="text-xs text-emerald-200 mt-1 font-medium tracking-wider uppercase">Sistem Manajemen Keuangan Syariah</p>
+            </div>
+
+            <!-- Form -->
+            <form id="loginForm" onsubmit="handleLogin(event)" class="p-7 sm:p-8 space-y-5">
+                <div id="loginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="loginErrorText">Username atau password salah.</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Username</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-sm"></i>
+                        <input type="text" id="loginUsername" required autocomplete="username" placeholder="Masukkan username" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/60 text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Password</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-sm"></i>
+                        <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan password" class="w-full pl-10 pr-11 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/60 text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="button" onclick="toggleLoginPassword()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-700 p-1">
+                            <i id="loginEyeIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs">
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-600 font-medium select-none">
+                        <input type="checkbox" id="loginRemember" checked class="w-4 h-4 rounded border-emerald-300 text-emerald-600 focus:ring-emerald-500">
+                        <span>Ingat Saya di perangkat ini</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#064E3B] to-[#047857] hover:from-[#022C22] hover:to-[#064E3B] text-white text-sm font-bold shadow-lg shadow-emerald-900/20 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Masuk ke Aplikasi</span>
+                </button>
+
+                <!-- Default Credentials Hint -->
+                <div class="pt-4 border-t border-emerald-100 text-center">
+                    <p class="text-[11px] text-slate-500">
+                        Akun Default: <span class="font-mono font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">admin</span> / <span class="font-mono font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">bmtmarota2026</span>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Mobile Sidebar Backdrop -->
     <div id="mobileBackdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-emerald-950/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
 
-    <div class="min-h-screen flex">
+    <div id="appShell" class="min-h-screen hidden">
         <!-- SIDEBAR -->
         <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[#064E3B] text-white flex flex-col shadow-xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
             <!-- Brand Header -->
@@ -163,23 +229,29 @@
                 </button>
 
                 <div class="pt-4 mt-4 border-t border-emerald-800/70">
-                    <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-emerald-400/80 mb-2">Integrasi & Data</p>
+                    <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-emerald-400/80 mb-2">Integrasi & Akun</p>
                     <button onclick="switchTab('github')" id="nav-github" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-800/70">
                         <i class="fa-brands fa-github w-5 text-center text-base"></i>
-                        <span>Sinkronisasi GitHub</span>
+                        <span>GitHub & Pengaturan</span>
                     </button>
                 </div>
             </nav>
 
             <!-- Sidebar Footer -->
-            <div class="p-4 m-4 rounded-2xl bg-emerald-950/60 border border-emerald-800/60">
-                <div class="flex items-center gap-2.5 mb-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span class="text-xs font-semibold text-emerald-200">Tahun Buku 2026</span>
+            <div class="p-4 m-4 rounded-2xl bg-emerald-950/60 border border-emerald-800/60 space-y-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-xs font-semibold text-emerald-200">Tahun Buku 2026</span>
+                    </div>
+                    <p class="text-[11px] text-emerald-300/80 leading-relaxed">
+                        Data tersimpan otomatis di browser & siap disinkronkan ke GitHub.
+                    </p>
                 </div>
-                <p class="text-[11px] text-emerald-300/80 leading-relaxed">
-                    Data tersimpan otomatis di browser (LocalStorage) & siap disinkronkan ke GitHub.
-                </p>
+                <button onclick="handleLogout()" class="w-full py-2 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 text-xs font-bold transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Keluar (Logout)</span>
+                </button>
             </div>
         </aside>
 
@@ -208,6 +280,11 @@
                     <button onclick="switchTab('setoran')" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-semibold shadow-sm transition">
                         <i class="fa-solid fa-plus"></i>
                         <span>Catat Setoran</span>
+                    </button>
+
+                    <!-- Logout Button (Header) -->
+                    <button onclick="handleLogout()" title="Keluar dari Aplikasi" class="p-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition">
+                        <i class="fa-solid fa-right-from-bracket text-sm"></i>
                     </button>
                 </div>
             </header>
@@ -522,7 +599,7 @@
                         </div>
 
                         <form id="formSetoran" onsubmit="handleTambahSetoran(event)" class="p-6">
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                                 <div>
                                     <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Tanggal Setoran</label>
                                     <input type="date" id="strTanggal" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -536,6 +613,10 @@
                                 <div>
                                     <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Nominal Setoran (Rp)</label>
                                     <input type="number" id="strNominal" required min="10000" step="1000" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Keterangan (Opsional)</label>
+                                    <input type="text" id="strKeterangan" placeholder="Contoh: Transfer / Tunai" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                 </div>
                             </div>
 
@@ -734,8 +815,33 @@
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Path File JSON</label>
-                                        <input type="text" id="ghPath" value="data/bmt-marota-data.json" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <input type="text" id="ghPath" value="bmt-data.json" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                     </div>
+                        <!-- Export / Import / Reset & Ganti Password -->
+                        <div class="space-y-6">
+                            <!-- Card Ganti Password -->
+                            <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm p-6 space-y-4">
+                                <div>
+                                    <h3 class="text-base font-bold text-[#064E3B] flex items-center gap-2">
+                                        <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+                                        <span>Pengaturan Akun Admin</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-500">Ubah password login aplikasi di perangkat ini</p>
+                                </div>
+                                <form onsubmit="handleChangePassword(event)" class="space-y-3">
+                                    <input type="password" id="oldPassword" required placeholder="Password Lama" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <input type="password" id="newPassword" required minlength="6" placeholder="Password Baru (min. 6 karakter)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#064E3B] hover:bg-[#022C22] text-white text-xs font-bold transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-key"></i>
+                                        <span>Simpan Password Baru</span>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm p-6 space-y-4">
+                                <div>
+                                    <h3 class="text-base font-bold text-[#064E3B]">Export & Manajemen Data</h3>
+                                    <p class="text-xs text-slate-500">Unduh laporan spreadsheet atau cadangkan data JSON</p>
                                 </div>
 
                                 <div>
@@ -798,12 +904,12 @@
                                     <i class="fa-solid fa-upload text-emerald-700"></i>
                                 </label>
                             </div>
-
-                            <div class="pt-4 border-t border-emerald-100">
-                                <button onclick="openResetModal()" class="w-full px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-rotate-left"></i>
-                                    <span>Reset ke Data Awal Spreadsheet</span>
-                                </button>
+                                <div class="pt-4 border-t border-emerald-100">
+                                    <button onclick="openResetModal()" class="w-full px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-rotate-left"></i>
+                                        <span>Reset ke Data Awal Spreadsheet</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1024,11 +1130,102 @@
         const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
         const STORAGE_KEY = "bmt_marota_gorontalo_data_v1";
         const GH_CONFIG_KEY = "bmt_marota_gorontalo_gh_v1";
+        const AUTH_CRED_KEY = "bmt_marota_gorontalo_cred_v1";
+        const AUTH_SESSION_KEY = "bmt_marota_gorontalo_session_v1";
 
         let appData = null;
-        let ghConfig = { owner: "", repo: "", branch: "main", path: "data/bmt-marota-data.json", token: "", connected: false };
+        let ghConfig = { owner: "", repo: "", branch: "main", path: "bmt-data.json", token: "", connected: false };
         let cashflowChartInstance = null;
         let statusChartInstance = null;
+
+        // ==========================================
+        // 1B. AUTHENTICATION (LOGIN GATE)
+        // ==========================================
+        function getAdminCreds() {
+            try {
+                const saved = localStorage.getItem(AUTH_CRED_KEY);
+                if (saved) return JSON.parse(saved);
+            } catch (e) {}
+            return { username: "admin", password: "bmtmarota2026" };
+        }
+
+        function isAuthenticated() {
+            return localStorage.getItem(AUTH_SESSION_KEY) === "true" || sessionStorage.getItem(AUTH_SESSION_KEY) === "true";
+        }
+
+        function showAppShell() {
+            document.getElementById("loginGate").classList.add("hidden");
+            const shell = document.getElementById("appShell");
+            shell.classList.remove("hidden");
+            shell.classList.add("flex");
+            switchTab("dashboard");
+        }
+
+        function showLoginGate() {
+            document.getElementById("loginGate").classList.remove("hidden");
+            const shell = document.getElementById("appShell");
+            shell.classList.add("hidden");
+            shell.classList.remove("flex");
+        }
+
+        function toggleLoginPassword() {
+            const input = document.getElementById("loginPassword");
+            const icon = document.getElementById("loginEyeIcon");
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById("loginUsername").value.trim();
+            const pass = document.getElementById("loginPassword").value;
+            const remember = document.getElementById("loginRemember").checked;
+            const creds = getAdminCreds();
+            const errBox = document.getElementById("loginError");
+
+            if (user === creds.username && pass === creds.password) {
+                errBox.classList.add("hidden");
+                if (remember) {
+                    localStorage.setItem(AUTH_SESSION_KEY, "true");
+                } else {
+                    sessionStorage.setItem(AUTH_SESSION_KEY, "true");
+                }
+                e.target.reset();
+                showAppShell();
+                showToast("Selamat datang di Sistem BMT Marota Gorontalo!", "success");
+            } else {
+                errBox.classList.remove("hidden");
+                document.getElementById("loginErrorText").textContent = "Username atau password tidak sesuai.";
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem(AUTH_SESSION_KEY);
+            sessionStorage.removeItem(AUTH_SESSION_KEY);
+            showLoginGate();
+            showToast("Anda telah keluar dari aplikasi.", "info");
+        }
+
+        function handleChangePassword(e) {
+            e.preventDefault();
+            const oldPass = document.getElementById("oldPassword").value;
+            const newPass = document.getElementById("newPassword").value;
+            const creds = getAdminCreds();
+
+            if (oldPass !== creds.password) {
+                showToast("Password lama tidak sesuai.", "error");
+                return;
+            }
+            creds.password = newPass;
+            localStorage.setItem(AUTH_CRED_KEY, JSON.stringify(creds));
+            e.target.reset();
+            showToast("Password admin berhasil diperbarui!", "success");
+        }
 
         // ==========================================
         // 2. INITIALIZATION & STORAGE
@@ -1544,6 +1741,7 @@
             const tanggal = document.getElementById("strTanggal").value;
             const nama = document.getElementById("strNasabah").value;
             const nominal = Number(document.getElementById("strNominal").value);
+            const keterangan = (document.getElementById("strKeterangan").value || "").trim();
 
             if (!nama || nominal <= 0) return;
 
@@ -1553,7 +1751,8 @@
                 tanggal,
                 bulan: getMonthNameFromDate(tanggal).toUpperCase(),
                 nama,
-                nominal
+                nominal,
+                keterangan
             };
 
             appData.setoran.push(newSetoran);
@@ -1730,7 +1929,7 @@
             document.getElementById("ghOwner").value = ghConfig.owner || "";
             document.getElementById("ghRepo").value = ghConfig.repo || "";
             document.getElementById("ghBranch").value = ghConfig.branch || "main";
-            document.getElementById("ghPath").value = ghConfig.path || "data/bmt-marota-data.json";
+            document.getElementById("ghPath").value = ghConfig.path || "bmt-data.json";
             document.getElementById("ghToken").value = ghConfig.token || "";
         }
 
@@ -1771,7 +1970,7 @@
             ghConfig.owner = document.getElementById("ghOwner").value.trim();
             ghConfig.repo = document.getElementById("ghRepo").value.trim();
             ghConfig.branch = document.getElementById("ghBranch").value.trim() || "main";
-            ghConfig.path = document.getElementById("ghPath").value.trim() || "data/bmt-marota-data.json";
+            ghConfig.path = document.getElementById("ghPath").value.trim() || "bmt-data.json";
             ghConfig.token = document.getElementById("ghToken").value.trim();
 
             if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
@@ -1866,12 +2065,12 @@
             const apiUrl = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}?ref=${ghConfig.branch}`;
             try {
                 const res = await fetch(apiUrl, {
-                    headers: {
-                        "Authorization": `Bearer ${ghConfig.token}`,
-                        "Accept": "application/vnd.github+json"
+                if (!res.ok) {
+                    if (res.status === 404) {
+                        throw new Error("HTTP 404: File belum ditemukan di repository. Jika ini pertama kali, silakan klik 'Push / Simpan ke GitHub' terlebih dahulu.");
                     }
-                });
-                if (!res.ok) throw new Error(`HTTP ${res.status}: File tidak ditemukan di repository.`);
+                    throw new Error(`HTTP ${res.status}: Gagal mengakses repository.`);
+                }
                 const fileData = await res.json();
                 const decoded = JSON.parse(base64ToUtf8(fileData.content));
 
@@ -1986,7 +2185,11 @@
             document.getElementById("strTanggal").value = today;
             document.getElementById("pngTanggal").value = today;
 
-            switchTab("dashboard");
+            if (isAuthenticated()) {
+                showAppShell();
+            } else {
+                showLoginGate();
+            }
         };
     </script>
 </body>
