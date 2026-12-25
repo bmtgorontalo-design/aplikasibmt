@@ -20,35 +20,28 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        emerald: {
-                            950: '#022C22',
-                            900: '#064E3B',
-                            800: '#065F46',
-                            700: '#047857',
-                            600: '#059669',
-                            500: '#10B981',
-                            100: '#D1FAE5',
-                            50: '#ECFDF5',
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                         },
-                        mint: {
-                            bg: '#F0FDF4',
-                            soft: '#ECFDF5',
-                        },
-                        gold: {
-                            600: '#D97706',
-                            500: '#F59E0B',
-                            100: '#FEF3C7',
+                        colors: {
+                            emerald: {
+                                950: '#022C22',
+                                900: '#064E3B',
+                                800: '#065F46',
+                                700: '#047857',
+                                600: '#059669',
+                                500: '#10B981',
+                                100: '#D1FAE5',
+                                50: '#ECFDF5',
+                            }
                         }
                     }
                 }
-            }
+            };
         }
     </script>
 
@@ -75,7 +68,6 @@
             background: #10B981;
         }
 
-        /* Smooth transitions */
         .nav-item {
             transition: all 0.2s ease;
         }
@@ -117,10 +109,10 @@
     <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ========================================== -->
-    <!-- HALAMAN LOGIN (LOGIN GATE)                 -->
+    <!-- HALAMAN LOGIN (#login-screen)              -->
     <!-- ========================================== -->
-    <div id="loginGate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#022C22] via-[#064E3B] to-[#047857] relative overflow-hidden">
-        <!-- Decorative Background Circles -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#022C22] via-[#064E3B] to-[#047857] relative overflow-hidden">
+        <!-- Decorative Blurs -->
         <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
 
@@ -134,7 +126,7 @@
                 <p class="text-xs text-emerald-200 mt-1 font-medium tracking-wider uppercase">Sistem Manajemen Keuangan Syariah</p>
             </div>
 
-            <!-- Form -->
+            <!-- Form Login -->
             <form id="loginForm" onsubmit="handleLogin(event)" class="p-7 sm:p-8 space-y-5">
                 <div id="loginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
                     <i class="fa-solid fa-circle-exclamation"></i>
@@ -142,19 +134,19 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Username</label>
+                    <label for="loginUsername" class="block text-xs font-bold text-[#064E3B] mb-1.5">Username</label>
                     <div class="relative">
                         <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-sm"></i>
-                        <input type="text" id="loginUsername" required autocomplete="username" placeholder="Masukkan username" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/60 text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" id="loginUsername" required autocomplete="username" placeholder="Masukkan username (admin)" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/60 text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Password</label>
+                    <label for="loginPassword" class="block text-xs font-bold text-[#064E3B] mb-1.5">Password</label>
                     <div class="relative">
                         <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-sm"></i>
                         <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan password" class="w-full pl-10 pr-11 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/60 text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <button type="button" onclick="toggleLoginPassword()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-700 p-1">
+                        <button type="button" onclick="toggleLoginPassword()" aria-label="Tampilkan Password" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-700 p-1">
                             <i id="loginEyeIcon" class="fa-solid fa-eye"></i>
                         </button>
                     </div>
@@ -167,16 +159,26 @@
                     </label>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#064E3B] to-[#047857] hover:from-[#022C22] hover:to-[#064E3B] text-white text-sm font-bold shadow-lg shadow-emerald-900/20 transition flex items-center justify-center gap-2">
+                <button type="submit" id="btnLoginSubmit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#064E3B] to-[#047857] hover:from-[#022C22] hover:to-[#064E3B] active:scale-[0.99] text-white text-sm font-bold shadow-lg shadow-emerald-900/20 transition flex items-center justify-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-right-to-bracket"></i>
                     <span>Masuk ke Aplikasi</span>
                 </button>
 
-                <!-- Default Credentials Hint -->
-                <div class="pt-4 border-t border-emerald-100 text-center">
-                    <p class="text-[11px] text-slate-500">
+                <!-- Helper Buttons & Default Credentials Hint -->
+                <div class="pt-4 border-t border-emerald-100 space-y-3">
+                    <p class="text-[11px] text-slate-500 text-center">
                         Akun Default: <span class="font-mono font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">admin</span> / <span class="font-mono font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">bmtmarota2026</span>
                     </p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="fillDefaultCredentials()" class="py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Isi Akun Default</span>
+                        </button>
+                        <button type="button" onclick="resetPasswordToDefault()" class="py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset Password</span>
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>
@@ -185,9 +187,12 @@
     <!-- Mobile Sidebar Backdrop -->
     <div id="mobileBackdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-emerald-950/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
 
-    <div id="appShell" class="min-h-screen hidden">
+    <!-- ========================================== -->
+    <!-- MAIN APP SHELL (#app-shell)                -->
+    <!-- ========================================== -->
+    <div id="app-shell" style="display: none;" class="min-h-screen w-full">
         <!-- SIDEBAR -->
-        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[#064E3B] text-white flex flex-col shadow-xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[#064E3B] text-white flex flex-col shadow-xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shrink-0">
             <!-- Brand Header -->
             <div class="p-6 border-b border-emerald-800/70 flex items-center justify-between">
                 <div class="flex items-center gap-3">
@@ -308,7 +313,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-2">
-                            <select id="dashMonthFilter" onchange="renderDashboard()" class="w-full sm:w-52 px-4 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <select id="dashMonthFilter" onchange="renderDashboard()" class="w-full sm:w-56 px-4 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                 <option value="ALL">Rekap Tahunan (Semua Bulan)</option>
                                 <option value="Januari">Januari 2026</option>
                                 <option value="Februari">Februari 2026</option>
@@ -329,7 +334,7 @@
                     <!-- KPI Cards -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
                         <!-- Card 1: Total Modal & Simpanan -->
-                        <div class="card-hover bg-white rounded-2xl border border-[#D1FAE5] p-5 shadow-sm relative overflow-hidden">
+                        <div class="card-hover bg-white rounded-2xl border border-[#D1FAE5] p-5 shadow-sm">
                             <div class="flex items-start justify-between">
                                 <div>
                                     <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Modal & Simpanan</p>
@@ -379,7 +384,7 @@
                             </div>
                         </div>
 
-                        <!-- Card 4: Sisa Kas / Modal -->
+                        <!-- Card 4: Sisa Kas Likuid -->
                         <div class="card-hover bg-gradient-to-br from-[#064E3B] to-[#047857] rounded-2xl p-5 shadow-md text-white">
                             <div class="flex items-start justify-between">
                                 <div>
@@ -407,11 +412,9 @@
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <!-- Bar Chart: Cashflow Bulanan -->
                         <div class="lg:col-span-2 bg-white rounded-2xl border border-[#D1FAE5] p-5 shadow-sm">
-                            <div class="flex items-center justify-between mb-4">
-                                <div>
-                                    <h3 class="text-base font-bold text-[#064E3B]">Arus Kas Pembiayaan vs Setoran (2026)</h3>
-                                    <p class="text-xs text-slate-500">Perbandingan penyaluran pembiayaan dan penerimaan setoran per bulan</p>
-                                </div>
+                            <div class="mb-4">
+                                <h3 class="text-base font-bold text-[#064E3B]">Arus Kas Pembiayaan vs Setoran (2026)</h3>
+                                <p class="text-xs text-slate-500">Perbandingan penyaluran pembiayaan dan penerimaan setoran per bulan</p>
                             </div>
                             <div class="h-72 w-full">
                                 <canvas id="cashflowChart"></canvas>
@@ -427,19 +430,15 @@
                             <div class="flex-1 flex items-center justify-center relative min-h-[220px]">
                                 <canvas id="statusChart"></canvas>
                             </div>
-                            <div id="statusSummaryBadges" class="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-emerald-50">
-                                <!-- Filled by JS -->
-                            </div>
+                            <div id="statusSummaryBadges" class="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-emerald-50"></div>
                         </div>
                     </div>
 
                     <!-- Monthly Recap Table -->
                     <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden">
-                        <div class="p-5 border-b border-[#D1FAE5] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div>
-                                <h3 class="text-base font-bold text-[#064E3B]">Rekapitulasi Keuangan Bulanan 2026</h3>
-                                <p class="text-xs text-slate-500">Ringkasan mutasi pembiayaan, setoran masuk, dan selisih arus kas</p>
-                            </div>
+                        <div class="p-5 border-b border-[#D1FAE5]">
+                            <h3 class="text-base font-bold text-[#064E3B]">Rekapitulasi Keuangan Bulanan 2026</h3>
+                            <p class="text-xs text-slate-500">Ringkasan mutasi pembiayaan, setoran masuk, dan selisih arus kas</p>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
@@ -451,9 +450,7 @@
                                         <th class="py-3.5 px-5 font-bold text-right">Arus Kas Bersih</th>
                                     </tr>
                                 </thead>
-                                <tbody id="monthlyRecapBody" class="divide-y divide-emerald-50 text-sm">
-                                    <!-- Filled by JS -->
-                                </tbody>
+                                <tbody id="monthlyRecapBody" class="divide-y divide-emerald-50 text-sm"></tbody>
                             </table>
                         </div>
                     </div>
@@ -465,13 +462,11 @@
                 <section id="view-pembiayaan" class="hidden space-y-6">
                     <!-- Form Pendaftaran Pembiayaan -->
                     <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden">
-                        <div class="bg-gradient-to-r from-[#064E3B] to-[#047857] px-6 py-4 text-white flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <i class="fa-solid fa-file-signature text-emerald-300 text-xl"></i>
-                                <div>
-                                    <h3 class="font-bold text-base">Pendaftaran Pembiayaan Baru</h3>
-                                    <p class="text-xs text-emerald-200">Akad Murabahah • Kalkulator Margin Syariah Otomatis</p>
-                                </div>
+                        <div class="bg-gradient-to-r from-[#064E3B] to-[#047857] px-6 py-4 text-white flex items-center gap-3">
+                            <i class="fa-solid fa-file-signature text-emerald-300 text-xl"></i>
+                            <div>
+                                <h3 class="font-bold text-base">Pendaftaran Pembiayaan Baru</h3>
+                                <p class="text-xs text-emerald-200">Akad Murabahah • Kalkulator Margin Syariah Otomatis</p>
                             </div>
                         </div>
 
@@ -576,9 +571,7 @@
                                         <th class="py-3.5 px-4 font-bold text-center">Status & Aksi</th>
                                     </tr>
                                 </thead>
-                                <tbody id="pembiayaanTableBody" class="divide-y divide-emerald-50 text-sm">
-                                    <!-- Filled by JS -->
-                                </tbody>
+                                <tbody id="pembiayaanTableBody" class="divide-y divide-emerald-50 text-sm"></tbody>
                             </table>
                         </div>
                     </div>
@@ -606,9 +599,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Pilih Nasabah Pembiayaan</label>
-                                    <select id="strNasabah" required onchange="onSelectNasabahSetoran()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                                        <!-- Filled by JS -->
-                                    </select>
+                                    <select id="strNasabah" required onchange="onSelectNasabahSetoran()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm font-semibold text-[#064E3B] focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Nominal Setoran (Rp)</label>
@@ -621,9 +612,7 @@
                             </div>
 
                             <!-- Info Nasabah Terpilih -->
-                            <div id="selectedNasabahInfo" class="hidden mt-4 p-4 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5]">
-                                <!-- Filled by JS -->
-                            </div>
+                            <div id="selectedNasabahInfo" class="hidden mt-4 p-4 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5]"></div>
 
                             <div class="mt-5 flex justify-end">
                                 <button type="submit" class="px-6 py-3 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-sm font-bold shadow-md transition flex items-center gap-2">
@@ -676,9 +665,7 @@
                                         <th class="py-3.5 px-4 font-bold text-center">Kwitansi</th>
                                     </tr>
                                 </thead>
-                                <tbody id="setoranTableBody" class="divide-y divide-emerald-50 text-sm">
-                                    <!-- Filled by JS -->
-                                </tbody>
+                                <tbody id="setoranTableBody" class="divide-y divide-emerald-50 text-sm"></tbody>
                             </table>
                         </div>
                     </div>
@@ -701,9 +688,7 @@
                         </div>
                         <div class="p-5">
                             <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Daftar Anggota Utama BMT Marota Gorontalo</p>
-                            <div id="anggotaPokokGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                                <!-- Filled by JS -->
-                            </div>
+                            <div id="anggotaPokokGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
                         </div>
                     </div>
 
@@ -718,7 +703,6 @@
                                 <span id="totalBerjangkaBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Rp 14.000.000</span>
                             </div>
 
-                            <!-- Form Tambah Simpanan Berjangka -->
                             <form onsubmit="handleTambahBerjangka(event)" class="p-4 bg-[#F0FDF4] border-b border-[#D1FAE5] grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <input type="text" id="sbNama" required placeholder="Nama Penyetor" class="px-3 py-2 rounded-xl border border-[#D1FAE5] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                 <input type="text" id="sbAlamat" required placeholder="Alamat / Domisili" class="px-3 py-2 rounded-xl border border-[#D1FAE5] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -737,9 +721,7 @@
                                             <th class="py-3 px-4 font-bold text-right">Nominal</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="berjangkaTableBody" class="divide-y divide-emerald-50 text-xs">
-                                        <!-- Filled by JS -->
-                                    </tbody>
+                                    <tbody id="berjangkaTableBody" class="divide-y divide-emerald-50 text-xs"></tbody>
                                 </table>
                             </div>
                         </div>
@@ -754,7 +736,6 @@
                                 <span id="totalPengeluaranBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Rp 10.150.000</span>
                             </div>
 
-                            <!-- Form Tambah Pengeluaran -->
                             <form onsubmit="handleTambahPengeluaran(event)" class="p-4 bg-[#F0FDF4] border-b border-[#D1FAE5] grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <input type="text" id="pngKeterangan" required placeholder="Keterangan Pengeluaran" class="sm:col-span-2 px-3 py-2 rounded-xl border border-[#D1FAE5] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                 <input type="number" id="pngNominal" required min="10000" step="10000" placeholder="Nominal (Rp)" class="px-3 py-2 rounded-xl border border-[#D1FAE5] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -773,9 +754,7 @@
                                             <th class="py-3 px-4 font-bold text-right">Nominal</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="pengeluaranTableBody" class="divide-y divide-emerald-50 text-xs">
-                                        <!-- Filled by JS -->
-                                    </tbody>
+                                    <tbody id="pengeluaranTableBody" class="divide-y divide-emerald-50 text-xs"></tbody>
                                 </table>
                             </div>
                         </div>
@@ -783,19 +762,17 @@
                 </section>
 
                 <!-- ========================================== -->
-                <!-- TAB 5: SINKRONISASI GITHUB & EXPORT        -->
+                <!-- TAB 5: SINKRONISASI GITHUB & PENGATURAN    -->
                 <!-- ========================================== -->
                 <section id="view-github" class="hidden space-y-6">
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <!-- GitHub Config & Sync -->
-                        <div class="lg:col-span-2 bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden">
-                            <div class="bg-gradient-to-r from-[#064E3B] to-[#047857] px-6 py-4 text-white flex items-center justify-between">
-                                <div class="flex items-center gap-3">
-                                    <i class="fa-brands fa-github text-2xl"></i>
-                                    <div>
-                                        <h3 class="font-bold text-base">Integrasi GitHub REST API</h3>
-                                        <p class="text-xs text-emerald-200">Simpan & muat database JSON BMT Marota langsung ke Repository GitHub Anda</p>
-                                    </div>
+                        <!-- Left Column: GitHub REST API Config -->
+                        <div class="lg:col-span-2 bg-white rounded-2xl border border-[#D1FAE5] shadow-sm overflow-hidden h-fit">
+                            <div class="bg-gradient-to-r from-[#064E3B] to-[#047857] px-6 py-4 text-white flex items-center gap-3">
+                                <i class="fa-brands fa-github text-2xl"></i>
+                                <div>
+                                    <h3 class="font-bold text-base">Integrasi GitHub REST API</h3>
+                                    <p class="text-xs text-emerald-200">Simpan & muat database JSON BMT Marota langsung ke Repository GitHub Anda</p>
                                 </div>
                             </div>
 
@@ -817,7 +794,40 @@
                                         <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Path File JSON</label>
                                         <input type="text" id="ghPath" value="bmt-data.json" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                     </div>
-                        <!-- Export / Import / Reset & Ganti Password -->
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Personal Access Token (PAT Classic dengan izin <code>repo</code>)</label>
+                                    <div class="relative">
+                                        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <button type="button" onclick="toggleTokenVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-700 p-1">
+                                            <i id="tokenEyeIcon" class="fa-solid fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 mt-1">Token hanya disimpan di browser lokal Anda dan dikirim langsung ke <code>api.github.com</code>.</p>
+                                </div>
+
+                                <div class="pt-2 flex flex-wrap items-center gap-3">
+                                    <button type="button" onclick="saveGitHubConfig(true)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition flex items-center gap-2">
+                                        <i class="fa-solid fa-plug"></i>
+                                        <span>Simpan & Tes Koneksi</span>
+                                    </button>
+                                    <button type="button" onclick="pushToGitHub()" id="btnPushGH" class="px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold transition flex items-center gap-2">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                        <span>Push / Simpan ke GitHub</span>
+                                    </button>
+                                    <button type="button" onclick="pullFromGitHub()" id="btnPullGH" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition flex items-center gap-2">
+                                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                                        <span>Pull / Muat dari GitHub</span>
+                                    </button>
+                                </div>
+
+                                <!-- Sync Log Box -->
+                                <div id="ghSyncLog" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Account & Export/Import -->
                         <div class="space-y-6">
                             <!-- Card Ganti Password -->
                             <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm p-6 space-y-4">
@@ -838,74 +848,38 @@
                                 </form>
                             </div>
 
+                            <!-- Card Export / Import / Reset -->
                             <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm p-6 space-y-4">
                                 <div>
                                     <h3 class="text-base font-bold text-[#064E3B]">Export & Manajemen Data</h3>
                                     <p class="text-xs text-slate-500">Unduh laporan spreadsheet atau cadangkan data JSON</p>
                                 </div>
 
-                                <div>
-                                    <label class="block text-xs font-bold text-[#064E3B] mb-1.5">Personal Access Token (PAT - Classic / Fine-grained dengan akses Contents)</label>
-                                    <div class="relative">
-                                        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                                        <button type="button" onclick="toggleTokenVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-700 p-1">
-                                            <i id="tokenEyeIcon" class="fa-solid fa-eye"></i>
-                                        </button>
-                                    </div>
-                                    <p class="text-[11px] text-slate-500 mt-1">Token hanya disimpan di browser lokal Anda dan dikirim langsung ke <code>api.github.com</code>.</p>
+                                <div class="space-y-2.5">
+                                    <button type="button" onclick="exportCSV('pembiayaan')" class="w-full px-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] hover:bg-emerald-100 text-[#064E3B] text-xs font-bold transition flex items-center justify-between">
+                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-csv text-emerald-600 text-base"></i> Export Pembiayaan (CSV)</span>
+                                        <i class="fa-solid fa-download text-emerald-600"></i>
+                                    </button>
+
+                                    <button type="button" onclick="exportCSV('setoran')" class="w-full px-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] hover:bg-emerald-100 text-[#064E3B] text-xs font-bold transition flex items-center justify-between">
+                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-csv text-emerald-600 text-base"></i> Export Setoran (CSV)</span>
+                                        <i class="fa-solid fa-download text-emerald-600"></i>
+                                    </button>
+
+                                    <button type="button" onclick="exportJSON()" class="w-full px-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] hover:bg-emerald-100 text-[#064E3B] text-xs font-bold transition flex items-center justify-between">
+                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-code text-amber-600 text-base"></i> Backup Lengkap (JSON)</span>
+                                        <i class="fa-solid fa-download text-amber-600"></i>
+                                    </button>
+
+                                    <label class="w-full px-4 py-3 rounded-xl border border-dashed border-emerald-400 bg-white hover:bg-[#F0FDF4] text-[#064E3B] text-xs font-bold transition flex items-center justify-between cursor-pointer">
+                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-import text-emerald-700 text-base"></i> Import Backup (JSON)</span>
+                                        <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
+                                        <i class="fa-solid fa-upload text-emerald-700"></i>
+                                    </label>
                                 </div>
 
-                                <div class="pt-2 flex flex-wrap items-center gap-3">
-                                    <button onclick="saveGitHubConfig(true)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition flex items-center gap-2">
-                                        <i class="fa-solid fa-plug"></i>
-                                        <span>Simpan & Tes Koneksi</span>
-                                    </button>
-                                    <button onclick="pushToGitHub()" id="btnPushGH" class="px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold transition flex items-center gap-2">
-                                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                                        <span>Push / Simpan ke GitHub</span>
-                                    </button>
-                                    <button onclick="pullFromGitHub()" id="btnPullGH" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition flex items-center gap-2">
-                                        <i class="fa-solid fa-cloud-arrow-down"></i>
-                                        <span>Pull / Muat dari GitHub</span>
-                                    </button>
-                                </div>
-
-                                <!-- Sync Log Box -->
-                                <div id="ghSyncLog" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700"></div>
-                            </div>
-                        </div>
-
-                        <!-- Export / Import / Reset -->
-                        <div class="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm p-6 space-y-4">
-                            <div>
-                                <h3 class="text-base font-bold text-[#064E3B]">Export & Manajemen Data</h3>
-                                <p class="text-xs text-slate-500">Unduh laporan spreadsheet atau cadangkan data JSON</p>
-                            </div>
-
-                            <div class="space-y-2.5">
-                                <button onclick="exportCSV('pembiayaan')" class="w-full px-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] hover:bg-emerald-100 text-[#064E3B] text-xs font-bold transition flex items-center justify-between">
-                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-csv text-emerald-600 text-base"></i> Export Pembiayaan (CSV)</span>
-                                    <i class="fa-solid fa-download text-emerald-600"></i>
-                                </button>
-
-                                <button onclick="exportCSV('setoran')" class="w-full px-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] hover:bg-emerald-100 text-[#064E3B] text-xs font-bold transition flex items-center justify-between">
-                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-csv text-emerald-600 text-base"></i> Export Setoran (CSV)</span>
-                                    <i class="fa-solid fa-download text-emerald-600"></i>
-                                </button>
-
-                                <button onclick="exportJSON()" class="w-full px-4 py-3 rounded-xl border border-[#D1FAE5] bg-[#F0FDF4] hover:bg-emerald-100 text-[#064E3B] text-xs font-bold transition flex items-center justify-between">
-                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-code text-amber-600 text-base"></i> Backup Lengkap (JSON)</span>
-                                    <i class="fa-solid fa-download text-amber-600"></i>
-                                </button>
-
-                                <label class="w-full px-4 py-3 rounded-xl border border-dashed border-emerald-400 bg-white hover:bg-[#F0FDF4] text-[#064E3B] text-xs font-bold transition flex items-center justify-between cursor-pointer">
-                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-import text-emerald-700 text-base"></i> Import Backup (JSON)</span>
-                                    <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
-                                    <i class="fa-solid fa-upload text-emerald-700"></i>
-                                </label>
-                            </div>
                                 <div class="pt-4 border-t border-emerald-100">
-                                    <button onclick="openResetModal()" class="w-full px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition flex items-center justify-center gap-2">
+                                    <button type="button" onclick="openResetModal()" class="w-full px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition flex items-center justify-center gap-2">
                                         <i class="fa-solid fa-rotate-left"></i>
                                         <span>Reset ke Data Awal Spreadsheet</span>
                                     </button>
@@ -925,7 +899,6 @@
     <div id="receiptModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-emerald-950/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border border-[#D1FAE5]">
             <div id="receiptPrintArea" class="p-6 bg-white">
-                <!-- Receipt Header -->
                 <div class="text-center border-b-2 border-dashed border-emerald-200 pb-4 mb-4">
                     <div class="w-12 h-12 rounded-xl bg-[#064E3B] text-white flex items-center justify-center mx-auto mb-2">
                         <i class="fa-solid fa-mosque text-xl"></i>
@@ -935,7 +908,6 @@
                     <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">Kwitansi Setoran Resmi</span>
                 </div>
 
-                <!-- Receipt Details -->
                 <div class="space-y-2.5 text-xs">
                     <div class="flex justify-between">
                         <span class="text-slate-500">No. Referensi</span>
@@ -983,12 +955,11 @@
                 </div>
             </div>
 
-            <!-- Modal Footer Actions -->
             <div class="no-print px-6 py-4 bg-[#F0FDF4] border-t border-[#D1FAE5] flex items-center justify-end gap-2.5">
-                <button onclick="closeReceiptModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
+                <button type="button" onclick="closeReceiptModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
                     Tutup
                 </button>
-                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold transition flex items-center gap-2">
+                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-xs font-bold transition flex items-center gap-2">
                     <i class="fa-solid fa-print"></i>
                     <span>Cetak Kwitansi</span>
                 </button>
@@ -1009,10 +980,10 @@
                 Semua perubahan lokal akan dikembalikan ke data awal spreadsheet BMT Marota Gorontalo (17 Pembiayaan & 45 Setoran).
             </p>
             <div class="mt-5 flex items-center justify-center gap-2.5">
-                <button onclick="closeResetModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                <button type="button" onclick="closeResetModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                     Batal
                 </button>
-                <button onclick="confirmResetData()" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                <button type="button" onclick="confirmResetData()" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
                     Ya, Reset Data
                 </button>
             </div>
@@ -1023,6 +994,29 @@
     <!-- JAVASCRIPT LOGIC & DATA                    -->
     <!-- ========================================== -->
     <script>
+        // ==========================================
+        // 0. SAFE STORAGE WRAPPERS (ANTI-ERROR)
+        // ==========================================
+        const memoryStorage = {};
+        function safeLocalGet(key) {
+            try { return window.localStorage.getItem(key); } catch (e) { return memoryStorage[key] || null; }
+        }
+        function safeLocalSet(key, val) {
+            try { window.localStorage.setItem(key, val); } catch (e) { memoryStorage[key] = val; }
+        }
+        function safeLocalRemove(key) {
+            try { window.localStorage.removeItem(key); } catch (e) { delete memoryStorage[key]; }
+        }
+        function safeSessionGet(key) {
+            try { return window.sessionStorage.getItem(key); } catch (e) { return memoryStorage["sess_" + key] || null; }
+        }
+        function safeSessionSet(key, val) {
+            try { window.sessionStorage.setItem(key, val); } catch (e) { memoryStorage["sess_" + key] = val; }
+        }
+        function safeSessionRemove(key) {
+            try { window.sessionStorage.removeItem(key); } catch (e) { delete memoryStorage["sess_" + key]; }
+        }
+
         // ==========================================
         // 1. INITIAL DATA (EXACT FROM SPREADSHEETS)
         // ==========================================
@@ -1068,7 +1062,7 @@
                 { id: "PMB-010", tanggal: "2026-03-17", bulan: "Maret", nama: "H. SUROSO AR", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET PESAWAT", nominal: 11612900, tenor: 1, marginPersen: 2.5 },
                 { id: "PMB-011", tanggal: "2026-04-27", bulan: "April", nama: "KHUSNUL SOLEHA", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET PESAWAT", nominal: 4466884, tenor: 1, marginPersen: 2.5 },
                 { id: "PMB-012", tanggal: "2026-05-16", bulan: "Mei", nama: "AHMAD ZAINUR 2", kabupaten: "KABUPATEN BOALEMO", domisili: "BONGO", keperluan: "HANDPHONE", nominal: 3000000, tenor: 5, marginPersen: 2.5 },
-                { id: "PMB-013", tanggal: "2026-06-01", bulan: "Juni", nama: "KHUSNUL", kabupaten: "KABUPATEN BOALEMO", domisili: "Gorontalo", keperluan: "MOTOR", nominal: 10000000, tenor: 12, marginPersen: 2.5 },
+                { id: "PMB-013", tanggal: "2026-06-01", bulan: "Juni", nama: "KHUSNUL", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "MOTOR", nominal: 10000000, tenor: 12, marginPersen: 2.5 },
                 { id: "PMB-014", tanggal: "2026-07-01", bulan: "Juli", nama: "SUROSO ABDUL ROHMAN", kabupaten: "KABUPATEN BOALEMO", domisili: "GORONTALO", keperluan: "TIKET", nominal: 2750000, tenor: 1, marginPersen: 2.5 },
                 { id: "PMB-015", tanggal: "2026-07-24", bulan: "Juli", nama: "AHMAD BERLIAN", kabupaten: "KOTA GORONTALO", domisili: "GORONTALO", keperluan: "PINTU & JENDELA RUMAH", nominal: 10000000, tenor: 10, marginPersen: 2.5 },
                 { id: "PMB-016", tanggal: "2026-09-07", bulan: "September", nama: "ABDULLAH ALMAKHI", kabupaten: "KABUPATEN BOALEMO", domisili: "HARAPAN", keperluan: "KASUR", nominal: 5000000, tenor: 10, marginPersen: 2.5 },
@@ -1139,33 +1133,43 @@
         let statusChartInstance = null;
 
         // ==========================================
-        // 1B. AUTHENTICATION (LOGIN GATE)
+        // 2. AUTHENTICATION (ANTI-GAGAL)
         // ==========================================
         function getAdminCreds() {
             try {
-                const saved = localStorage.getItem(AUTH_CRED_KEY);
-                if (saved) return JSON.parse(saved);
+                const saved = safeLocalGet(AUTH_CRED_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.username && parsed.password) return parsed;
+                }
             } catch (e) {}
             return { username: "admin", password: "bmtmarota2026" };
         }
 
         function isAuthenticated() {
-            return localStorage.getItem(AUTH_SESSION_KEY) === "true" || sessionStorage.getItem(AUTH_SESSION_KEY) === "true";
+            return safeLocalGet(AUTH_SESSION_KEY) === "true" || safeSessionGet(AUTH_SESSION_KEY) === "true";
         }
 
         function showAppShell() {
-            document.getElementById("loginGate").classList.add("hidden");
-            const shell = document.getElementById("appShell");
-            shell.classList.remove("hidden");
-            shell.classList.add("flex");
-            switchTab("dashboard");
+            const loginEl = document.getElementById("login-screen");
+            const shellEl = document.getElementById("app-shell");
+            if (loginEl) loginEl.style.display = "none";
+            if (shellEl) shellEl.style.display = "flex";
+
+            setTimeout(() => {
+                try {
+                    switchTab("dashboard");
+                } catch (err) {
+                    console.error("Error rendering initial tab:", err);
+                }
+            }, 50);
         }
 
         function showLoginGate() {
-            document.getElementById("loginGate").classList.remove("hidden");
-            const shell = document.getElementById("appShell");
-            shell.classList.add("hidden");
-            shell.classList.remove("flex");
+            const loginEl = document.getElementById("login-screen");
+            const shellEl = document.getElementById("app-shell");
+            if (shellEl) shellEl.style.display = "none";
+            if (loginEl) loginEl.style.display = "flex";
         }
 
         function toggleLoginPassword() {
@@ -1173,66 +1177,83 @@
             const icon = document.getElementById("loginEyeIcon");
             if (input.type === "password") {
                 input.type = "text";
-                icon.classList.replace("fa-eye", "fa-eye-slash");
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
             } else {
                 input.type = "password";
-                icon.classList.replace("fa-eye-slash", "fa-eye");
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
             }
         }
 
-        function handleLogin(e) {
-            e.preventDefault();
-            const user = document.getElementById("loginUsername").value.trim();
-            const pass = document.getElementById("loginPassword").value;
+        function fillDefaultCredentials() {
+            document.getElementById("loginUsername").value = "admin";
+            document.getElementById("loginPassword").value = "bmtmarota2026";
+            document.getElementById("loginError").classList.add("hidden");
+            showToast("Akun default telah diisikan. Silakan klik Masuk.", "info");
+        }
+
+        function resetPasswordToDefault() {
+            safeLocalRemove(AUTH_CRED_KEY);
+            document.getElementById("loginUsername").value = "admin";
+            document.getElementById("loginPassword").value = "bmtmarota2026";
+            document.getElementById("loginError").classList.add("hidden");
+            showToast("Password berhasil direset ke default (admin / bmtmarota2026).", "success");
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const userInput = (document.getElementById("loginUsername").value || "").trim().toLowerCase();
+            const passInput = (document.getElementById("loginPassword").value || "").trim();
             const remember = document.getElementById("loginRemember").checked;
             const creds = getAdminCreds();
             const errBox = document.getElementById("loginError");
 
-            if (user === creds.username && pass === creds.password) {
+            if (userInput === creds.username.trim().toLowerCase() && passInput === creds.password.trim()) {
                 errBox.classList.add("hidden");
                 if (remember) {
-                    localStorage.setItem(AUTH_SESSION_KEY, "true");
+                    safeLocalSet(AUTH_SESSION_KEY, "true");
                 } else {
-                    sessionStorage.setItem(AUTH_SESSION_KEY, "true");
+                    safeSessionSet(AUTH_SESSION_KEY, "true");
                 }
-                e.target.reset();
+                document.getElementById("loginForm").reset();
                 showAppShell();
                 showToast("Selamat datang di Sistem BMT Marota Gorontalo!", "success");
             } else {
                 errBox.classList.remove("hidden");
-                document.getElementById("loginErrorText").textContent = "Username atau password tidak sesuai.";
+                document.getElementById("loginErrorText").textContent = "Username atau password tidak sesuai. Coba klik 'Isi Akun Default'.";
             }
         }
 
         function handleLogout() {
-            localStorage.removeItem(AUTH_SESSION_KEY);
-            sessionStorage.removeItem(AUTH_SESSION_KEY);
+            safeLocalRemove(AUTH_SESSION_KEY);
+            safeSessionRemove(AUTH_SESSION_KEY);
             showLoginGate();
             showToast("Anda telah keluar dari aplikasi.", "info");
         }
 
         function handleChangePassword(e) {
             e.preventDefault();
-            const oldPass = document.getElementById("oldPassword").value;
-            const newPass = document.getElementById("newPassword").value;
+            const oldPass = (document.getElementById("oldPassword").value || "").trim();
+            const newPass = (document.getElementById("newPassword").value || "").trim();
             const creds = getAdminCreds();
 
-            if (oldPass !== creds.password) {
+            if (oldPass !== creds.password.trim()) {
                 showToast("Password lama tidak sesuai.", "error");
                 return;
             }
             creds.password = newPass;
-            localStorage.setItem(AUTH_CRED_KEY, JSON.stringify(creds));
+            safeLocalSet(AUTH_CRED_KEY, JSON.stringify(creds));
             e.target.reset();
             showToast("Password admin berhasil diperbarui!", "success");
         }
 
         // ==========================================
-        // 2. INITIALIZATION & STORAGE
+        // 3. STATE & STORAGE
         // ==========================================
         function loadState() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEY);
+                const saved = safeLocalGet(STORAGE_KEY);
                 if (saved) {
                     appData = JSON.parse(saved);
                 } else {
@@ -1240,30 +1261,23 @@
                     saveState();
                 }
             } catch (e) {
-                console.error("Error loading state:", e);
                 appData = JSON.parse(JSON.stringify(INITIAL_DATA));
             }
 
             try {
-                const savedGH = localStorage.getItem(GH_CONFIG_KEY);
+                const savedGH = safeLocalGet(GH_CONFIG_KEY);
                 if (savedGH) {
                     ghConfig = { ...ghConfig, ...JSON.parse(savedGH) };
                 }
-            } catch (e) {
-                console.error("Error loading GH config:", e);
-            }
+            } catch (e) {}
         }
 
         function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-            } catch (e) {
-                console.error("Error saving state:", e);
-            }
+            safeLocalSet(STORAGE_KEY, JSON.stringify(appData));
         }
 
         // ==========================================
-        // 3. HELPERS & CALCULATIONS
+        // 4. HELPERS & CALCULATIONS
         // ==========================================
         function formatRp(num) {
             const val = Math.round(Number(num) || 0);
@@ -1307,6 +1321,7 @@
 
         function showToast(message, type = "success") {
             const container = document.getElementById("toastContainer");
+            if (!container) return;
             const toast = document.createElement("div");
             const colors = {
                 success: "bg-[#064E3B] text-white border-emerald-400",
@@ -1334,28 +1349,34 @@
         }
 
         // ==========================================
-        // 4. NAVIGATION & UI
+        // 5. NAVIGATION & UI
         // ==========================================
         const PAGE_META = {
             dashboard: { title: "Dashboard & Rekap Keuangan", sub: "Ringkasan kinerja keuangan syariah BMT Marota Gorontalo" },
             pembiayaan: { title: "Pendaftaran & Data Pembiayaan", sub: "Kelola akad murabahah, kalkulator margin, dan progres pelunasan" },
             setoran: { title: "Pembayaran Setoran", sub: "Catat angsuran nasabah dan cetak kwitansi digital resmi" },
             simpanan: { title: "Simpanan & Pengeluaran", sub: "Modal pokok anggota, simpanan berjangka, dan biaya operasional" },
-            github: { title: "Sinkronisasi GitHub & Export", sub: "Hubungkan database JSON ke GitHub Repository & unduh laporan CSV" }
+            github: { title: "GitHub & Pengaturan", sub: "Sinkronisasi GitHub REST API, Export/Import data, & Password Admin" }
         };
 
         function switchTab(tabId) {
             ["dashboard", "pembiayaan", "setoran", "simpanan", "github"].forEach(id => {
-                document.getElementById(`view-${id}`).classList.add("hidden");
+                const viewEl = document.getElementById(`view-${id}`);
+                if (viewEl) viewEl.classList.add("hidden");
                 const navBtn = document.getElementById(`nav-${id}`);
-                navBtn.classList.remove("bg-[#10B981]", "text-white", "shadow-md");
-                navBtn.classList.add("text-emerald-100", "hover:bg-emerald-800/70");
+                if (navBtn) {
+                    navBtn.classList.remove("bg-[#10B981]", "text-white", "shadow-md");
+                    navBtn.classList.add("text-emerald-100", "hover:bg-emerald-800/70");
+                }
             });
 
-            document.getElementById(`view-${tabId}`).classList.remove("hidden");
+            const activeView = document.getElementById(`view-${tabId}`);
+            if (activeView) activeView.classList.remove("hidden");
             const activeBtn = document.getElementById(`nav-${tabId}`);
-            activeBtn.classList.add("bg-[#10B981]", "text-white", "shadow-md");
-            activeBtn.classList.remove("text-emerald-100", "hover:bg-emerald-800/70");
+            if (activeBtn) {
+                activeBtn.classList.add("bg-[#10B981]", "text-white", "shadow-md");
+                activeBtn.classList.remove("text-emerald-100", "hover:bg-emerald-800/70");
+            }
 
             document.getElementById("pageTitle").textContent = PAGE_META[tabId].title;
             document.getElementById("pageSubtitle").textContent = PAGE_META[tabId].sub;
@@ -1372,6 +1393,7 @@
         function toggleMobileMenu(show) {
             const sidebar = document.getElementById("sidebar");
             const backdrop = document.getElementById("mobileBackdrop");
+            if (!sidebar || !backdrop) return;
             if (show) {
                 sidebar.classList.remove("-translate-x-full");
                 backdrop.classList.remove("hidden");
@@ -1384,6 +1406,7 @@
         function updateGitHubBadge() {
             const badge = document.getElementById("ghStatusBadge");
             const text = document.getElementById("ghStatusText");
+            if (!badge || !text) return;
             if (ghConfig.connected && ghConfig.owner && ghConfig.repo) {
                 badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100";
                 text.textContent = `Tersambung: ${ghConfig.repo}`;
@@ -1394,7 +1417,7 @@
         }
 
         // ==========================================
-        // 5. DASHBOARD & CHARTS
+        // 6. DASHBOARD & CHARTS
         // ==========================================
         function renderDashboard() {
             const selectedMonth = document.getElementById("dashMonthFilter").value;
@@ -1415,7 +1438,6 @@
             const totalSetoran = filteredSetoran.reduce((s, x) => s + Number(x.nominal || 0), 0);
             const totalPengeluaran = appData.pengeluaran.reduce((s, x) => s + Number(x.nominal || 0), 0);
 
-            // Global liquidity always uses all-time cashflow
             const allPembiayaan = appData.pembiayaan.reduce((s, p) => s + Number(p.nominal || 0), 0);
             const allSetoran = appData.setoran.reduce((s, x) => s + Number(x.nominal || 0), 0);
             const sisaKasTotal = (modalPokok + totalBerjangka + allSetoran) - (allPembiayaan + totalPengeluaran);
@@ -1447,7 +1469,7 @@
             document.getElementById("kpiSisaKasPokok").textContent = formatRp(sisaKasPokok);
             document.getElementById("kpiPengeluaran").textContent = formatRp(totalPengeluaran);
 
-            // Monthly Recap Table & Chart Data
+            // Monthly Recap Table
             const monthlyPembiayaan = [];
             const monthlySetoran = [];
             const tbody = document.getElementById("monthlyRecapBody");
@@ -1478,75 +1500,6 @@
                 }
             });
 
-            // Render Bar Chart
-            const ctxBar = document.getElementById("cashflowChart").getContext("2d");
-            if (cashflowChartInstance) cashflowChartInstance.destroy();
-            cashflowChartInstance = new Chart(ctxBar, {
-                type: "bar",
-                data: {
-                    labels: MONTHS.map(m => m.slice(0, 3)),
-                    datasets: [
-                        {
-                            label: "Pembiayaan Keluar",
-                            data: monthlyPembiayaan,
-                            backgroundColor: "#D97706",
-                            borderRadius: 6,
-                        },
-                        {
-                            label: "Setoran Masuk",
-                            data: monthlySetoran,
-                            backgroundColor: "#10B981",
-                            borderRadius: 6,
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: "top", labels: { font: { family: "Plus Jakarta Sans", size: 11, weight: "600" } } }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: val => "Rp " + (val / 1000000).toFixed(0) + "jt",
-                                font: { family: "Plus Jakarta Sans", size: 11 }
-                            },
-                            grid: { color: "#ECFDF5" }
-                        },
-                        x: {
-                            grid: { display: false },
-                            ticks: { font: { family: "Plus Jakarta Sans", size: 11 } }
-                        }
-                    }
-                }
-            });
-
-            // Render Doughnut Chart
-            const ctxDoughnut = document.getElementById("statusChart").getContext("2d");
-            if (statusChartInstance) statusChartInstance.destroy();
-            statusChartInstance = new Chart(ctxDoughnut, {
-                type: "doughnut",
-                data: {
-                    labels: ["Lunas", "Berjalan"],
-                    datasets: [{
-                        data: [countLunas, countBerjalan],
-                        backgroundColor: ["#10B981", "#F59E0B"],
-                        borderWidth: 0,
-                        hoverOffset: 6
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: "70%",
-                    plugins: {
-                        legend: { display: false }
-                    }
-                }
-            });
-
             document.getElementById("statusSummaryBadges").innerHTML = `
                 <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-center">
                     <p class="text-[11px] font-semibold text-emerald-700">Lunas</p>
@@ -1557,10 +1510,61 @@
                     <p class="text-lg font-extrabold text-amber-800">${countBerjalan} <span class="text-xs font-normal">Akad</span></p>
                 </div>
             `;
+
+            // Render Charts safely (offline-resilient)
+            if (typeof Chart !== "undefined") {
+                try {
+                    const ctxBar = document.getElementById("cashflowChart").getContext("2d");
+                    if (cashflowChartInstance) cashflowChartInstance.destroy();
+                    cashflowChartInstance = new Chart(ctxBar, {
+                        type: "bar",
+                        data: {
+                            labels: MONTHS.map(m => m.slice(0, 3)),
+                            datasets: [
+                                { label: "Pembiayaan Keluar", data: monthlyPembiayaan, backgroundColor: "#D97706", borderRadius: 6 },
+                                { label: "Setoran Masuk", data: monthlySetoran, backgroundColor: "#10B981", borderRadius: 6 }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { position: "top", labels: { font: { family: "Plus Jakarta Sans", size: 11, weight: "600" } } }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: { callback: val => "Rp " + (val / 1000000).toFixed(0) + "jt", font: { family: "Plus Jakarta Sans", size: 11 } },
+                                    grid: { color: "#ECFDF5" }
+                                },
+                                x: { grid: { display: false }, ticks: { font: { family: "Plus Jakarta Sans", size: 11 } } }
+                            }
+                        }
+                    });
+
+                    const ctxDoughnut = document.getElementById("statusChart").getContext("2d");
+                    if (statusChartInstance) statusChartInstance.destroy();
+                    statusChartInstance = new Chart(ctxDoughnut, {
+                        type: "doughnut",
+                        data: {
+                            labels: ["Lunas", "Berjalan"],
+                            datasets: [{ data: [countLunas, countBerjalan], backgroundColor: ["#10B981", "#F59E0B"], borderWidth: 0, hoverOffset: 6 }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: "70%",
+                            plugins: { legend: { display: false } }
+                        }
+                    });
+                } catch (chartErr) {
+                    console.warn("Chart rendering skipped:", chartErr);
+                }
+            }
         }
 
         // ==========================================
-        // 6. PEMBIAYAAN MODULE
+        // 7. PEMBIAYAAN MODULE
         // ==========================================
         function updateSimulasiPembiayaan() {
             const nominal = Number(document.getElementById("pmbNominal").value || 0);
@@ -1588,20 +1592,13 @@
             const marginPersen = Number(document.getElementById("pmbMargin").value);
 
             const nextNum = String(appData.pembiayaan.length + 1).padStart(3, "0");
-            const newItem = {
+            appData.pembiayaan.unshift({
                 id: `PMB-${nextNum}`,
                 tanggal,
                 bulan: getMonthNameFromDate(tanggal),
-                nama,
-                kabupaten,
-                domisili,
-                keperluan,
-                nominal,
-                tenor,
-                marginPersen
-            };
+                nama, kabupaten, domisili, keperluan, nominal, tenor, marginPersen
+            });
 
-            appData.pembiayaan.unshift(newItem);
             saveState();
             e.target.reset();
             document.getElementById("pmbTanggal").value = new Date().toISOString().split("T")[0];
@@ -1668,7 +1665,7 @@
                             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isLunas ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
                                 ${m.status}
                             </span>
-                            ${!isLunas ? `<button onclick="quickBayar('${p.nama.replace(/'/g, "\\'")}')" class="text-[11px] font-bold text-[#047857] hover:underline flex items-center gap-1"><i class="fa-solid fa-money-bill-wave"></i> Bayar</button>` : ''}
+                            ${!isLunas ? `<button type="button" onclick="quickBayar('${p.nama.replace(/'/g, "\\'")}')" class="text-[11px] font-bold text-[#047857] hover:underline flex items-center gap-1"><i class="fa-solid fa-money-bill-wave"></i> Bayar</button>` : ''}
                         </div>
                     </td>
                 `;
@@ -1685,7 +1682,7 @@
         }
 
         // ==========================================
-        // 7. SETORAN & KWITANSI MODULE
+        // 8. SETORAN & KWITANSI MODULE
         // ==========================================
         function populateNasabahDropdown() {
             const select = document.getElementById("strNasabah");
@@ -1746,16 +1743,13 @@
             if (!nama || nominal <= 0) return;
 
             const nextNum = String(appData.setoran.length + 1).padStart(3, "0");
-            const newSetoran = {
+            appData.setoran.push({
                 id: `STR-${nextNum}`,
                 tanggal,
                 bulan: getMonthNameFromDate(tanggal).toUpperCase(),
-                nama,
-                nominal,
-                keterangan
-            };
+                nama, nominal, keterangan
+            });
 
-            appData.setoran.push(newSetoran);
             saveState();
             e.target.reset();
             document.getElementById("strTanggal").value = new Date().toISOString().split("T")[0];
@@ -1793,10 +1787,13 @@
                     <td class="py-3 px-4 text-xs font-mono text-slate-500">${list.length - idx}</td>
                     <td class="py-3 px-4 text-xs font-medium text-slate-700 whitespace-nowrap">${s.tanggal}</td>
                     <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold">${s.bulan}</span></td>
-                    <td class="py-3 px-4 font-bold text-[#064E3B]">${s.nama}</td>
+                    <td class="py-3 px-4 font-bold text-[#064E3B]">
+                        ${s.nama}
+                        ${s.keterangan ? `<div class="text-[11px] font-normal text-slate-500">${s.keterangan}</div>` : ''}
+                    </td>
                     <td class="py-3 px-4 text-right font-extrabold text-[#047857] whitespace-nowrap">${formatRp(s.nominal)}</td>
                     <td class="py-3 px-4 text-center">
-                        <button onclick="openReceiptModal('${s.id}')" class="px-3 py-1.5 rounded-lg bg-[#ECFDF5] hover:bg-emerald-200 text-[#064E3B] text-xs font-bold transition inline-flex items-center gap-1.5">
+                        <button type="button" onclick="openReceiptModal('${s.id}')" class="px-3 py-1.5 rounded-lg bg-[#ECFDF5] hover:bg-emerald-200 text-[#064E3B] text-xs font-bold transition inline-flex items-center gap-1.5">
                             <i class="fa-solid fa-receipt"></i> Kwitansi
                         </button>
                     </td>
@@ -1834,10 +1831,9 @@
         }
 
         // ==========================================
-        // 8. SIMPANAN & PENGELUARAN MODULE
+        // 9. SIMPANAN & PENGELUARAN MODULE
         // ==========================================
         function renderSimpanan() {
-            // Anggota Pokok Grid
             const grid = document.getElementById("anggotaPokokGrid");
             grid.innerHTML = "";
             ANGGOTA_POKOK_SAMPLE.forEach(a => {
@@ -1853,7 +1849,6 @@
                 grid.appendChild(div);
             });
 
-            // Simpanan Berjangka Table
             const totalSB = appData.simpananBerjangka.reduce((s, x) => s + Number(x.nominal || 0), 0);
             document.getElementById("totalBerjangkaBadge").textContent = formatRp(totalSB);
             const sbBody = document.getElementById("berjangkaTableBody");
@@ -1872,7 +1867,6 @@
                 sbBody.appendChild(tr);
             });
 
-            // Pengeluaran Table
             const totalPNG = appData.pengeluaran.reduce((s, x) => s + Number(x.nominal || 0), 0);
             document.getElementById("totalPengeluaranBadge").textContent = formatRp(totalPNG);
             const pngBody = document.getElementById("pengeluaranTableBody");
@@ -1923,7 +1917,7 @@
         }
 
         // ==========================================
-        // 9. GITHUB REST API INTEGRATION & EXPORT
+        // 10. GITHUB REST API INTEGRATION & EXPORT
         // ==========================================
         function renderGitHubForm() {
             document.getElementById("ghOwner").value = ghConfig.owner || "";
@@ -1938,10 +1932,12 @@
             const icon = document.getElementById("tokenEyeIcon");
             if (input.type === "password") {
                 input.type = "text";
-                icon.classList.replace("fa-eye", "fa-eye-slash");
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
             } else {
                 input.type = "password";
-                icon.classList.replace("fa-eye-slash", "fa-eye");
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
             }
         }
 
@@ -1955,7 +1951,7 @@
         function utf8ToBase64(str) {
             const bytes = new TextEncoder().encode(str);
             let binary = "";
-            bytes.forEach(b => binary += String.fromCharCode(b));
+            bytes.forEach(b => { binary += String.fromCharCode(b); });
             return btoa(binary);
         }
 
@@ -1990,21 +1986,21 @@
                     if (!res.ok) throw new Error(`HTTP ${res.status}: Repository tidak ditemukan atau token tidak valid.`);
                     const repoInfo = await res.json();
                     ghConfig.connected = true;
-                    localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+                    safeLocalSet(GH_CONFIG_KEY, JSON.stringify(ghConfig));
                     updateGitHubBadge();
                     setSyncLog(`Berhasil tersambung ke ${repoInfo.full_name} (Default branch: ${repoInfo.default_branch}).`);
                     showToast("Koneksi GitHub berhasil!", "success");
                     return true;
                 } catch (err) {
                     ghConfig.connected = false;
-                    localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+                    safeLocalSet(GH_CONFIG_KEY, JSON.stringify(ghConfig));
                     updateGitHubBadge();
                     setSyncLog(`Gagal tersambung: ${err.message}`, true);
                     showToast("Gagal tersambung ke GitHub.", "error");
                     return false;
                 }
             }
-            localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+            safeLocalSet(GH_CONFIG_KEY, JSON.stringify(ghConfig));
             return true;
         }
 
@@ -2047,7 +2043,7 @@
                 }
 
                 ghConfig.connected = true;
-                localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+                safeLocalSet(GH_CONFIG_KEY, JSON.stringify(ghConfig));
                 updateGitHubBadge();
                 setSyncLog(`Data berhasil disimpan (Push) ke ${ghConfig.owner}/${ghConfig.repo}/${ghConfig.path}!`);
                 showToast("Berhasil Push data ke GitHub!", "success");
@@ -2065,12 +2061,19 @@
             const apiUrl = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}?ref=${ghConfig.branch}`;
             try {
                 const res = await fetch(apiUrl, {
+                    headers: {
+                        "Authorization": `Bearer ${ghConfig.token}`,
+                        "Accept": "application/vnd.github+json"
+                    }
+                });
+
                 if (!res.ok) {
                     if (res.status === 404) {
                         throw new Error("HTTP 404: File belum ditemukan di repository. Jika ini pertama kali, silakan klik 'Push / Simpan ke GitHub' terlebih dahulu.");
                     }
                     throw new Error(`HTTP ${res.status}: Gagal mengakses repository.`);
                 }
+
                 const fileData = await res.json();
                 const decoded = JSON.parse(base64ToUtf8(fileData.content));
 
@@ -2081,7 +2084,7 @@
                 appData = decoded;
                 saveState();
                 ghConfig.connected = true;
-                localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+                safeLocalSet(GH_CONFIG_KEY, JSON.stringify(ghConfig));
                 updateGitHubBadge();
                 setSyncLog(`Berhasil memuat (Pull) ${appData.pembiayaan.length} pembiayaan & ${appData.setoran.length} setoran dari GitHub!`);
                 showToast("Data berhasil dimuat dari GitHub!", "success");
@@ -2173,17 +2176,19 @@
         }
 
         // ==========================================
-        // 10. BOOTSTRAP APP
+        // 11. BOOTSTRAP APP
         // ==========================================
         window.onload = function () {
             loadState();
             updateGitHubBadge();
 
-            // Set default dates on forms
             const today = new Date().toISOString().split("T")[0];
-            document.getElementById("pmbTanggal").value = today;
-            document.getElementById("strTanggal").value = today;
-            document.getElementById("pngTanggal").value = today;
+            const pmbTgl = document.getElementById("pmbTanggal");
+            const strTgl = document.getElementById("strTanggal");
+            const pngTgl = document.getElementById("pngTanggal");
+            if (pmbTgl) pmbTgl.value = today;
+            if (strTgl) strTgl.value = today;
+            if (pngTgl) pngTgl.value = today;
 
             if (isAuthenticated()) {
                 showAppShell();
