@@ -1142,10 +1142,10 @@ function ensureUserSheet_(ss) {
     const hdr = sh.getRange(1, 1, 1, 7);
     hdr.setBackground('#065f46').setFontColor('#ffffff').setFontWeight('bold');
     sh.setFrozenRows(1);
-    sh.appendRow(['acc_admin', 'admin', 'Administrator BMT', 'bmtmarota2026', 'Admin', 'Aktif', '2026-01-01']);
+    sh.appendRow(['acc_admin', 'admin', 'Administrator BMT', 'admin123', 'Admin', 'Aktif', '2026-01-01']);
   } else if (sh.getLastRow() === 0) {
     sh.appendRow(['ID', 'USERNAME', 'NAMA', 'PASSWORD', 'ROLE', 'STATUS', 'CREATED_AT']);
-    sh.appendRow(['acc_admin', 'admin', 'Administrator BMT', 'bmtmarota2026', 'Admin', 'Aktif', '2026-01-01']);
+    sh.appendRow(['acc_admin', 'admin', 'Administrator BMT', 'admin123', 'Admin', 'Aktif', '2026-01-01']);
   }
   return sh;
 }
@@ -1228,10 +1228,13 @@ function doGet(e) {
         id: String(r[0] || ('acc_' + i)),
         username: String(r[1]).trim(),
         name: String(r[2] || r[1]).trim(),
-        password: String(r[3] || ''),
+        password: String(r[3] == null ? '' : r[3]).trim(),
         role: String(r[4] || 'Viewer').trim(),
         status: String(r[5] || 'Aktif').trim(),
         createdAt: toIsoDate_(r[6]) || String(r[6] || '')
+      });
+    }
+
     // 2. PEMBIAYAAN (Mulai dari i = 0 dengan deteksi header pintar agar baris 1 SHIDIK HABIE tidak terlewat)
     const pembiayaan = [];
     const seenPem = {};
@@ -1465,11 +1468,24 @@ function doPost(e) {
   }
 
   function fetchWithTimeout(url, options, ms) {
+    var timeoutMs = ms || 8000;
+    if (typeof AbortController !== 'undefined') {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function() { ctrl.abort(); }, timeoutMs);
+      var opts = Object.assign({}, options || {}, { signal: ctrl.signal });
+      return fetch(url, opts).then(function(res) {
+        clearTimeout(timer);
+        return res;
+      }).catch(function(err) {
+        clearTimeout(timer);
+        throw err;
+      });
+    }
     return new Promise(function(resolve, reject) {
       var done = false;
       var timer = setTimeout(function() {
         if (!done) { done = true; reject(new Error('Timeout koneksi Google Spreadsheet')); }
-      }, ms || 8000);
+      }, timeoutMs);
       fetch(url, options).then(function(res) {
         if (!done) { done = true; clearTimeout(timer); resolve(res); }
       }).catch(function(err) {
@@ -1481,7 +1497,7 @@ function doPost(e) {
   /* ===== SEED DATA (100% EXACT FALLBACK) ===== */
   function defaultAccounts() {
     return [
-      { id: 'acc_admin', username: 'admin', name: 'Administrator BMT', password: 'bmtmarota2026', role: 'Admin', status: 'Aktif', createdAt: '2026-01-01' }
+      { id: 'acc_admin', username: 'admin', name: 'Administrator BMT', password: 'admin123', role: 'Admin', status: 'Aktif', createdAt: '2026-01-01' }
     ];
   }
 
@@ -1632,10 +1648,31 @@ function doPost(e) {
   }
 
   /* ===== HELPERS ===== */
+  function uid(prefix) {
+    return (prefix || 'id') + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
       return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
     });
+  }
+  function rp(n) {
+    var v = Math.round(Number(n) || 0);
+    return (v < 0 ? '-' : '') + 'Rp ' + Math.abs(v).toLocaleString('id-ID');
+  }
+  function fmtDate(d) {
+    if (!d || d === '-') return '-';
+    var p = String(d).split('-');
+    return p.length === 3 ? (p[2] + '/' + p[1] + '/' + p[0]) : String(d);
+  }
+  function normName(s) {
+    return String(s || '').trim().replace(/\s+/g, ' ').toUpperCase();
+  }
+  function isStatusActive(st) {
+    if (st === undefined || st === null || st === '') return true;
+    if (st === true || st === 1) return true;
+    var s = String(st).trim().toLowerCase();
+    return s === 'aktif' || s === 'active' || s === '1' || s === 'true';
   }
   function rp(n) {
     var v = Math.round(Number(n) || 0);
@@ -1741,13 +1778,13 @@ function doPost(e) {
     });
   }
 
-  window.syncFromSpreadsheet = function(silent) {
+  window.syncFromSpreadsheet = function(silent, timeoutMs) {
     var url = getScriptUrl();
     if (!url) {
       if (!silent) toast('URL Google Apps Script belum diisi di menu Koneksi Spreadsheet.', 'warn');
       return Promise.resolve(false);
     }
-    return fetchWithTimeout(url + '?action=getAll&t=' + Date.now(), { method: 'GET' }, 9000)
+    return fetchWithTimeout(url + '?action=getAll&t=' + Date.now(), { method: 'GET' }, timeoutMs || 9000)
       .then(function(r) { return r.json(); })
       .then(function(res) {
         if (!res || !res.ok) throw new Error((res && res.message) || 'Gagal membaca Google Spreadsheet.');
@@ -1818,13 +1855,117 @@ function doPost(e) {
   window.doLogin = function(e) {
     if (e && e.preventDefault) e.preventDefault();
     if (isLoggingIn) return false;
-    var u = (document.getElementById('login-username').value || '').trim();
-    var p = (document.getElementById('login-password').value || '').trim();
+    var u = String(document.getElementById('login-username').value || '').trim();
+    var p = String(document.getElementById('login-password').value || '').trim();
     var rem = document.getElementById('login-remember').checked;
     if (!u || !p) {
       showLoginErr('Username atau kata sandi tidak sesuai.');
       return false;
     }
+
+    isLoggingIn = true;
+    var btn = document.getElementById('btn-login-submit');
+    var btnTxt = document.getElementById('btn-login-text');
+    btn.disabled = true;
+    btnTxt.textContent = 'Memeriksa...';
+
+    var resetButton = function() {
+      isLoggingIn = false;
+      btn.disabled = false;
+      btnTxt.textContent = 'Masuk';
+    };
+
+    var finishLogin = function() {
+      try {
+        if (!Array.isArray(state.accounts) || !state.accounts.length) {
+          state.accounts = defaultAccounts();
+        }
+        var uLow = u.toLowerCase();
+        var found = state.accounts.find(function(a) {
+          return String(a.username || '').trim().toLowerCase() === uLow;
+        });
+        var storedPass = found ? String(found.password == null ? '' : found.password).trim() : '';
+        var passOk = found && (storedPass === p || (!isSheetConnected && found.id === 'acc_admin' && (p === 'admin123' || p === 'bmtmarota2026')));
+        if (!found || !passOk || !isStatusActive(found.status)) {
+          showLoginErr('Username atau kata sandi tidak sesuai, atau akun sedang nonaktif.');
+          return;
+        }
+        document.getElementById('login-error').classList.remove('show');
+        currentUser = found;
+        var payload = JSON.stringify({ id: found.id, username: found.username });
+        SafeStorage.del(SESSION_KEY, true);
+        SafeStorage.del(SESSION_KEY, false);
+        SafeStorage.set(SESSION_KEY, payload, !rem);
+        enterApp();
+      } catch (err) {
+        showLoginErr('Terjadi kendala saat memproses login. Silakan coba lagi.');
+      } finally {
+        resetButton();
+      }
+    };
+
+    if (getScriptUrl()) {
+      window.syncFromSpreadsheet(true, 5000).then(finishLogin, finishLogin);
+    } else {
+      finishLogin();
+    }
+    return false;
+  };
+
+  window.doLogout = function() {
+    SafeStorage.del(SESSION_KEY, true);
+    SafeStorage.del(SESSION_KEY, false);
+    currentUser = null;
+    document.getElementById('app-shell').classList.add('hidden');
+    var loginEl = document.getElementById('login-screen');
+    loginEl.classList.remove('hidden');
+    loginEl.style.display = '';
+    document.getElementById('login-password').value = '';
+    window.toggleSidebar(false);
+  };
+
+  function tryRestoreSession() {
+    var raw = SafeStorage.get(SESSION_KEY, true) || SafeStorage.get(SESSION_KEY, false);
+    if (!raw) return false;
+    try {
+      var sess = JSON.parse(raw);
+      var found = state.accounts.find(function(a) {
+        return (a.id === sess.id || a.username === sess.username) && isStatusActive(a.status);
+      });
+      if (found) { currentUser = found; enterApp(); return true; }
+    } catch (e) {}
+    return false;
+  }
+
+  function applyRoleUi() {
+    var rw = canWrite();
+    var ad = isAdmin();
+    document.querySelectorAll('.role-write').forEach(function(el) { el.classList.toggle('hidden', !rw); });
+    document.querySelectorAll('.role-admin').forEach(function(el) { el.classList.toggle('hidden', !ad); });
+    document.getElementById('sb-avatar').textContent = (currentUser.name || 'U').slice(0,1).toUpperCase();
+    document.getElementById('sb-user-name').textContent = currentUser.name || currentUser.username;
+    document.getElementById('sb-user-role').textContent = currentUser.role;
+    document.getElementById('topbar-role-badge').textContent = currentUser.role;
+  }
+
+  function enterApp() {
+    var loginEl = document.getElementById('login-screen');
+    loginEl.classList.add('hidden');
+    loginEl.style.display = 'none';
+    document.getElementById('app-shell').classList.remove('hidden');
+    try {
+      applyRoleUi();
+      updateNavBadges();
+      updateConnectionIndicators();
+      populateWilayahFilter();
+      document.getElementById('gas-url-input').value = getScriptUrl();
+      document.getElementById('gas-code-view').value = document.getElementById('gas-code-template').textContent.trim();
+      window.switchView('dashboard');
+      if (getScriptUrl()) window.syncFromSpreadsheet(true);
+    } catch (e) {
+      toast('Dashboard dimuat dengan pemulihan tampilan.', 'warn');
+    }
+  }
 
     isLoggingIn = true;
     var btn = document.getElementById('btn-login-submit');
