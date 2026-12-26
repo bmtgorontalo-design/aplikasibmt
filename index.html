@@ -10,6 +10,7 @@
     --em-600:#059669; --em-500:#10b981; --em-200:#a7f3d0; --em-100:#d1fae5; --em-50:#ecfdf5;
     --gold-700:#b45309; --gold-600:#d97706; --gold-100:#fef3c7; --gold-50:#fffbeb;
     --rose-700:#be123c; --rose-600:#e11d48; --rose-50:#fff1f2;
+    --wa-600:#16a34a; --wa-700:#15803d;
     --bg:#f2f6f3; --surface:#ffffff; --border:#dde7e1;
     --text:#0f1f1a; --text-2:#476056; --muted:#6d837a;
     --shadow-sm:0 1px 2px rgba(6,78,59,0.05);
@@ -35,11 +36,12 @@
   .text-muted{color:var(--muted)}.text-em{color:var(--em-700)}.text-gold{color:var(--gold-700)}.text-rose{color:var(--rose-700)}
 
   /* BUTTONS */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;line-height:1.2;transition:background .15s,border-color .15s,transform .08s;white-space:nowrap;flex-shrink:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;line-height:1.2;transition:background .15s,border-color .15s,transform .08s;white-space:nowrap;flex-shrink:0;text-decoration:none}
   .btn:active{transform:translateY(1px)}.btn:disabled{opacity:.55;cursor:not-allowed}
   .btn-primary{background:var(--em-600);color:#fff;box-shadow:var(--shadow-sm)}.btn-primary:hover:not(:disabled){background:var(--em-700)}
   .btn-secondary{background:#fff;color:var(--em-800);border:1px solid var(--border)}.btn-secondary:hover:not(:disabled){background:var(--em-50);border-color:var(--em-200)}
   .btn-gold{background:var(--gold-100);color:var(--gold-700);border:1px solid #fde68a}.btn-gold:hover:not(:disabled){background:#fde68a}
+  .btn-wa{background:var(--wa-600);color:#fff;box-shadow:var(--shadow-sm)}.btn-wa:hover:not(:disabled){background:var(--wa-700)}
   .btn-danger{background:var(--rose-50);color:var(--rose-700);border:1px solid #fecdd3}.btn-danger:hover:not(:disabled){background:#ffe4e6}
   .btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}
   .btn-lg{padding:12px 18px;font-size:14px;font-weight:700}
@@ -50,7 +52,6 @@
   .field{display:flex;flex-direction:column;gap:5px;min-width:0}
   .field label{font-size:12px;font-weight:600;color:var(--text-2)}
   .field input,.field select,.field textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:13px}
-  .field textarea{resize:vertical;min-height:190px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.45}
   .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--em-500);box-shadow:0 0 0 3px rgba(16,185,129,.2)}
   .input-wrap{position:relative;width:100%}
   .input-wrap .lead-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;display:flex}
@@ -74,6 +75,7 @@
   .badge-slate{background:#f1f5f3;color:var(--text-2);border:1px solid var(--border)}
   .dot{width:7px;height:7px;border-radius:99px;display:inline-block}
   .dot-em{background:var(--em-500)}.dot-gold{background:var(--gold-600)}
+  .notice-em{background:var(--em-50);border:1px solid var(--em-200);color:var(--em-900);padding:10px 13px;border-radius:12px;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .notice-gold{background:var(--gold-50);border:1px solid #fde68a;color:var(--gold-700);padding:10px 13px;border-radius:12px;font-size:12.5px;display:flex;align-items:flex-start;gap:9px}
 
   /* TABLES */
@@ -83,6 +85,7 @@
   tbody td{padding:9px 13px;border-bottom:1px solid #edf2ef;font-size:12.5px;vertical-align:middle}
   tbody tr:last-child td{border-bottom:none}
   tbody tr:hover{background:#f8fcfa}
+  tfoot td{padding:10px 13px;border-top:2px solid var(--border);font-size:12.5px}
   .progress-track{width:100%;min-width:68px;height:7px;background:#e6efea;border-radius:99px;overflow:hidden}
   .progress-bar{height:100%;background:linear-gradient(90deg,var(--em-600),var(--em-500));border-radius:99px}
 
@@ -155,27 +158,41 @@
   .calc-box{background:var(--em-50);border:1px solid var(--em-200);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
   .calc-item .cl{font-size:11px;color:var(--em-800);font-weight:600}
   .calc-item .cv{font-size:14.5px;font-weight:800;color:var(--em-900);font-variant-numeric:tabular-nums}
+  .pct-input{width:76px;padding:5px 8px;border:1px solid var(--border);border-radius:8px;text-align:right;font-weight:700;background:#fff}
 
   /* MODALS & TOAST */
   .modal-backdrop{display:none;position:fixed;inset:0;z-index:60;background:rgba(2,44,34,.52);padding:16px;align-items:center;justify-content:center;overflow-y:auto}
   .modal-backdrop.open{display:flex}
-  .modal{width:100%;max-width:560px;max-height:92dvh;background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);border:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
-  .modal-lg{max-width:760px}
+  .modal{width:100%;max-width:600px;max-height:92dvh;background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);border:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+  .modal-lg{max-width:820px}
   .modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border)}
   .modal-title{font-size:15px;font-weight:800;color:var(--em-900)}
   .modal-body{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
-  .modal-foot{padding:12px 18px;border-top:1px solid var(--border);background:#f8fbf9;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-  #toast-wrap{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:340px}
+  .modal-foot{padding:12px 18px;border-top:1px solid var(--border);background:#f8fbf9;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  #toast-wrap{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:360px}
   .toast{background:var(--em-950);color:#fff;padding:11px 14px;border-radius:12px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow-md);border-left:4px solid var(--em-500)}
   .toast.error{border-left-color:var(--rose-600)}.toast.warn{border-left-color:var(--gold-600)}
 
-  /* PRINT AREA */
+  /* PRINT AREAS */
   .kartu-box{border:1.5px solid var(--em-800);border-radius:12px;padding:18px;background:#fff}
+  .lunas-stamp{margin:10px 0;padding:9px 14px;border:2px solid var(--em-600);background:var(--em-50);color:var(--em-800);border-radius:10px;text-align:center;font-weight:800;letter-spacing:.08em;font-size:13px}
+  .akad-doc{border:1px solid #cbd5e1;border-radius:10px;padding:24px 28px;background:#fff;color:#111;font-family:"Times New Roman",Georgia,serif;font-size:13px;line-height:1.55}
+  .akad-doc h3{margin:4px 0 10px;text-align:center;font-size:15.5px;letter-spacing:.03em;text-transform:uppercase}
+  .akad-doc h4{margin:12px 0 4px;text-align:center;font-size:13px;text-transform:uppercase}
+  .akad-doc p,.akad-doc li{margin:4px 0;text-align:justify}
+  .akad-doc ol{margin:4px 0 8px 18px;padding:0}
+  .akad-sign{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;text-align:center}
   .ttd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;padding-top:12px;border-top:1px dashed var(--border);text-align:center}
+
   @media print{
     body *{visibility:hidden!important}
-    #kartu-print-area,#kartu-print-area *{visibility:visible!important}
-    #kartu-print-area{position:fixed;left:0;top:0;width:100%;padding:20px;border:none!important}
+    body.print-kartu #kartu-print-area, body.print-kartu #kartu-print-area *{visibility:visible!important}
+    body.print-kartu #kartu-print-area{position:fixed;left:0;top:0;width:100%;padding:16px;border:none!important}
+    body.print-akad #akad-print-area, body.print-akad #akad-print-area *{visibility:visible!important}
+    body.print-akad #akad-print-area{position:fixed;left:0;top:0;width:100%;padding:18px;border:none!important}
+    body.print-bagihasil #bagihasil-print-area, body.print-bagihasil #bagihasil-print-area *{visibility:visible!important}
+    body.print-bagihasil #bagihasil-print-area{position:fixed;left:0;top:0;width:100%;padding:14px}
+    .no-print{display:none!important}
   }
 </style>
 </head>
@@ -197,16 +214,16 @@
         </div>
       </div>
       <div class="login-points">
-        <div class="login-point"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>17 Akad Pembiayaan (000-2026-0001 s/d 0017) Utuh</span></div>
-        <div class="login-point"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Koneksi 2-Arah Google Spreadsheet Anti-Skip Baris 1</span></div>
-        <div class="login-point"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Kartu Angsuran Siap Cetak &amp; Manajemen Akun</span></div>
+        <div class="login-point"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Sinkronisasi Otomatis Google Spreadsheet 2-Arah</span></div>
+        <div class="login-point"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Cetak PDF Akad, Kartu Angsuran, Bukti Lunas &amp; Notifikasi WA</span></div>
+        <div class="login-point"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Rekap Margin &amp; Pembagian Hasil Tahunan Anggota</span></div>
       </div>
     </div>
 
     <div class="login-form-panel">
       <div class="flex items-center justify-between gap-2 flex-wrap" style="margin-bottom:4px;">
         <h2>Masuk ke Aplikasi</h2>
-        <span class="badge badge-slate" id="login-db-pill"><span class="dot dot-gold"></span>Database: Lokal</span>
+        <span class="badge badge-em" id="login-db-pill"><span class="dot dot-em"></span>Auto-Sync Spreadsheet</span>
       </div>
       <p class="login-form-desc">Silakan gunakan akun pengurus Anda untuk melanjutkan</p>
 
@@ -263,7 +280,7 @@
       <button type="button" class="nav-item" data-view="pengeluaran" onclick="switchView('pengeluaran')"><span>Pengeluaran</span><span class="nav-badge num" id="nav-badge-peng">2</span></button>
       <button type="button" class="nav-item" data-view="simpanan" onclick="switchView('simpanan')"><span>Simpanan Anggota</span></button>
       <button type="button" class="nav-item" data-view="laporan" onclick="switchView('laporan')"><span>Rekap Laporan</span></button>
-      <button type="button" class="nav-item" data-view="sync" onclick="switchView('sync')"><span>User &amp; Spreadsheet</span><span class="nav-badge num" id="nav-badge-acc">1</span></button>
+      <button type="button" class="nav-item" data-view="bagihasil" onclick="switchView('bagihasil')"><span>Margin &amp; Bagi Hasil</span><span class="nav-badge">Baru</span></button>
     </nav>
 
     <div class="sb-foot">
@@ -274,7 +291,7 @@
           <div class="text-2xs truncate" style="color:#a7f3d0;" id="sb-user-role">Admin</div>
         </div>
       </div>
-      <div class="text-2xs" style="color:#a7f3d0;" id="sb-db-status">Mode Lokal &middot; 17 akad</div>
+      <div class="text-2xs" style="color:#a7f3d0;" id="sb-db-status">Auto-Sync Sheet &middot; 17 akad</div>
     </div>
   </aside>
 
@@ -290,8 +307,8 @@
         </div>
       </div>
       <div class="flex items-center gap-2" style="flex-shrink:0;">
-        <span class="badge badge-gold hide-sm" id="topbar-conn-badge"><span class="dot dot-gold"></span>Mode Lokal</span>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="syncFromSpreadsheet(false)">Sinkron Sheet</button>
+        <span class="badge badge-em hide-sm" id="topbar-conn-badge"><span class="dot dot-em"></span>Auto-Sync Aktif</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-now" onclick="syncFromSpreadsheet(false)">Sinkron Sheet</button>
         <button type="button" class="btn btn-secondary btn-sm" onclick="doLogout()">Keluar</button>
       </div>
     </header>
@@ -360,17 +377,24 @@
       <!-- SETORAN -->
       <section id="view-setoran" class="hidden flex-col gap-4">
         <div class="card card-pad flex-col gap-3 role-write">
-          <div class="card-title">Catat Pembayaran Setoran Baru</div>
+          <div class="flex justify-between items-center flex-wrap gap-2">
+            <div>
+              <div class="card-title">Catat Pembayaran Setoran Baru</div>
+              <div class="card-sub">Dropdown hanya menampilkan nasabah aktif (nasabah lunas otomatis disembunyikan)</div>
+            </div>
+            <span class="badge badge-em" id="set-active-count">Aktif: 0 nasabah</span>
+          </div>
           <div class="form-grid">
             <div class="field"><label>Tanggal Setoran</label><input type="date" id="set-tanggal"></div>
-            <div class="field"><label>Nasabah</label><select id="set-nasabah" onchange="onSetNasabahChange()"></select></div>
+            <div class="field"><label>Nasabah Aktif</label><select id="set-nasabah" onchange="onSetNasabahChange()"></select></div>
             <div class="field"><label>Nominal Setoran (Rp)</label><input type="number" id="set-nominal" min="0"></div>
             <div class="field"><label>Margin (Rp)</label><input type="number" id="set-margin" min="0"></div>
             <div class="field"><label>Petugas</label><select id="set-petugas"><option value="JAMALI">JAMALI</option><option value="MAHFUDZ">MAHFUDZ</option><option value="ZAINUL">ZAINUL</option></select></div>
+            <div class="field"><label>No. WhatsApp Nasabah (opsional)</label><input type="tel" id="set-wa" placeholder="08xxxxxxxxxx"></div>
           </div>
           <div class="flex justify-between items-center flex-wrap gap-2">
-            <span class="text-xs text-em" id="set-hint">Pilih nasabah untuk melihat sisa tagihan &amp; rekomendasi angsuran/margin.</span>
-            <button type="button" class="btn btn-primary" onclick="addSetoran()">Simpan Setoran</button>
+            <span class="text-xs text-em" id="set-hint">Pilih nasabah aktif untuk melihat sisa tagihan &amp; rekomendasi angsuran/margin.</span>
+            <button type="button" class="btn btn-primary" id="btn-save-setoran" onclick="addSetoran()">Simpan Setoran &amp; Cetak Kartu</button>
           </div>
         </div>
         <div class="card card-pad flex-col gap-3">
@@ -454,47 +478,132 @@
         </div>
       </section>
 
-      <!-- USER & SPREADSHEET -->
-      <section id="view-sync" class="hidden flex-col gap-4">
-        <div id="recovery-banner" class="notice-gold hidden">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <div><strong>Integritas Data Terjaga:</strong> Data Baris 1 (<code>000-2026-0001 — SHIDIK HABIE</code>) otomatis dipulihkan karena sheet sumber belum memiliki header atau <code>Code.gs</code> lama masih melewati baris 1.</div>
-        </div>
+      <!-- TAB BARU: MARGIN & PEMBAGIAN HASIL (REKAP TAHUNAN) -->
+      <section id="view-bagihasil" class="hidden flex-col gap-4">
+        <div id="bagihasil-print-area" class="flex-col gap-4">
+          <div class="card card-pad flex justify-between items-center flex-wrap gap-2">
+            <div>
+              <div class="card-title">Nilai Margin &amp; Pembagian Hasil Tahunan 2026</div>
+              <div class="card-sub">Mengacu pada Rekap Tahunan BMT Marota Gorontalo &amp; Daftar Simpanan Anggota (1 Unit = Rp 500.000)</div>
+            </div>
+            <div class="flex gap-2 flex-wrap no-print">
+              <select id="bh-basis" style="padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:#fff;font-size:12px;font-weight:600;" onchange="renderBagiHasil()">
+                <option value="realisasi">Basis: Margin Realisasi Masuk</option>
+                <option value="potensi">Basis: Total Potensi Margin Akad</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportCsv('bagihasil')">Export Bagi Hasil CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="printSection('bagihasil')">Cetak Rekap</button>
+            </div>
+          </div>
 
-        <div class="card card-pad flex-col gap-3">
-          <div class="flex justify-between items-center flex-wrap gap-2">
-            <div><div class="card-title">Koneksi 2-Arah Google Spreadsheet</div><div class="card-sub">Tempel URL Web App Apps Script (<code>/exec</code>) — gunakan tombol Uji Koneksi &amp; Sinkronisasi</div></div>
-            <span class="badge badge-gold" id="sync-status-pill"><span class="dot dot-gold"></span>Mode Lokal</span>
-          </div>
-          <div class="field"><label for="gas-url-input">URL Web App Google Apps Script</label><input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec"></div>
-          <div class="flex gap-2 flex-wrap">
-            <button type="button" class="btn btn-primary btn-sm" onclick="saveGasUrl()">Simpan URL</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="pingSpreadsheet()">Uji Koneksi</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="syncFromSpreadsheet(false)">Sinkronisasi Sekarang</button>
-            <button type="button" class="btn btn-danger btn-sm role-admin" onclick="resetLocalData()">Reset Data Default</button>
-          </div>
-          <div class="text-2xs text-muted" id="sync-last-info">Sinkron terakhir: Belum pernah</div>
-        </div>
+          <div class="kpi-grid" id="bh-kpis"></div>
 
-        <div class="card">
-          <div class="card-head">
-            <div><div class="card-title">Manajemen User (Sheet USER)</div><div class="card-sub">Tambah, edit, atau nonaktifkan akun pengurus</div></div>
-            <button type="button" class="btn btn-primary btn-sm role-admin" onclick="openAccModal()">+ Tambah User</button>
+          <!-- Komposisi Pembagian Hasil (SHU / Margin) -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Alokasi Pembagian Hasil Margin (SHU) Tahunan</div>
+                <div class="card-sub">Persentase dapat disesuaikan mengikuti ketetapan Rapat Anggota / sheet Rekap Tahunan</div>
+              </div>
+              <div class="flex items-center gap-2 no-print">
+                <span class="badge badge-em num" id="bh-pct-total-badge">Total: 100%</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="resetBagiHasilRatios()">Reset Default</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pos Pembagian Hasil</th>
+                    <th>Keterangan</th>
+                    <th class="text-right">Porsi (%)</th>
+                    <th class="text-right">Nilai Rupiah (Rp)</th>
+                  </tr>
+                </thead>
+                <tbody id="bh-alloc-tbody"></tbody>
+                <tfoot id="bh-alloc-tfoot"></tfoot>
+              </table>
+            </div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Nama &amp; Username</th><th>Role</th><th class="text-center">Status</th><th class="text-center">Aksi</th></tr></thead>
-              <tbody id="acc-tbody"></tbody>
-            </table>
-          </div>
-        </div>
 
-        <div class="card card-pad flex-col gap-3">
-          <div class="flex justify-between items-center flex-wrap gap-2">
-            <div><div class="card-title">Kode <code>Code.gs</code> Terbaru (Fix Anti-Skip Baris 1 &amp; URL Kolom H)</div><div class="card-sub">Salin ke Apps Script spreadsheet APLIKASI BMT, deploy sebagai Web App (Akses: Siapa saja)</div></div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="copyCodeGs()">Salin Kode Code.gs</button>
+          <!-- Sinkron Langsung Sheet REKAP TAHUNAN Spreadsheet KEUANGAN BMT -->
+          <div class="card hidden" id="bh-sheet-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Data Langsung Sheet REKAP TAHUNAN (Spreadsheet KEUANGAN BMT)</div>
+                <div class="card-sub">Tersinkron otomatis dari spreadsheet keuangan BMT</div>
+              </div>
+              <span class="badge badge-em">Live Sheet</span>
+            </div>
+            <div class="table-wrap">
+              <table><tbody id="bh-sheet-tbody"></tbody></table>
+            </div>
           </div>
-          <div class="field"><textarea id="code-gs-preview" readonly></textarea></div>
+
+          <!-- Distribusi Bagi Hasil per Anggota (Simpanan Pokok & Berjangka) -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Rincian Pembagian Hasil Pemilik Modal / Anggota</div>
+                <div class="card-sub" id="bh-unit-info">Nilai Bagi Hasil per 1 Unit Modal (Rp 500.000): Rp 0</div>
+              </div>
+              <div class="flex gap-2 flex-wrap no-print">
+                <div class="subtabs">
+                  <button type="button" class="subtab active" data-bhsub="all" onclick="switchBhTab('all')">Semua (<span id="bh-cnt-all">93</span>)</button>
+                  <button type="button" class="subtab" data-bhsub="pokok" onclick="switchBhTab('pokok')">Simp. Pokok (<span id="bh-cnt-pok">87</span>)</button>
+                  <button type="button" class="subtab" data-bhsub="berjangka" onclick="switchBhTab('berjangka')">Simp. Berjangka (<span id="bh-cnt-ber">6</span>)</button>
+                </div>
+                <input type="text" id="bh-search" placeholder="Cari anggota..." style="padding:7px 10px;border:1px solid var(--border);border-radius:9px;min-width:160px;" oninput="renderBagiHasilMembers()">
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Nama Anggota</th>
+                    <th>Jenis Simpanan</th>
+                    <th>Wilayah / Tanggal</th>
+                    <th class="text-right">Nominal Modal</th>
+                    <th class="text-center">Unit (@500rb)</th>
+                    <th class="text-right">Porsi Modal</th>
+                    <th class="text-right">Hak Bagi Hasil</th>
+                  </tr>
+                </thead>
+                <tbody id="bh-member-tbody"></tbody>
+                <tfoot id="bh-member-tfoot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Rincian Nilai Margin Per Akad -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Rincian Nilai Margin per Akad Pembiayaan</div>
+                <div class="card-sub">Perbandingan margin total akad, margin yang sudah diterima, dan sisa margin</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No. Akad</th>
+                    <th>Nasabah</th>
+                    <th class="text-right">Pokok</th>
+                    <th class="text-center">Tenor</th>
+                    <th class="text-right">Margin / Bln</th>
+                    <th class="text-right">Margin Total</th>
+                    <th class="text-right">Margin Masuk</th>
+                    <th class="text-right">Sisa Margin</th>
+                    <th class="text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="bh-margin-tbody"></tbody>
+                <tfoot id="bh-margin-tfoot"></tfoot>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -502,17 +611,21 @@
 </div>
 
 <!-- ==================== MODALS ==================== -->
+<!-- Modal Tambah/Edit Pembiayaan -->
 <div id="modal-pem" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head"><div class="modal-title" id="modal-pem-title">Tambah Pembiayaan</div><button type="button" class="btn-icon" onclick="closeModal('modal-pem')">&times;</button></div>
     <div class="modal-body">
       <input type="hidden" id="pm-edit-id">
       <div class="form-grid">
+        <div class="field"><label>No. Register</label><input type="number" id="pm-register" min="1" oninput="syncNoAkadFromRegister()"></div>
         <div class="field"><label>No. Akad</label><input type="text" id="pm-akad" placeholder="000-2026-0018"></div>
         <div class="field"><label>Tanggal Akad</label><input type="date" id="pm-tanggal"></div>
         <div class="field"><label>Nama Nasabah</label><input type="text" id="pm-nama"></div>
-        <div class="field"><label>Kabupaten / Kota</label><input type="text" id="pm-kab" value="KABUPATEN BOALEMO"></div>
+        <div class="field"><label>Kabupaten / Kota (Alamat)</label><input type="text" id="pm-kab" value="KABUPATEN BOALEMO"></div>
+        <div class="field"><label>Tempat Akad</label><input type="text" id="pm-tempat" value="GORONTALO"></div>
         <div class="field"><label>Peruntukan / Barang</label><input type="text" id="pm-barang"></div>
+        <div class="field"><label>No. WhatsApp Nasabah</label><input type="tel" id="pm-wa" placeholder="0812xxxxxxxx"></div>
         <div class="field"><label>Pokok (Rp)</label><input type="number" id="pm-pokok" min="0" oninput="updatePmCalc()"></div>
         <div class="field"><label>Tenor (Bulan)</label><input type="number" id="pm-tenor" min="1" value="6" oninput="updatePmCalc()"></div>
       </div>
@@ -522,21 +635,90 @@
         <div class="calc-item"><div class="cl">Angsuran / Bln</div><div class="cv" id="pm-calc-ang">Rp 0</div></div>
         <div class="calc-item"><div class="cl">Total Kewajiban</div><div class="cv" id="pm-calc-tot">Rp 0</div></div>
       </div>
+      <label class="checkbox-row" id="pm-auto-pdf-wrap">
+        <input type="checkbox" id="pm-auto-pdf" checked>
+        <span>Otomatis cetak PDF Akad ke Google Drive (<code>AKAD_register_nama.pdf</code>) &amp; buka notifikasi WA</span>
+      </label>
     </div>
-    <div class="modal-foot"><button type="button" class="btn btn-secondary" onclick="closeModal('modal-pem')">Batal</button><button type="button" class="btn btn-primary" onclick="savePemModal()">Simpan Akad</button></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" onclick="closeModal('modal-pem')">Batal</button>
+      <button type="button" class="btn btn-primary" id="btn-save-pem" onclick="savePemModal()">Simpan &amp; Proses Akad</button>
+    </div>
   </div>
 </div>
 
+<!-- Modal Cetak Akad & Kirim WA -->
+<div id="modal-akad" class="modal-backdrop">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Akad Jual Beli Murabahah</div>
+        <div class="text-2xs text-muted" id="akad-file-label">Format Drive: AKAD_register_nama.pdf</div>
+      </div>
+      <button type="button" class="btn-icon" onclick="closeModal('modal-akad')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="notice-em" id="akad-drive-status">
+        <span id="akad-drive-msg">Menyiapkan dokumen akad...</span>
+        <div class="flex gap-2 flex-wrap">
+          <a id="akad-drive-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm hidden">Buka PDF di Drive</a>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-regen-akad" onclick="triggerGenerateAkadDrive()">Simpan PDF ke Drive</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <label class="text-xs font-semibold text-muted" for="akad-wa-input">No. WA Nasabah:</label>
+        <input type="tel" id="akad-wa-input" placeholder="08xxxxxxxxxx (kosongkan untuk pilih kontak manual)" style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;flex:1;min-width:190px;font-size:12.5px;">
+        <button type="button" class="btn btn-wa btn-sm" onclick="sendAkadWhatsApp()">Kirim Notifikasi WA</button>
+      </div>
+      <div id="akad-print-area" class="akad-doc"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" onclick="closeModal('modal-akad')">Tutup</button>
+      <div class="flex gap-2 flex-wrap">
+        <button type="button" class="btn btn-wa" onclick="sendAkadWhatsApp()">Kirim via WhatsApp</button>
+        <button type="button" class="btn btn-primary" onclick="printSection('akad')">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Kartu Angsuran, PDF Drive, Bukti Lunas & Kirim WA -->
 <div id="modal-kartu" class="modal-backdrop">
   <div class="modal modal-lg">
-    <div class="modal-head"><div class="modal-title">Kartu Angsuran Pembiayaan</div><button type="button" class="btn-icon" onclick="closeModal('modal-kartu')">&times;</button></div>
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="kartu-modal-title">Kartu Angsuran Pembiayaan</div>
+        <div class="text-2xs text-muted" id="kartu-file-label">Tersinkron ke Sheet Konsumen &amp; Folder Khusus Kartu Angsuran</div>
+      </div>
+      <button type="button" class="btn-icon" onclick="closeModal('modal-kartu')">&times;</button>
+    </div>
     <div class="modal-body">
+      <div class="notice-em" id="kartu-drive-status">
+        <span id="kartu-drive-msg">Kartu angsuran siap dicetak atau disimpan ke Google Drive.</span>
+        <div class="flex gap-2 flex-wrap">
+          <a id="kartu-drive-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm hidden">PDF Kartu (Drive)</a>
+          <a id="kartu-lunas-link" href="#" target="_blank" rel="noopener" class="btn btn-gold btn-sm hidden">Bukti Lunas (Drive)</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-regen-kartu" onclick="triggerGenerateKartuDrive()">Simpan PDF ke Drive</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <label class="text-xs font-semibold text-muted" for="kartu-wa-input">No. WA Nasabah:</label>
+        <input type="tel" id="kartu-wa-input" placeholder="08xxxxxxxxxx (kosongkan untuk pilih kontak manual)" style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;flex:1;min-width:190px;font-size:12.5px;">
+        <button type="button" class="btn btn-wa btn-sm" onclick="sendKartuWhatsApp()">Kirim Kartu via WA</button>
+      </div>
       <div id="kartu-print-area" class="kartu-box"></div>
     </div>
-    <div class="modal-foot"><button type="button" class="btn btn-secondary" onclick="closeModal('modal-kartu')">Tutup</button><button type="button" class="btn btn-primary" onclick="window.print()">Cetak Kartu</button></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" onclick="closeModal('modal-kartu')">Tutup</button>
+      <div class="flex gap-2 flex-wrap">
+        <button type="button" class="btn btn-wa" onclick="sendKartuWhatsApp()">Kirim via WhatsApp</button>
+        <button type="button" class="btn btn-primary" onclick="printSection('kartu')">Cetak / Simpan PDF</button>
+      </div>
+    </div>
   </div>
 </div>
 
+<!-- Modal Simpanan -->
 <div id="modal-simp" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head"><div class="modal-title" id="modal-simp-title">Tambah Simpanan</div><button type="button" class="btn-icon" onclick="closeModal('modal-simp')">&times;</button></div>
@@ -545,205 +727,29 @@
   </div>
 </div>
 
-<div id="modal-acc" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-head"><div class="modal-title" id="modal-acc-title">Tambah User</div><button type="button" class="btn-icon" onclick="closeModal('modal-acc')">&times;</button></div>
-    <div class="modal-body">
-      <input type="hidden" id="acc-edit-id"><input type="hidden" id="acc-old-username">
-      <div class="form-grid">
-        <div class="field"><label>Nama Lengkap</label><input type="text" id="acc-nama"></div>
-        <div class="field"><label>Username</label><input type="text" id="acc-username" autocapitalize="none" autocorrect="off"></div>
-        <div class="field"><label>Role</label><select id="acc-role"><option value="Admin">Admin</option><option value="Bendahara">Bendahara</option><option value="Viewer">Viewer</option></select></div>
-        <div class="field"><label>Status</label><select id="acc-status"><option value="Aktif">Aktif</option><option value="Nonaktif">Nonaktif</option></select></div>
-        <div class="field"><label id="acc-pass-lbl">Password</label><input type="password" id="acc-password" autocapitalize="none" autocorrect="off"></div>
-      </div>
-    </div>
-    <div class="modal-foot"><button type="button" class="btn btn-secondary" onclick="closeModal('modal-acc')">Batal</button><button type="button" class="btn btn-primary" onclick="saveAccount()">Simpan User</button></div>
-  </div>
-</div>
-
 <div id="toast-wrap"></div>
-
-<!-- ==================== SAFE CODE.GS TEMPLATE ==================== -->
-<textarea id="codeGsTemplate" hidden>const ID_APLIKASI_BMT = '1_KrXnYi7hTb6tCmSLO-n67bM0dmU8REIKf7d4ZhCix8';
-const ID_KEUANGAN_BMT = '16eMvNAHkUosbJ-RKA4_XctufaGEU184J-MiwnbVgcag';
-const BULAN_ID = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
-
-function normName_(s){ return String(s||'').trim().replace(/\s+/g,' ').replace(/\.+$/,'').toUpperCase(); }
-function num_(v){
-  if(typeof v==='number') return isNaN(v)?0:Math.round(v);
-  var s=String(v||'').replace(/Rp/gi,'').replace(/\s+/g,'');
-  if(s.indexOf('.')!==-1 && s.indexOf(',')!==-1) s=s.replace(/\./g,'').replace(',','.');
-  else if(s.indexOf('.')!==-1 && s.split('.').pop().length===3) s=s.replace(/\./g,'');
-  else if(s.indexOf(',')!==-1 && s.split(',').pop().length===3) s=s.replace(/,/g,'');
-  var n=Number(s.replace(/[^0-9.-]/g,'')); return isNaN(n)?0:Math.round(n);
-}
-function iso_(v){
-  if(!v) return '';
-  if(Object.prototype.toString.call(v)==='[object Date]' && !isNaN(v.getTime()))
-    return v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0');
-  var s=String(v).trim();
-  if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
-  var m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
-  return m?((m[3].length===2?'20'+m[3]:m[3])+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[1]).padStart(2,'0')):'';
-}
-function dmy_(iso){ var p=String(iso||'').split('-'); return p.length===3?(p[2]+'/'+p[1]+'/'+p[0]):iso; }
-function bln_(iso){ var m=parseInt(String(iso||'').slice(5,7),10)-1; return (m>=0&&m<12)?BULAN_ID[m]:'JANUARI'; }
-function pad4_(n){ var s=String(n); while(s.length<4) s='0'+s; return s; }
-function out_(o){ return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-
-// Deteksi akurat apakah baris 0 adalah HEADER atau DATA (seperti SHIDIK HABIE)
-function isHeaderRow(row){
-  if(!row||!row.length) return true;
-  var joined = row.map(function(c){ return String(c||'').toLowerCase(); }).join(' ');
-  var hasKw = /\b(timestamp|no|nomor|tanggal|tgl|nama|nasabah|nominal|bulan|akad)\b/.test(joined);
-  var hasMoney = row.some(function(c){ return num_(c) >= 100000; });
-  var hasDate = row.some(function(c){ return Boolean(iso_(c)); });
-  return hasKw && !hasMoney && !hasDate;
-}
-
-function normStatus_(s){
-  var v = String(s==null?'aktif':s).trim().toLowerCase();
-  return (v==='aktif'||v==='active'||v==='1'||v==='true'||v==='ya') ? 'Aktif' : 'Nonaktif';
-}
-
-function parsePemSheet_(sh, prefix, seenMap, outArr){
-  if(!sh || sh.getLastRow()<1) return;
-  var vals = sh.getDataRange().getValues();
-  var startIdx = isHeaderRow(vals[0]) ? 1 : 0; // Anti-skip baris 1!
-  for(var i=startIdx; i<vals.length; i++){
-    var r = vals[i];
-    if(!r || r.length<4) continue;
-    var nama = normName_(r[2]);
-    if(!nama || isHeaderRow([nama])) continue;
-    var pokok = num_(r[5] || r[3]);
-    if(pokok<=0) continue;
-    // Penanganan pergeseran URL Google Drive di kolom H (mis. LUKMAN ARBIE no. 6)
-    var offset = (String(r[7]||'').indexOf('http')===0) ? 1 : 0;
-    var noUrut = num_(r[7 + offset]) || (outArr.length + 1);
-    var noAkad = '000-2026-' + pad4_(noUrut);
-    var key = nama;
-    if(seenMap[key]) continue;
-    seenMap[key] = true;
-    var tenor = Math.max(1, num_(r[6]) || 1);
-    var mgTot = Math.round(pokok * 0.025 * tenor);
-    var mgBln = Math.round(pokok * 0.025);
-    outArr.push({
-      id: prefix+'_'+(i+1),
-      noAkad: noAkad,
-      tanggal: iso_(r[1]) || iso_(r[0]) || '2026-01-01',
-      nama: nama,
-      kab: normName_(r[3]),
-      barang: normName_(r[4]),
-      pokok: pokok,
-      tenor: tenor,
-      marginTotal: mgTot,
-      marginBln: mgBln,
-      angsuranBln: Math.round((pokok + mgTot)/tenor)
-    });
-  }
-}
-
-function ensureUser_(ss){
-  var sh=ss.getSheetByName('USER');
-  if(!sh){
-    sh=ss.insertSheet('USER');
-    sh.appendRow(['ID','USERNAME','NAMA','PASSWORD','ROLE','STATUS','CREATED_AT']);
-    sh.getRange(1,1,1,7).setBackground('#065f46').setFontColor('#ffffff').setFontWeight('bold');
-    sh.setFrozenRows(1);
-    sh.appendRow(['acc_admin','admin','Administrator BMT','admin123','Admin','Aktif','2026-01-01']);
-  }
-  return sh;
-}
-
-function doGet(e){
-  try{
-    var act=(e&&e.parameter&&e.parameter.action)?e.parameter.action:'getAll';
-    var ssA=SpreadsheetApp.openById(ID_APLIKASI_BMT), ssK=SpreadsheetApp.openById(ID_KEUANGAN_BMT);
-    var shU=ensureUser_(ssA);
-    if(act==='ping') return out_({ok:true,aplikasi:ssA.getName(),keuangan:ssK.getName(),users:Math.max(0,shU.getLastRow()-1)});
-
-    var users=[], uv=shU.getDataRange().getValues();
-    for(var i=isHeaderRow(uv[0])?1:0; i<uv.length; i++){
-      var r=uv[i]; if(!r[1]) continue;
-      users.push({id:String(r[0]||'acc_'+i).trim(),username:String(r[1]).trim(),nama:String(r[2]||r[1]).trim(),password:String(r[3]==null?'':r[3]).trim(),role:String(r[4]||'Viewer').trim(),status:normStatus_(r[5]),createdAt:iso_(r[6])||String(r[6]||'')});
-    }
-
-    var pem=[], seen={};
-    parsePemSheet_(ssK.getSheetByName('DATA PEMBIAYAAN'), 'dp', seen, pem);
-    parsePemSheet_(ssA.getSheetByName('ROMBONG PENTOL'), 'rp', seen, pem);
-    parsePemSheet_(ssA.getSheetByName('PEMBIAYAAN'), 'pm', seen, pem);
-    pem.sort(function(a,b){ return String(a.noAkad).localeCompare(String(b.noAkad)); });
-
-    var set=[], shS=ssA.getSheetByName('SETORAN');
-    if(shS && shS.getLastRow()>=1){
-      var sv=shS.getDataRange().getValues();
-      for(var i=isHeaderRow(sv[0])?1:0; i<sv.length; i++){
-        var r=sv[i], tg=iso_(r[0]), nm=normName_(r[2]), nom=num_(r[3]);
-        if(!tg||!nm||nom<=0) continue;
-        set.push({id:'set_'+i,tanggal:tg,bulan:String(r[1]||bln_(tg)).toUpperCase(),nama:nm,nominal:nom,petugas:normName_(r[4]||'JAMALI'),margin:num_(r[5]||0)});
-      }
-    }
-
-    var peng=[], shE=ssA.getSheetByName('PENG NON PEMB');
-    if(shE && shE.getLastRow()>=1){
-      var ev=shE.getDataRange().getValues();
-      for(var i=isHeaderRow(ev[0])?1:0; i<ev.length; i++){
-        var r=ev[i], kt=normName_(r[2]||r[1]), nom=num_(r[3]||r[2]);
-        if(!kt||nom<=0) continue;
-        peng.push({id:'peng_'+i,tanggal:iso_(r[1])||iso_(r[0])||'2026-01-01',ket:kt,nominal:nom});
-      }
-    }
-    return out_({ok:true,users:users,pembiayaan:pem,setoran:set,pengeluaran:peng});
-  }catch(err){ return out_({ok:false,message:String(err)}); }
-}
-
-function doPost(e){
-  try{
-    var b=JSON.parse(e.postData.contents||'{}'), act=b.action, d=b.data||{};
-    var ssA=SpreadsheetApp.openById(ID_APLIKASI_BMT), ssK=SpreadsheetApp.openById(ID_KEUANGAN_BMT);
-    if(act==='addPembiayaan'){
-      var s1=ssA.getSheetByName('PEMBIAYAAN'); if(s1) s1.appendRow([dmy_(d.tanggal),bln_(d.tanggal),normName_(d.nama),num_(d.pokok)]);
-      var s2=ssK.getSheetByName('DATA PEMBIAYAAN'); if(s2) s2.appendRow([new Date(),dmy_(d.tanggal),normName_(d.nama),normName_(d.kab),normName_(d.barang),num_(d.pokok),Number(d.tenor||1),s2.getLastRow()+1,'GORONTALO']);
-      return out_({ok:true});
-    }
-    if(act==='addSetoran'){
-      var sS=ssA.getSheetByName('SETORAN'); if(sS) sS.appendRow([dmy_(d.tanggal),bln_(d.tanggal),normName_(d.nama),num_(d.nominal),normName_(d.petugas||'JAMALI'),num_(d.margin||0)]);
-      return out_({ok:true});
-    }
-    if(act==='addPengeluaran'){
-      var e1=ssA.getSheetByName('PENG NON PEMB'); if(e1) e1.appendRow([new Date(),dmy_(d.tanggal),normName_(d.ket),num_(d.nominal)]);
-      var e2=ssK.getSheetByName('PENG NON PEMB'); if(e2) e2.appendRow([new Date(),dmy_(d.tanggal),normName_(d.ket),num_(d.nominal)]);
-      return out_({ok:true});
-    }
-    if(act==='addUser'||act==='updateUser'||act==='deleteUser'){
-      var shU=ensureUser_(ssA), uv=shU.getDataRange().getValues(), un=String(d.username||'').trim().toLowerCase();
-      if(act==='addUser'){ shU.appendRow([d.id||('acc_'+Date.now()),un,d.nama||un,d.password||'',d.role||'Viewer',normStatus_(d.status),d.createdAt||iso_(new Date())]); return out_({ok:true}); }
-      var oldU=String(d.oldUsername||un).trim().toLowerCase();
-      for(var i=1;i<uv.length;i++){
-        if(String(uv[i][0])===String(d.id)||String(uv[i][1]||'').trim().toLowerCase()===oldU){
-          if(act==='deleteUser') shU.deleteRow(i+1);
-          else shU.getRange(i+1,2,1,5).setValues([[un,d.nama||'',d.password||uv[i][3],d.role||'Viewer',normStatus_(d.status)]]);
-          return out_({ok:true});
-        }
-      }
-      return out_({ok:false,message:'User tidak ditemukan'});
-    }
-    return out_({ok:false,message:'Aksi tidak dikenal'});
-  }catch(err){ return out_({ok:false,message:String(err)}); }
-}</textarea>
 
 <script>
 'use strict';
 
-// Tempel URL Web App Google Apps Script (/exec) di sini agar HP & Laptop selalu sinkron ke tab USER:
-const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5rBml8XTdoRaQi8N9fREB6tpiqA9M5EoMUNGU0QtI6W_Rw-B5sFN66C20OUU8CHmz0g/exec";
+// URL Web App Google Apps Script terintegrasi langsung untuk auto-sync Spreadsheet & WebApp
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5rBml8XTdoRaQi8N9fREB6tpiqA9M5EoMUNGU0QtI6W_Rw-B5sFN66C20OUU8CHmz0g/exec';
 
-const STATE_KEY = 'bmt_marota_v6_state';
-const SESSION_KEY = 'bmt_marota_v6_session';
-const GAS_URL_KEY = 'bmt_marota_v6_gas_url';
+const STATE_KEY = 'bmt_marota_v7_state';
+const SESSION_KEY = 'bmt_marota_v7_session';
+const UNIT_VALUE = 500000;
 const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const MONTHS_UPPER = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
+const MONTHS_TITLE = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const DAYS_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+const DEFAULT_BH_RATIOS = [
+  { key:'anggota', label:'Bagi Hasil Anggota / Pemilik Modal', desc:'Dibagikan proporsional berdasarkan jumlah unit Simpanan Pokok & Berjangka', pct:50 },
+  { key:'pengurus', label:'Jasa Pengurus & Pengelola BMT', desc:'Insentif operasional pengurus aktif BMT Marota', pct:20 },
+  { key:'cadangan', label:'Dana Cadangan / Pengembangan Modal', desc:'Penambahan permodalan & ketahanan likuiditas BMT', pct:15 },
+  { key:'sosial', label:'Dana Sosial / ZIS / Infaq', desc:'Alokasi ta\'awun, santunan & kegiatan sosial syariah', pct:10 },
+  { key:'operasional', label:'Dana Operasional & Pendidikan', desc:'Administrasi, ATK, sistem aplikasi & pembinaan anggota', pct:5 }
+];
 
 /* ===== SAFE STORAGE ===== */
 const memStore = {};
@@ -801,25 +807,44 @@ const SEED_POKOK_STR =
   'Jan 2023|Setiawan|MOODU;Apr 2026|Shidik Habie|BONGO;Mar 2020|Shopia Rizka|LIMBOTO;Sep 2026|Sidin Laya|MOODU;Mei 2020|Siska F Ahmad|BATUDAA;Sep 2026|Sri Yulianty Mozin|TMN SURYA;Mar 2020|Sudarmono|BONGO;Jan 2023|Sukini Harsono|BONGO;Apr 2026|Sukirman|BONGO;Mei 2020|Sulkan Hadi|BONGO;' +
   'Mei 2020|Suparti|BONGO;Apr 2026|Suroso AR|BONGO;Mar 2020|Susandrawaty Arbie|PAGUAT;Mar 2026|Sutikno|MOODU;Mei 2020|Yanto Suud|PANGEYA;Apr 2026|Yusvella Nur Hikmah|ISIMU;Mei 2020|Yusvella Nur Hikmah2|ISIMU';
 
+function extractRegister(noAkad, fallback) {
+  const s = String(noAkad || '').trim();
+  const parts = s.split('-');
+  if (parts.length >= 3) {
+    const n = parseInt(parts[parts.length - 1], 10);
+    if (!isNaN(n) && n > 0) return n;
+  }
+  const m = s.match(/(\d+)$/);
+  return m ? (parseInt(m[1], 10) || fallback || 1) : (fallback || 1);
+}
 function mapPemRow(r, i) {
-  return { id:'pem_'+(i+1), noAkad:r[0], tanggal:r[1], nama:r[2], kab:r[3], barang:r[4], pokok:r[5], tenor:r[6], marginTotal:r[7], marginBln:r[8], angsuranBln:r[9] };
+  return {
+    id:'pem_'+(i+1), register: extractRegister(r[0], i+1), noAkad:r[0], tanggal:r[1], nama:r[2],
+    kab:r[3], barang:r[4], pokok:r[5], tenor:r[6], marginTotal:r[7], marginBln:r[8], angsuranBln:r[9],
+    tempat:'GORONTALO', wa:'', akadPdfUrl:'', kartuPdfUrl:'', lunasPdfUrl:''
+  };
 }
 function buildSeedState() {
   return {
-    accounts: [{ id:'acc_admin', username:'admin', nama:'Administrator BMT', password:'admin123', role:'Admin', status:'Aktif', createdAt:'2026-01-01' }],
+    accounts: [
+      { id:'acc_admin', username:'admin', nama:'Administrator BMT', password:'admin123', role:'Admin', status:'Aktif', createdAt:'2026-01-01' }
+    ],
     pembiayaan: SEED_PEM.map(mapPemRow),
     setoran: SEED_SET.map((r,i) => ({ id:'set_'+(i+1), tanggal:r[0], bulan:r[1], nama:r[2], nominal:r[3], petugas:r[4], margin:r[5] })),
     pengeluaran: SEED_PENG.map((r,i) => ({ id:'peng_'+(i+1), tanggal:r[0], ket:r[1], nominal:r[2] })),
     simpananBerjangka: SEED_BER.map((r,i) => ({ id:'ber_'+(i+1), tanggal:r[0], nama:r[1], nominal:r[2] })),
     simpananPokok: SEED_POKOK_STR.split(';').map((s,i) => { const p = s.split('|'); return { id:'pok_'+(i+1), bulan:p[0], nama:p[1], wilayah:p[2], nominal:500000 }; }),
+    rekapTahunanSheet: [],
+    bagiHasilRatios: DEFAULT_BH_RATIOS.map(x => Object.assign({}, x)),
     deletedAkad: [],
     lastSync: ''
   };
 }
 
-/* ===== NORMALIZATION & INTEGRITY RECOVERY (ANTI-HILANG BARIS 1) ===== */
-let state = null, currentUser = null, currentView = 'dashboard', setMonthFilter = 'all', simpTab = 'pokok';
-let isSheetConnected = false, wasRow1Recovered = false;
+/* ===== STATE & HELPERS ===== */
+let state = null, currentUser = null, currentView = 'dashboard', setMonthFilter = 'all', simpTab = 'pokok', bhSubTab = 'all';
+let isSheetConnected = false, syncInFlight = false, autoSyncTimer = null;
+let activeAkadPemId = null, activeKartuPemId = null, activeKartuLastSetoran = null;
 
 function normName(s) { return String(s || '').trim().replace(/\s+/g, ' ').replace(/\.+$/g, '').toUpperCase(); }
 function fuzzyKey(s) { return normName(s).replace(/[^A-Z0-9 ]/g, '').trim(); }
@@ -831,12 +856,14 @@ function namesMatch(a, b) {
   return false;
 }
 function findPemByName(nama) { return state.pembiayaan.find(p => namesMatch(p.nama, nama)); }
-function pemTotal(p) {
+function pemMarginTotal(p) {
   const pk = Number(p.pokok) || 0, tn = Math.max(1, Number(p.tenor) || 1);
-  const mg = (p.marginTotal != null && p.marginTotal > 0) ? Number(p.marginTotal) : Math.round(pk * 0.025 * tn);
-  return pk + mg;
+  return (p.marginTotal != null && p.marginTotal > 0) ? Number(p.marginTotal) : Math.round(pk * 0.025 * tn);
 }
+function pemTotal(p) { return (Number(p.pokok) || 0) + pemMarginTotal(p); }
 function pemPaid(nama) { return state.setoran.reduce((s, x) => namesMatch(x.nama, nama) ? s + (Number(x.nominal) || 0) : s, 0); }
+function pemMarginPaid(nama) { return state.setoran.reduce((s, x) => namesMatch(x.nama, nama) ? s + (Number(x.margin) || 0) : s, 0); }
+function isPemLunas(p) { return pemPaid(p.nama) >= pemTotal(p) - 100; }
 
 function ensureIntegrityPembiayaan(st) {
   if (!Array.isArray(st.deletedAkad)) st.deletedAkad = [];
@@ -846,9 +873,26 @@ function ensureIntegrityPembiayaan(st) {
   const hasShidikSetoran = st.setoran.some(s => namesMatch(s.nama, 'SHIDIK HABIE'));
   if (!hasShidik && !shidikDeleted && (hasShidikSetoran || st.pembiayaan.length === 16)) {
     st.pembiayaan.unshift(mapPemRow(SEED_PEM[0], 0));
-    wasRow1Recovered = true;
   }
+  st.pembiayaan.forEach((p, idx) => {
+    if (!p.register) p.register = extractRegister(p.noAkad, idx + 1);
+    if (!p.tempat) p.tempat = 'GORONTALO';
+  });
   st.pembiayaan.sort((a, b) => String(a.noAkad || '999').localeCompare(String(b.noAkad || '999')));
+}
+
+function mergeLocalMeta(remotePem, localPem) {
+  return remotePem.map((rp, idx) => {
+    const old = (localPem || []).find(lp => lp.noAkad === rp.noAkad || namesMatch(lp.nama, rp.nama));
+    return Object.assign({
+      register: rp.register || extractRegister(rp.noAkad, idx + 1),
+      tempat: rp.tempat || (old && old.tempat) || 'GORONTALO',
+      wa: rp.wa || (old && old.wa) || '',
+      akadPdfUrl: (old && old.akadPdfUrl) || '',
+      kartuPdfUrl: (old && old.kartuPdfUrl) || '',
+      lunasPdfUrl: (old && old.lunasPdfUrl) || ''
+    }, rp);
+  });
 }
 
 function loadState() {
@@ -862,22 +906,65 @@ function loadState() {
   if (!Array.isArray(state.pengeluaran)) state.pengeluaran = seed.pengeluaran;
   if (!Array.isArray(state.simpananBerjangka)) state.simpananBerjangka = seed.simpananBerjangka;
   if (!Array.isArray(state.simpananPokok)) state.simpananPokok = seed.simpananPokok;
+  if (!Array.isArray(state.rekapTahunanSheet)) state.rekapTahunanSheet = [];
+  if (!Array.isArray(state.bagiHasilRatios) || !state.bagiHasilRatios.length) state.bagiHasilRatios = seed.bagiHasilRatios;
   ensureIntegrityPembiayaan(state);
   saveState();
 }
 function saveState() { safeStorage.set(STATE_KEY, JSON.stringify(state), false); updateBadges(); }
-function getScriptUrl() { return (safeStorage.get(GAS_URL_KEY, false) || DEFAULT_APPS_SCRIPT_URL || '').trim(); }
 function uid(p) { return p + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]); }
 function rp(n) { const v = Math.round(Number(n) || 0); return (v < 0 ? '-' : '') + 'Rp ' + Math.abs(v).toLocaleString('id-ID'); }
+function rpNum(n) { return Math.abs(Math.round(Number(n) || 0)).toLocaleString('id-ID'); }
 function fmtDate(d) { if (!d || d === '-') return '-'; const p = String(d).split('-'); return p.length === 3 ? (p[2]+'/'+p[1]+'/'+p[0]) : d; }
 function canWrite() { return currentUser && (currentUser.role === 'Admin' || currentUser.role === 'Bendahara'); }
 function isAdmin() { return currentUser && currentUser.role === 'Admin'; }
 function toast(msg, type) {
   const w = document.getElementById('toast-wrap'), el = document.createElement('div');
   el.className = 'toast' + (type ? ' ' + type : ''); el.textContent = msg; w.appendChild(el);
-  setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3600);
+  setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
 }
+
+function terbilangId(n) {
+  n = Math.floor(Math.abs(Number(n) || 0));
+  if (n === 0) return 'Nol';
+  const sat = ['','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh','Sebelas'];
+  function rec(x) {
+    if (x < 12) return sat[x];
+    if (x < 20) return rec(x - 10) + ' Belas';
+    if (x < 100) return rec(Math.floor(x / 10)) + ' Puluh' + (x % 10 ? ' ' + rec(x % 10) : '');
+    if (x < 200) return 'Seratus' + (x - 100 ? ' ' + rec(x - 100) : '');
+    if (x < 1000) return rec(Math.floor(x / 100)) + ' Ratus' + (x % 100 ? ' ' + rec(x % 100) : '');
+    if (x < 2000) return 'Seribu' + (x - 1000 ? ' ' + rec(x - 1000) : '');
+    if (x < 1000000) return rec(Math.floor(x / 1000)) + ' Ribu' + (x % 1000 ? ' ' + rec(x % 1000) : '');
+    if (x < 1000000000) return rec(Math.floor(x / 1000000)) + ' Juta' + (x % 1000000 ? ' ' + rec(x % 1000000) : '');
+    return rec(Math.floor(x / 1000000000)) + ' Miliar' + (x % 1000000000 ? ' ' + rec(x % 1000000000) : '');
+  }
+  return rec(n).replace(/\s+/g, ' ').trim();
+}
+
+function normalizeWaPhone(raw) {
+  let d = String(raw || '').replace(/[^0-9]/g, '');
+  if (!d) return '';
+  if (d.startsWith('0')) d = '62' + d.slice(1);
+  else if (d.startsWith('8')) d = '62' + d;
+  return d;
+}
+function openWhatsApp(rawPhone, text) {
+  const phone = normalizeWaPhone(rawPhone);
+  const url = phone
+    ? 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text)
+    : 'https://wa.me/?text=' + encodeURIComponent(text);
+  window.open(url, '_blank', 'noopener');
+}
+
+function printSection(mode) {
+  document.body.classList.remove('print-kartu', 'print-akad', 'print-bagihasil');
+  document.body.classList.add('print-' + mode);
+  window.print();
+  setTimeout(() => document.body.classList.remove('print-kartu', 'print-akad', 'print-bagihasil'), 600);
+}
+window.addEventListener('afterprint', () => document.body.classList.remove('print-kartu', 'print-akad', 'print-bagihasil'));
 
 /* ===== LOGIN SYSTEM ===== */
 function showLoginError(m) { document.getElementById('login-error-text').textContent = m; document.getElementById('login-error').classList.add('show'); }
@@ -891,26 +978,9 @@ async function handleLogin(e) {
   const rem = document.getElementById('login-remember').checked;
   if (!u || !p) { showLoginError('Masukkan username dan password.'); return; }
   const btn = document.getElementById('btn-login-submit'), txt = document.getElementById('btn-login-text');
-  btn.disabled = true; txt.textContent = 'Memeriksa...';
+  btn.disabled = true; txt.textContent = 'Menyinkronkan & Memeriksa...';
   try {
-    const url = getScriptUrl();
-    if (url) {
-      try {
-        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
-        const res = await fetch(url + '?action=getAll&t=' + Date.now(), ctrl ? { signal: ctrl.signal } : {});
-        if (timer) clearTimeout(timer);
-        const data = await res.json();
-        if (data && data.ok) {
-          if (Array.isArray(data.users) && data.users.length) state.accounts = data.users;
-          if (Array.isArray(data.pembiayaan) && data.pembiayaan.length) state.pembiayaan = data.pembiayaan;
-          if (Array.isArray(data.setoran) && data.setoran.length) state.setoran = data.setoran;
-          if (Array.isArray(data.pengeluaran) && data.pengeluaran.length) state.pengeluaran = data.pengeluaran;
-          ensureIntegrityPembiayaan(state);
-          isSheetConnected = true; state.lastSync = new Date().toLocaleString('id-ID'); saveState();
-        }
-      } catch (err) { /* Fallback ke akun lokal */ }
-    }
+    await syncFromSpreadsheet(true);
     const uLow = u.toLowerCase();
     const acc = state.accounts.find(a => String(a.username || '').trim().toLowerCase() === uLow && String(a.password == null ? '' : a.password).trim() === p);
     if (!acc) { showLoginError('Username atau password tidak sesuai.'); return; }
@@ -931,8 +1001,10 @@ function enterApp() {
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app-shell').style.display = 'flex';
   try { renderAll(); } catch (e) { toast('Tampilan dimuat sebagian.', 'warn'); }
+  startAutoSync();
 }
 function doLogout() {
+  if (autoSyncTimer) { clearInterval(autoSyncTimer); autoSyncTimer = null; }
   safeStorage.del(SESSION_KEY, true); safeStorage.del(SESSION_KEY, false); currentUser = null;
   document.getElementById('app-shell').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
@@ -945,80 +1017,102 @@ function tryRestoreSession() {
   try {
     const s = JSON.parse(raw);
     const acc = state.accounts.find(a => (a.id === s.id || String(a.username || '').toLowerCase() === String(s.username || '').toLowerCase()) && ['aktif','active','1','true','ya'].includes(String(a.status || 'aktif').trim().toLowerCase()));
-    if (acc) { currentUser = acc; enterApp(); }
+    if (acc) {
+      currentUser = acc;
+      enterApp();
+      syncFromSpreadsheet(true);
+    }
   } catch (e) {}
 }
 
-/* ===== SPREADSHEET SYNC ===== */
-async function postToSheet(action, data) {
-  const url = getScriptUrl();
-  if (!url) { toast('Tersimpan lokal (Spreadsheet belum terhubung).', 'warn'); return; }
-  try {
-    const res = await fetch(url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action, data }) });
-    const out = await res.json();
-    if (out && out.ok) { isSheetConnected = true; state.lastSync = new Date().toLocaleString('id-ID'); saveState(); updateConnUi(); toast('Tersimpan ke Google Spreadsheet!'); }
-    else toast((out && out.message) || 'Tersimpan lokal.', 'warn');
-  } catch (e) { toast('Tersimpan lokal (gagal kirim ke Spreadsheet).', 'warn'); }
+/* ===== AUTO-SYNC SPREADSHEET ===== */
+function startAutoSync() {
+  if (autoSyncTimer) clearInterval(autoSyncTimer);
+  autoSyncTimer = setInterval(() => {
+    const anyModalOpen = document.querySelector('.modal-backdrop.open');
+    if (currentUser && document.visibilityState === 'visible' && !anyModalOpen) {
+      syncFromSpreadsheet(true);
+    }
+  }, 90000);
 }
+document.addEventListener('visibilitychange', () => {
+  if (currentUser && document.visibilityState === 'visible' && !document.querySelector('.modal-backdrop.open')) {
+    syncFromSpreadsheet(true);
+  }
+});
+
+async function postToSheet(action, data) {
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, data })
+    });
+    const out = await res.json();
+    if (out && out.ok) {
+      isSheetConnected = true;
+      state.lastSync = new Date().toLocaleString('id-ID');
+      saveState();
+      updateConnUi();
+      return out;
+    }
+    toast((out && out.message) || 'Tersimpan lokal (respon server tidak lengkap).', 'warn');
+    return out || { ok: false };
+  } catch (e) {
+    toast('Tersimpan lokal (gagal kirim ke Spreadsheet).', 'warn');
+    return { ok: false, error: String(e) };
+  }
+}
+
 async function syncFromSpreadsheet(silent) {
-  const url = getScriptUrl();
-  if (!url) { if (!silent) toast('Isi URL Google Apps Script di menu User & Spreadsheet.', 'warn'); return; }
+  if (syncInFlight) return;
+  syncInFlight = true;
+  const syncBtn = document.getElementById('btn-sync-now');
+  if (syncBtn && !silent) { syncBtn.disabled = true; syncBtn.textContent = 'Menyinkronkan...'; }
   try {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
-    const res = await fetch(url + '?action=getAll&t=' + Date.now(), ctrl ? { signal: ctrl.signal } : {});
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+    const res = await fetch(APPS_SCRIPT_URL + '?action=getAll&t=' + Date.now(), ctrl ? { signal: ctrl.signal } : {});
     if (timer) clearTimeout(timer);
     const data = await res.json();
     if (!data || !data.ok) throw new Error((data && data.message) || 'Gagal tarik data.');
     if (Array.isArray(data.users) && data.users.length) state.accounts = data.users;
-    if (Array.isArray(data.pembiayaan) && data.pembiayaan.length) state.pembiayaan = data.pembiayaan;
+    if (Array.isArray(data.pembiayaan) && data.pembiayaan.length) state.pembiayaan = mergeLocalMeta(data.pembiayaan, state.pembiayaan);
     if (Array.isArray(data.setoran) && data.setoran.length) state.setoran = data.setoran;
     if (Array.isArray(data.pengeluaran) && data.pengeluaran.length) state.pengeluaran = data.pengeluaran;
+    if (Array.isArray(data.rekapTahunan)) state.rekapTahunanSheet = data.rekapTahunan;
     ensureIntegrityPembiayaan(state);
-    isSheetConnected = true; state.lastSync = new Date().toLocaleString('id-ID');
-    saveState(); renderAll();
+    isSheetConnected = true;
+    state.lastSync = new Date().toLocaleString('id-ID');
+    saveState();
+    if (currentUser) renderAll();
+    else updateConnUi();
     if (!silent) toast('Sinkron selesai (' + state.pembiayaan.length + ' akad, ' + state.setoran.length + ' setoran).');
-  } catch (err) { if (!silent) toast('Gagal sinkron: ' + err.message, 'error'); }
-}
-function saveGasUrl() { safeStorage.set(GAS_URL_KEY, document.getElementById('gas-url-input').value.trim(), false); isSheetConnected = false; updateConnUi(); toast('URL Apps Script disimpan.'); }
-async function pingSpreadsheet() {
-  saveGasUrl();
-  const url = getScriptUrl(); if (!url) { toast('Masukkan URL Apps Script.', 'error'); return; }
-  try {
-    const res = await fetch(url + '?action=ping&t=' + Date.now());
-    const d = await res.json();
-    if (!d || !d.ok) throw new Error((d && d.message) || 'Ping gagal.');
-    isSheetConnected = true; updateConnUi();
-    toast('Terhubung! ' + d.aplikasi + ' & ' + d.keuangan + ' (' + d.users + ' user).');
-  } catch (e) { toast('Tes koneksi gagal: ' + e.message, 'error'); }
-}
-function copyCodeGs() {
-  const ta = document.getElementById('code-gs-preview'); ta.select();
-  try { document.execCommand('copy'); toast('Kode Code.gs terbaru berhasil disalin!'); } catch (e) { toast('Gagal menyalin.', 'error'); }
+  } catch (err) {
+    updateConnUi();
+    if (!silent) toast('Gagal sinkron: ' + err.message, 'error');
+  } finally {
+    syncInFlight = false;
+    if (syncBtn) { syncBtn.disabled = false; syncBtn.textContent = 'Sinkron Sheet'; }
+  }
 }
 
-/* ===== RENDERING ===== */
+/* ===== RENDERING SHELL ===== */
 function updateConnUi() {
-  const url = getScriptUrl();
-  const lp = document.getElementById('login-db-pill'), tb = document.getElementById('topbar-conn-badge'), sp = document.getElementById('sync-status-pill'), info = document.getElementById('sync-last-info');
-  if (url && isSheetConnected) {
-    if (lp) { lp.className='badge badge-em'; lp.innerHTML='<span class="dot dot-em"></span>Database: Spreadsheet'; }
-    if (tb) { tb.className='badge badge-em hide-sm'; tb.innerHTML='<span class="dot dot-em"></span>Tersambung Sheet'; }
-    if (sp) { sp.className='badge badge-em'; sp.innerHTML='<span class="dot dot-em"></span>Tersambung Sheet'; }
+  const lp = document.getElementById('login-db-pill'), tb = document.getElementById('topbar-conn-badge');
+  if (isSheetConnected) {
+    if (lp) { lp.className = 'badge badge-em'; lp.innerHTML = '<span class="dot dot-em"></span>Tersambung Sheet'; }
+    if (tb) { tb.className = 'badge badge-em hide-sm'; tb.innerHTML = '<span class="dot dot-em"></span>Tersambung Sheet'; }
   } else {
-    if (lp) { lp.className='badge badge-slate'; lp.innerHTML='<span class="dot dot-gold"></span>Database: Lokal'; }
-    if (tb) { tb.className='badge badge-gold hide-sm'; tb.innerHTML='<span class="dot dot-gold"></span>'+(url?'URL Terpasang':'Mode Lokal'); }
-    if (sp) { sp.className='badge badge-gold'; sp.innerHTML='<span class="dot dot-gold"></span>'+(url?'URL Terpasang':'Mode Lokal'); }
+    if (lp) { lp.className = 'badge badge-em'; lp.innerHTML = '<span class="dot dot-em"></span>Auto-Sync Spreadsheet'; }
+    if (tb) { tb.className = 'badge badge-gold hide-sm'; tb.innerHTML = '<span class="dot dot-gold"></span>Menyambungkan...'; }
   }
-  if (info) info.textContent = 'Sinkron terakhir: ' + (state.lastSync || 'Belum pernah');
-  const rb = document.getElementById('recovery-banner'); if (rb) rb.classList.toggle('hidden', !wasRow1Recovered);
 }
 function updateBadges() {
   document.getElementById('nav-badge-pem').textContent = state.pembiayaan.length;
   document.getElementById('nav-badge-set').textContent = state.setoran.length;
   document.getElementById('nav-badge-peng').textContent = state.pengeluaran.length;
-  document.getElementById('nav-badge-acc').textContent = state.accounts.length;
-  document.getElementById('sb-db-status').textContent = (isSheetConnected ? 'Google Sheet' : 'Mode Lokal') + ' · ' + state.pembiayaan.length + ' akad';
+  document.getElementById('sb-db-status').textContent = (isSheetConnected ? 'Sheet Tersinkron' : 'Auto-Sync') + ' · ' + state.pembiayaan.length + ' akad';
 }
 function renderAll() {
   const rw = canWrite(), ad = isAdmin();
@@ -1028,29 +1122,34 @@ function renderAll() {
   document.getElementById('sb-avatar').textContent = dn.slice(0,1).toUpperCase();
   document.getElementById('sb-user-name').textContent = dn;
   document.getElementById('sb-user-role').textContent = currentUser.role;
-  document.getElementById('gas-url-input').value = getScriptUrl();
-  document.getElementById('code-gs-preview').value = document.getElementById('codeGsTemplate').value;
   const today = new Date().toISOString().slice(0,10);
   if (!document.getElementById('set-tanggal').value) document.getElementById('set-tanggal').value = today;
   if (!document.getElementById('peng-tanggal').value) document.getElementById('peng-tanggal').value = today;
   updateBadges(); updateConnUi(); switchView(currentView);
 }
 function toggleSidebar(o) { document.getElementById('sidebar').classList.toggle('open', o); document.getElementById('sb-backdrop').classList.toggle('open', o); }
+
 const VIEW_META = {
   dashboard:['Dashboard Keuangan','BMT Marota Gorontalo · Tahun Buku 2026'],
-  pembiayaan:['Pembiayaan Nasabah','Urut No. Akad 000-2026-0001 s/d terbaru · Kartu Angsuran'],
-  setoran:['Pembayaran Setoran','51+ transaksi · Filter 12 bulan & pencocokan otomatis'],
+  pembiayaan:['Pembiayaan Nasabah','Urut No. Akad · Cetak Akad PDF, Kartu Angsuran & Notifikasi WA'],
+  setoran:['Pembayaran Setoran','Dropdown nasabah aktif otomatis · Kartu Angsuran & Bukti Lunas'],
   pengeluaran:['Pengeluaran Non-Pembiayaan','Pencatatan aset & biaya operasional BMT'],
   simpanan:['Simpanan Anggota','Simpanan Pokok (87 anggota) & Berjangka (6 rekening)'],
   laporan:['Rekap Laporan Keuangan','Ringkasan bulanan & tahunan siap export CSV'],
-  sync:['User & Koneksi Spreadsheet','Manajemen akun & Code.gs anti-skip baris 1']
+  bagihasil:['Margin & Pembagian Hasil','Nilai Margin, Rekap Tahunan & Distribusi Bagi Hasil Anggota']
 };
+
 function switchView(v) {
+  if (!VIEW_META[v]) v = 'dashboard';
   currentView = v;
-  ['dashboard','pembiayaan','setoran','pengeluaran','simpanan','laporan','sync'].forEach(id => document.getElementById('view-'+id).classList.toggle('hidden', id !== v));
+  ['dashboard','pembiayaan','setoran','pengeluaran','simpanan','laporan','bagihasil'].forEach(id => {
+    const el = document.getElementById('view-' + id);
+    if (el) el.classList.toggle('hidden', id !== v);
+  });
   document.querySelectorAll('#sb-nav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   const m = VIEW_META[v] || VIEW_META.dashboard;
-  document.getElementById('topbar-title').textContent = m[0]; document.getElementById('topbar-sub').textContent = m[1];
+  document.getElementById('topbar-title').textContent = m[0];
+  document.getElementById('topbar-sub').textContent = m[1];
   toggleSidebar(false);
   if (v === 'dashboard') renderDashboard();
   if (v === 'pembiayaan') renderPembiayaan();
@@ -1058,7 +1157,7 @@ function switchView(v) {
   if (v === 'pengeluaran') renderPengeluaran();
   if (v === 'simpanan') renderSimpanan();
   if (v === 'laporan') renderLaporan();
-  if (v === 'sync') { renderAccounts(); updateConnUi(); }
+  if (v === 'bagihasil') renderBagiHasil();
 }
 
 /* ===== DASHBOARD ===== */
@@ -1096,7 +1195,7 @@ function renderDashboard() {
   document.getElementById('chart-bar-wrap').innerHTML = svg + '</svg>';
 
   let lunas=0, aktif=0;
-  state.pembiayaan.forEach(p=>{ if(pemPaid(p.nama)>=pemTotal(p)-100) lunas++; else aktif++; });
+  state.pembiayaan.forEach(p=>{ if(isPemLunas(p)) lunas++; else aktif++; });
   const totA=Math.max(1,lunas+aktif), pct=Math.round((lunas/totA)*100), r=58, c=2*Math.PI*r, dL=(lunas/totA)*c;
   document.getElementById('chart-donut-wrap').innerHTML =
     '<svg viewBox="0 0 150 150" style="width:150px;height:150px;"><circle cx="75" cy="75" r="'+r+'" fill="none" stroke="#d97706" stroke-width="19"/><circle cx="75" cy="75" r="'+r+'" fill="none" stroke="#059669" stroke-width="19" stroke-dasharray="'+dL+' '+c+'" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" font-size="21" font-weight="800" fill="#064e3b">'+pct+'%</text><text x="75" y="90" text-anchor="middle" font-size="11" fill="#6d837a">Lunas</text></svg>'+
@@ -1109,12 +1208,12 @@ function renderDashboard() {
 }
 function kpiCard(lbl,val,sub,tone){ return '<div class="kpi-card"><div class="kpi-top"><span class="kpi-label">'+lbl+'</span><span class="kpi-dot'+(tone==='gold'?' gold':'')+'"></span></div><div class="kpi-value">'+val+'</div><div class="kpi-sub num">'+sub+'</div></div>'; }
 
-/* ===== PEMBIAYAAN ===== */
+/* ===== PEMBIAYAAN & AKAD MURABAHAH ===== */
 function renderPembiayaan() {
   const q = fuzzyKey(document.getElementById('pem-search').value || '');
   const sf = document.getElementById('pem-status-filter').value;
   const list = state.pembiayaan.slice().sort((a,b)=>String(a.noAkad||'999').localeCompare(String(b.noAkad||'999'))).filter(p => {
-    const lunas = pemPaid(p.nama) >= pemTotal(p) - 100;
+    const lunas = isPemLunas(p);
     if (sf === 'LUNAS' && !lunas) return false;
     if (sf === 'AKTIF' && lunas) return false;
     if (q) {
@@ -1124,11 +1223,12 @@ function renderPembiayaan() {
     return true;
   });
   const totPokok = list.reduce((s,p)=>s+(Number(p.pokok)||0),0);
-  document.getElementById('pem-summary').textContent = list.length + ' akad · Total Pokok: ' + rp(totPokok);
+  const totMg = list.reduce((s,p)=>s+pemMarginTotal(p),0);
+  document.getElementById('pem-summary').textContent = list.length + ' akad · Total Pokok: ' + rp(totPokok) + ' · Total Margin Akad: ' + rp(totMg);
   document.getElementById('pem-tbody').innerHTML = !list.length
     ? '<tr><td colspan="11" class="text-center text-muted" style="padding:18px;">Tidak ada data pembiayaan yang cocok.</td></tr>'
     : list.map(p => {
-        const tot = pemTotal(p), paid = pemPaid(p.nama), pct = Math.min(100, Math.round((paid / Math.max(1, tot)) * 100)), lunas = paid >= tot - 100;
+        const tot = pemTotal(p), paid = pemPaid(p.nama), pct = Math.min(100, Math.round((paid / Math.max(1, tot)) * 100)), lunas = isPemLunas(p);
         return '<tr>'+
           '<td class="num text-xs font-semibold" style="white-space:nowrap;">'+esc(p.noAkad||'-')+'</td>'+
           '<td class="num text-xs">'+fmtDate(p.tanggal)+'</td>'+
@@ -1141,11 +1241,19 @@ function renderPembiayaan() {
           '<td><div class="progress-track"><div class="progress-bar" style="width:'+pct+'%"></div></div><div class="text-2xs text-muted num">'+pct+'%</div></td>'+
           '<td class="text-center"><span class="badge '+(lunas?'badge-em':'badge-gold')+'">'+(lunas?'LUNAS':'AKTIF')+'</span></td>'+
           '<td class="text-center"><div class="flex gap-1 justify-center">'+
+            '<button type="button" class="btn btn-gold btn-sm" onclick="openAkadModal(\''+p.id+'\')">Akad</button>'+
             '<button type="button" class="btn btn-secondary btn-sm" onclick="openKartu(\''+p.id+'\')">Kartu</button>'+
             (canWrite()?'<button type="button" class="btn btn-secondary btn-sm" onclick="openPemModal(\''+p.id+'\')">Edit</button>':'')+
             (isAdmin()?'<button type="button" class="btn btn-danger btn-sm" onclick="deletePem(\''+p.id+'\')">Hapus</button>':'')+
           '</div></td></tr>';
       }).join('');
+}
+
+function syncNoAkadFromRegister() {
+  const reg = Math.max(1, parseInt(document.getElementById('pm-register').value, 10) || 1);
+  const tgl = document.getElementById('pm-tanggal').value || new Date().toISOString().slice(0,10);
+  const yr = tgl.slice(0,4) || '2026';
+  document.getElementById('pm-akad').value = '000-' + yr + '-' + String(reg).padStart(4, '0');
 }
 
 function updatePmCalc() {
@@ -1156,104 +1264,483 @@ function updatePmCalc() {
   document.getElementById('pm-calc-ang').textContent = rp(Math.round(tot/tn));
   document.getElementById('pm-calc-tot').textContent = rp(tot);
 }
+
+function getNextRegister() {
+  let maxR = state.pembiayaan.length;
+  state.pembiayaan.forEach(p => { const r = Number(p.register) || extractRegister(p.noAkad, 0); if (r > maxR) maxR = r; });
+  return maxR + 1;
+}
+
 function openPemModal(id) {
   document.getElementById('pm-edit-id').value = id || '';
+  const autoWrap = document.getElementById('pm-auto-pdf-wrap');
   if (id) {
     const p = state.pembiayaan.find(x=>x.id===id); if(!p) return;
     document.getElementById('modal-pem-title').textContent = 'Edit Pembiayaan';
+    document.getElementById('pm-register').value = p.register || extractRegister(p.noAkad, 1);
     document.getElementById('pm-akad').value = p.noAkad||'';
     document.getElementById('pm-tanggal').value = p.tanggal||'';
     document.getElementById('pm-nama').value = p.nama||'';
     document.getElementById('pm-kab').value = p.kab||'';
+    document.getElementById('pm-tempat').value = p.tempat||'GORONTALO';
     document.getElementById('pm-barang').value = p.barang||'';
+    document.getElementById('pm-wa').value = p.wa||'';
     document.getElementById('pm-pokok').value = p.pokok||0;
     document.getElementById('pm-tenor').value = p.tenor||1;
+    autoWrap.classList.add('hidden');
+    document.getElementById('btn-save-pem').textContent = 'Simpan Perubahan';
   } else {
-    const nextNo = String(state.pembiayaan.length + 1).padStart(4,'0');
+    const nextReg = getNextRegister();
+    const yr = new Date().getFullYear();
     document.getElementById('modal-pem-title').textContent = 'Tambah Pembiayaan Baru';
-    document.getElementById('pm-akad').value = '000-2026-' + nextNo;
+    document.getElementById('pm-register').value = nextReg;
+    document.getElementById('pm-akad').value = '000-' + yr + '-' + String(nextReg).padStart(4,'0');
     document.getElementById('pm-tanggal').value = new Date().toISOString().slice(0,10);
     document.getElementById('pm-nama').value = '';
     document.getElementById('pm-kab').value = 'KABUPATEN BOALEMO';
+    document.getElementById('pm-tempat').value = 'GORONTALO';
     document.getElementById('pm-barang').value = '';
+    document.getElementById('pm-wa').value = '';
     document.getElementById('pm-pokok').value = '';
     document.getElementById('pm-tenor').value = 6;
+    autoWrap.classList.remove('hidden');
+    document.getElementById('pm-auto-pdf').checked = true;
+    document.getElementById('btn-save-pem').textContent = 'Simpan & Proses Akad';
   }
   updatePmCalc(); openModal('modal-pem');
 }
-function savePemModal() {
+
+async function savePemModal() {
   const id = document.getElementById('pm-edit-id').value;
   const nama = normName(document.getElementById('pm-nama').value), pokok = Number(document.getElementById('pm-pokok').value)||0;
   if (!nama || pokok<=0) { toast('Nama nasabah dan pokok wajib diisi.','error'); return; }
   const tenor = Math.max(1, Number(document.getElementById('pm-tenor').value)||1);
   const mgB = Math.round(pokok*0.025), mgT = mgB*tenor;
+  const regNum = Math.max(1, parseInt(document.getElementById('pm-register').value, 10) || getNextRegister());
+  const noAkad = document.getElementById('pm-akad').value.trim() || ('000-2026-' + String(regNum).padStart(4,'0'));
+  const existing = id ? state.pembiayaan.find(x=>x.id===id) : null;
   const rec = {
-    id: id || uid('pem'), noAkad: document.getElementById('pm-akad').value.trim(),
-    tanggal: document.getElementById('pm-tanggal').value, nama,
-    kab: normName(document.getElementById('pm-kab').value), barang: normName(document.getElementById('pm-barang').value),
-    pokok, tenor, marginTotal: mgT, marginBln: mgB, angsuranBln: Math.round((pokok+mgT)/tenor)
+    id: id || uid('pem'),
+    register: regNum,
+    noAkad: noAkad,
+    tanggal: document.getElementById('pm-tanggal').value || new Date().toISOString().slice(0,10),
+    nama,
+    kab: normName(document.getElementById('pm-kab').value || 'KABUPATEN BOALEMO'),
+    tempat: normName(document.getElementById('pm-tempat').value || 'GORONTALO'),
+    barang: normName(document.getElementById('pm-barang').value || '-'),
+    wa: document.getElementById('pm-wa').value.trim(),
+    pokok, tenor, marginTotal: mgT, marginBln: mgB, angsuranBln: Math.round((pokok+mgT)/tenor),
+    akadPdfUrl: (existing && existing.akadPdfUrl) || '',
+    kartuPdfUrl: (existing && existing.kartuPdfUrl) || '',
+    lunasPdfUrl: (existing && existing.lunasPdfUrl) || ''
   };
+
   if (id) {
-    const idx = state.pembiayaan.findIndex(x=>x.id===id); if(idx>=0) state.pembiayaan[idx] = rec;
-    saveState(); closeModal('modal-pem'); renderPembiayaan(); toast('Data pembiayaan diperbarui.');
-  } else {
-    state.pembiayaan.push(rec);
-    state.deletedAkad = (state.deletedAkad||[]).filter(x=>x!==rec.noAkad);
-    saveState(); closeModal('modal-pem'); renderPembiayaan(); postToSheet('addPembiayaan', rec);
+    const idx = state.pembiayaan.findIndex(x=>x.id===id);
+    if (idx >= 0) state.pembiayaan[idx] = rec;
+    saveState(); closeModal('modal-pem'); renderPembiayaan(); populateSetDropdown();
+    toast('Data pembiayaan diperbarui.');
+    return;
+  }
+
+  const autoPdf = document.getElementById('pm-auto-pdf').checked;
+  const btn = document.getElementById('btn-save-pem');
+  btn.disabled = true; btn.textContent = 'Menyimpan & Mencetak Akad...';
+
+  state.pembiayaan.push(rec);
+  state.deletedAkad = (state.deletedAkad||[]).filter(x=>x!==rec.noAkad);
+  state.pembiayaan.sort((a,b)=>String(a.noAkad).localeCompare(String(b.noAkad)));
+  saveState();
+  renderPembiayaan();
+  populateSetDropdown(); // Konsumen baru langsung masuk dropdown setoran
+
+  closeModal('modal-pem');
+  openAkadModal(rec.id, autoPdf ? 'Sedang menyimpan data ke Spreadsheet & mencetak PDF Akad ke Google Drive...' : '');
+
+  try {
+    const payload = Object.assign({ generatePdf: autoPdf }, rec);
+    const out = await postToSheet('addPembiayaan', payload);
+    if (out && out.ok && out.akadPdfUrl) {
+      rec.akadPdfUrl = out.akadPdfUrl;
+      saveState();
+      updateAkadDriveUi(rec, 'PDF Akad berhasil disimpan ke Google Drive (' + (out.akadFileName || ('AKAD_' + rec.register + '_' + rec.nama + '.pdf')) + ').');
+      toast('Akad tersimpan di Spreadsheet & Google Drive!');
+    } else if (out && out.warning) {
+      updateAkadDriveUi(rec, out.warning);
+    } else {
+      updateAkadDriveUi(rec, 'Data tersimpan lokal. Klik "Simpan PDF ke Drive" atau cetak PDF langsung di bawah.');
+    }
+  } finally {
+    btn.disabled = false; btn.textContent = 'Simpan & Proses Akad';
   }
 }
+
 function deletePem(id) {
   const p = state.pembiayaan.find(x=>x.id===id); if(!p) return;
   if (!Array.isArray(state.deletedAkad)) state.deletedAkad = [];
   if (p.noAkad && !state.deletedAkad.includes(p.noAkad)) state.deletedAkad.push(p.noAkad);
   state.pembiayaan = state.pembiayaan.filter(x=>x.id!==id);
-  saveState(); renderPembiayaan(); toast('Akad '+p.noAkad+' dihapus.');
+  saveState(); renderPembiayaan(); populateSetDropdown(); toast('Akad '+p.noAkad+' dihapus.');
 }
-function openKartu(id) {
-  const p = state.pembiayaan.find(x=>x.id===id); if(!p) return;
-  const tot = pemTotal(p), hist = state.setoran.filter(s=>namesMatch(s.nama,p.nama)).sort((a,b)=>(a.tanggal||'').localeCompare(b.tanggal||''));
-  let sisa = tot;
-  const rows = hist.map((s,i)=>{ sisa = Math.max(0, sisa - (Number(s.nominal)||0)); return '<tr><td class="text-center num">'+(i+1)+'</td><td class="num">'+fmtDate(s.tanggal)+'</td><td>'+esc(s.bulan)+'</td><td>'+esc(s.petugas||'-')+'</td><td class="text-right num">'+rp(s.nominal)+'</td><td class="text-right num">'+rp(sisa)+'</td></tr>'; }).join('');
-  document.getElementById('kartu-print-area').innerHTML =
-    '<div class="flex justify-between items-center" style="border-bottom:2px solid var(--em-800);padding-bottom:10px;margin-bottom:12px;">'+
-      '<div><div class="font-bold" style="font-size:17px;color:var(--em-900);">BMT MAROTA GORONTALO</div><div class="text-xs text-muted">KARTU ANGSURAN PEMBIAYAAN SYARIAH</div></div>'+
-      '<div class="text-right"><div class="badge badge-em num">'+esc(p.noAkad)+'</div><div class="text-2xs text-muted" style="margin-top:3px;">Akad: '+fmtDate(p.tanggal)+'</div></div>'+
+
+function buildAkadHtml(p) {
+  const tgl = (p.tanggal || new Date().toISOString().slice(0,10)).split('-');
+  const dt = new Date(Number(tgl[0]), Number(tgl[1]) - 1, Number(tgl[2]));
+  const hari = DAYS_ID[dt.getDay()] || 'Senin';
+  const tglBil = String(dt.getDate());
+  const blnNama = MONTHS_TITLE[dt.getMonth()] || 'Januari';
+  const tahun = String(dt.getFullYear());
+  const tglPencairan = tglBil + ' ' + blnNama + ' ' + tahun;
+  const pokok = Number(p.pokok) || 0;
+  const margin = pemMarginTotal(p);
+  const jual = pokok + margin;
+  const tenor = Math.max(1, Number(p.tenor) || 1);
+  const angsuran = p.angsuranBln || Math.round(jual / tenor);
+
+  return '<div class="text-right" style="font-size:12px;">No. Akad : <strong>' + esc(p.noAkad) + '</strong></div>' +
+    '<h3>AKAD JUAL BELI MURABAHAH</h3>' +
+    '<p>Pada hari ini <strong>' + hari + '</strong>, tanggal <strong>' + tglBil + '</strong> bulan <strong>' + blnNama + '</strong> tahun <strong>' + tahun + '</strong>, bertempat di <strong>' + esc(p.tempat || 'GORONTALO') + '</strong> kami yang bertanda tangan di bawah ini:</p>' +
+    '<h4>PASAL PEMBUKAAN</h4>' +
+    '<p>Dengan memohon ridha Allah SWT dan berlandaskan prinsip-prinsip syariah Islam, khususnya Al-Qur&#39;an &amp; As-Sunnah, serta Fatwa Dewan Syariah Nasional Majelis Ulama Indonesia (DSN-MUI) tentang Murabahah, maka para pihak sepakat untuk mengadakan Akad Jual Beli Murabahah dengan ketentuan sebagai berikut:</p>' +
+    '<h4>PASAL 1 — PARA PIHAK</h4>' +
+    '<ol><li><strong>Pihak Pertama (Penjual)</strong><br>Nama : Jamali<br>Jabatan : Ketua BMT Marrota<br>Alamat : Paguat, Pohuwato<br>Dalam hal ini bertindak untuk dan atas nama BMT MARROTA, selanjutnya disebut <strong>PENJUAL</strong>.</li>' +
+    '<li><strong>Pihak Kedua (Pembeli)</strong><br>Nama : <strong>' + esc(p.nama) + '</strong><br>Alamat : <strong>' + esc(p.kab || '-') + '</strong><br>Selanjutnya disebut <strong>PEMBELI</strong>.</li></ol>' +
+    '<h4>PASAL 2 — OBJEK AKAD</h4>' +
+    '<ol><li>Objek akad ini adalah barang berupa:<br>Nama Barang : <strong>' + esc(p.barang || '-') + '</strong><br>Harga : <strong>Rp ' + rpNum(pokok) + '</strong></li>' +
+    '<li>Barang tersebut adalah halal, bermanfaat, dan dimiliki secara sah oleh PENJUAL sebelum dijual kepada PEMBELI.</li></ol>' +
+    '<h4>PASAL 3 — HARGA DAN KEUNTUNGAN (MARGIN)</h4>' +
+    '<ol><li>Harga perolehan barang (harga pokok) adalah sebesar <strong>Rp ' + rpNum(pokok) + '</strong> (<em>' + terbilangId(pokok) + ' Rupiah</em>).</li>' +
+    '<li>Margin keuntungan yang disepakati adalah sebesar <strong>Rp ' + rpNum(margin) + '</strong> (<em>' + terbilangId(margin) + ' Rupiah</em>).</li>' +
+    '<li>Harga jual Murabahah adalah sebesar <strong>Rp ' + rpNum(jual) + '</strong> (<em>' + terbilangId(jual) + ' Rupiah</em>).</li>' +
+    '<li>PENJUAL telah menjelaskan secara transparan kepada PEMBELI mengenai harga pokok dan margin keuntungan, dan PEMBELI menyatakan setuju tanpa paksaan.</li></ol>' +
+    '<h4>PASAL 4 — CARA DAN JANGKA WAKTU PEMBAYARAN</h4>' +
+    '<ol><li>Pembayaran dilakukan oleh PEMBELI secara: &#9745; Tunai &nbsp; &#9744; Transfer</li>' +
+    '<li>Dengan Jangka Waktu Pembiayaan <strong>' + tenor + ' Kali</strong>.</li>' +
+    '<li>Besaran angsuran per bulan adalah <strong>Rp ' + rpNum(angsuran) + '</strong> (<em>' + terbilangId(angsuran) + ' Rupiah</em>).</li>' +
+    '<li>Pembayaran dilakukan paling lambat setiap tanggal <strong>' + tglBil + '</strong> setiap bulannya.</li></ol>' +
+    '<h4>PASAL 5 — PENYERAHAN BARANG</h4>' +
+    '<ol><li>PENJUAL menyerahkan barang kepada PEMBELI pada tanggal <strong>' + tglPencairan + '</strong>.</li>' +
+    '<li>Sejak barang diserahkan, maka manfaat dan risiko atas barang menjadi tanggung jawab PEMBELI.</li></ol>' +
+    '<h4>PASAL 6 — KEWAJIBAN DAN HAK PARA PIHAK</h4>' +
+    '<ol><li>PENJUAL berkewajiban menyerahkan barang sesuai dengan spesifikasi yang disepakati.</li>' +
+    '<li>PEMBELI berkewajiban membayar harga jual sesuai dengan waktu dan cara pembayaran yang telah disepakati.</li>' +
+    '<li>PENJUAL berhak menerima pembayaran secara penuh sesuai akad.</li>' +
+    '<li>PEMBELI berhak menerima barang dalam kondisi baik dan sesuai akad.</li></ol>' +
+    '<h4>PASAL 7 — KETERLAMBATAN PEMBAYARAN</h4>' +
+    '<ol><li>Apabila PEMBELI mengalami keterlambatan pembayaran karena kesulitan yang nyata (<em>force majeure</em>), maka PENJUAL akan memberikan kebijakan berupa penjadwalan ulang sesuai prinsip <em>ta&#39;awun</em> (tolong-menolong).</li>' +
+    '<li>Denda keterlambatan (jika ada) tidak diperhitungkan sebagai pendapatan koperasi, melainkan dialokasikan untuk dana sosial sesuai ketentuan syariah.</li></ol>' +
+    '<h4>PASAL 8 — PENYELESAIAN PERSELISIHAN</h4>' +
+    '<ol><li>Apabila terjadi perselisihan, maka akan diselesaikan terlebih dahulu secara musyawarah mufakat.</li>' +
+    '<li>Jika tidak tercapai mufakat, maka diselesaikan melalui Badan Arbitrase Syariah atau lembaga yang disepakati bersama sesuai ketentuan syariah dan peraturan perundang-undangan yang berlaku.</li></ol>' +
+    '<h4>PASAL 9 — PENUTUP</h4>' +
+    '<ol><li>Akad ini dibuat dengan penuh kesadaran, tanpa paksaan dari pihak manapun.</li>' +
+    '<li>Akad ini mulai berlaku sejak ditandatangani oleh kedua belah pihak.</li>' +
+    '<li>Akad ini dibuat rangkap dua, masing-masing bermaterai cukup dan mempunyai kekuatan hukum yang sama.</li></ol>' +
+    '<p style="margin-top:10px;">Demikian akad ini dibuat untuk dipatuhi dan dilaksanakan sebagaimana mestinya.</p>' +
+    '<div class="text-center" style="margin-top:12px;"><strong>MENGETAHUI,<br>PENGURUS BMT MARROTA</strong></div>' +
+    '<div class="akad-sign"><div>PENJUAL<br><em>a.n BMT Marrota</em><div style="height:54px;"></div><strong>JAMALI, A.Md</strong></div>' +
+    '<div>PEMBELI<br>&nbsp;<div style="height:54px;"></div><strong>' + esc(p.nama) + '</strong></div></div>';
+}
+
+function updateAkadDriveUi(p, customMsg) {
+  const msgEl = document.getElementById('akad-drive-msg');
+  const linkEl = document.getElementById('akad-drive-link');
+  const fileName = 'AKAD_' + (p.register || extractRegister(p.noAkad, 1)) + '_' + p.nama + '.pdf';
+  document.getElementById('akad-file-label').textContent = 'Nama File Drive: ' + fileName;
+  if (p.akadPdfUrl) {
+    linkEl.href = p.akadPdfUrl;
+    linkEl.classList.remove('hidden');
+    msgEl.textContent = customMsg || ('PDF Akad tersedia di Google Drive (' + fileName + ').');
+  } else {
+    linkEl.classList.add('hidden');
+    msgEl.textContent = customMsg || ('Klik "Simpan PDF ke Drive" untuk mencetak dari Template Google Doc ke folder Drive.');
+  }
+}
+
+function openAkadModal(id, statusMsg) {
+  const p = state.pembiayaan.find(x => x.id === id);
+  if (!p) return;
+  activeAkadPemId = p.id;
+  document.getElementById('akad-wa-input').value = p.wa || '';
+  document.getElementById('akad-print-area').innerHTML = buildAkadHtml(p);
+  updateAkadDriveUi(p, statusMsg);
+  openModal('modal-akad');
+}
+
+async function triggerGenerateAkadDrive() {
+  const p = state.pembiayaan.find(x => x.id === activeAkadPemId);
+  if (!p) return;
+  const btn = document.getElementById('btn-regen-akad');
+  btn.disabled = true; btn.textContent = 'Memproses PDF...';
+  try {
+    const out = await postToSheet('generateAkadPdf', p);
+    if (out && out.ok && out.akadPdfUrl) {
+      p.akadPdfUrl = out.akadPdfUrl;
+      saveState();
+      updateAkadDriveUi(p, 'PDF Akad berhasil dibuat di Google Drive: ' + (out.akadFileName || ''));
+      toast('PDF Akad berhasil disimpan ke Google Drive!');
+    } else {
+      toast('Gagal membuat PDF Akad di Drive. Pastikan Code.gs terbaru sudah di-deploy.', 'warn');
+    }
+  } finally {
+    btn.disabled = false; btn.textContent = 'Simpan PDF ke Drive';
+  }
+}
+
+function sendAkadWhatsApp() {
+  const p = state.pembiayaan.find(x => x.id === activeAkadPemId);
+  if (!p) return;
+  const waInput = document.getElementById('akad-wa-input').value.trim();
+  if (waInput && waInput !== p.wa) { p.wa = waInput; saveState(); }
+  const margin = pemMarginTotal(p), jual = pemTotal(p), ang = p.angsuranBln || Math.round(jual / Math.max(1, p.tenor));
+  const lines = [
+    '*ASSALAMU\'ALAIKUM WR. WB.*',
+    '*BMT MAROTA GORONTALO — KONFIRMASI AKAD PEMBIAYAAN MURABAHAH*',
+    '',
+    'Yth. Bapak/Ibu *' + p.nama + '*,',
+    'Pembiayaan Anda telah tercatat dengan rincian:',
+    '• No. Akad: *' + p.noAkad + '*',
+    '• Tanggal Akad: ' + fmtDate(p.tanggal),
+    '• Barang / Peruntukan: ' + (p.barang || '-'),
+    '• Harga Pokok: ' + rp(p.pokok),
+    '• Margin Total: ' + rp(margin),
+    '• Total Harga Jual: *' + rp(jual) + '*',
+    '• Jangka Waktu: ' + p.tenor + ' Bulan',
+    '• Angsuran / Bulan: *' + rp(ang) + '*'
+  ];
+  if (p.akadPdfUrl) {
+    lines.push('', 'Dokumen PDF Akad Anda dapat diunduh di:', p.akadPdfUrl);
+  }
+  lines.push('', 'Terima kasih atas kepercayaan Anda kepada *BMT Marota Gorontalo*.', 'Wassalamu\'alaikum Wr. Wb.');
+  openWhatsApp(waInput || p.wa, lines.join('\n'));
+}
+
+/* ===== KARTU ANGSURAN, PDF DRIVE, BUKTI LUNAS & WA ===== */
+function buildKartuModalHtml(p) {
+  const tot = pemTotal(p), marginTot = pemMarginTotal(p);
+  const hist = state.setoran.filter(s => namesMatch(s.nama, p.nama)).sort((a,b)=>(a.tanggal||'').localeCompare(b.tanggal||''));
+  let sisa = tot, totBayar = 0, totMg = 0;
+  const rows = hist.map((s,i)=>{
+    const nom = Number(s.nominal)||0, mg = Number(s.margin)||0;
+    totBayar += nom; totMg += mg;
+    sisa = Math.max(0, sisa - nom);
+    return '<tr><td class="text-center num">'+(i+1)+'</td><td class="num">'+fmtDate(s.tanggal)+'</td><td>'+esc(s.bulan)+'</td><td>'+esc(s.petugas||'-')+'</td><td class="text-right num text-em font-semibold">'+rp(nom)+'</td><td class="text-right num text-gold">'+rp(mg)+'</td><td class="text-right num font-semibold">'+rp(sisa)+'</td></tr>';
+  }).join('');
+  const lunas = isPemLunas(p);
+  const sisaAkhir = Math.max(0, tot - totBayar);
+
+  return '<div class="flex justify-between items-center" style="border-bottom:2px solid var(--em-800);padding-bottom:10px;margin-bottom:12px;">'+
+      '<div><div class="font-bold" style="font-size:17px;color:var(--em-900);">BMT MAROTA GORONTALO</div><div class="text-xs text-muted">' + (lunas ? 'BUKTI KARTU ANGSURAN PEMBIAYAAN — LUNAS' : 'KARTU ANGSURAN PEMBIAYAAN SYARIAH') + '</div></div>'+
+      '<div class="text-right"><div class="badge '+(lunas?'badge-em':'badge-gold')+' num">'+esc(p.noAkad)+' &middot; '+(lunas?'LUNAS':'AKTIF')+'</div><div class="text-2xs text-muted" style="margin-top:3px;">Akad: '+fmtDate(p.tanggal)+'</div></div>'+
     '</div>'+
     '<div class="form-grid text-xs" style="margin-bottom:12px;background:var(--em-50);padding:10px;border-radius:9px;">'+
       '<div><strong>Nasabah:</strong> '+esc(p.nama)+'</div><div><strong>Wilayah:</strong> '+esc(p.kab)+'</div>'+
       '<div><strong>Peruntukan:</strong> '+esc(p.barang)+'</div><div><strong>Pokok:</strong> '+rp(p.pokok)+'</div>'+
-      '<div><strong>Tenor:</strong> '+p.tenor+' bulan</div><div><strong>Total Kewajiban:</strong> '+rp(tot)+'</div>'+
+      '<div><strong>Margin Total:</strong> '+rp(marginTot)+'</div><div><strong>Tenor:</strong> '+p.tenor+' bulan</div>'+
+      '<div><strong>Total Kewajiban:</strong> '+rp(tot)+'</div><div><strong>Total Terbayar:</strong> <span class="text-em font-bold">'+rp(totBayar)+'</span></div>'+
+      '<div><strong>Sisa Tagihan:</strong> <span class="'+(sisaAkhir===0?'text-em':'text-gold')+' font-bold">'+rp(sisaAkhir)+'</span></div>'+
     '</div>'+
-    '<table><thead><tr><th class="text-center">Ke</th><th>Tanggal</th><th>Bulan</th><th>Petugas</th><th class="text-right">Setoran</th><th class="text-right">Sisa</th></tr></thead><tbody>'+
-      (rows || '<tr><td colspan="6" class="text-center text-muted" style="padding:14px;">Belum ada angsuran masuk.</td></tr>')+
-    '</tbody></table>'+
+    (lunas ? '<div class="lunas-stamp">&#10004; PEMBIAYAAN DINYATAKAN LUNAS</div>' : '') +
+    '<table><thead><tr><th class="text-center">Ke</th><th>Tanggal</th><th>Bulan</th><th>Petugas</th><th class="text-right">Setoran</th><th class="text-right">Margin</th><th class="text-right">Sisa</th></tr></thead><tbody>'+
+      (rows || '<tr><td colspan="7" class="text-center text-muted" style="padding:14px;">Belum ada angsuran masuk.</td></tr>')+
+    '</tbody><tfoot><tr style="background:#f1f7f3;font-weight:800;"><td colspan="4" class="text-right">TOTAL</td><td class="text-right num text-em">'+rp(totBayar)+'</td><td class="text-right num text-gold">'+rp(totMg)+'</td><td class="text-right num">'+rp(sisaAkhir)+'</td></tr></tfoot></table>'+
     '<div class="ttd-grid text-xs"><div><div>Ketua / Pengurus</div><div style="height:46px;"></div><strong>Jamali, A.Md</strong></div><div><div>Bendahara</div><div style="height:46px;"></div><strong>Mahfud Wahidin, S.P</strong></div><div><div>Sekretaris / Pengawas</div><div style="height:46px;"></div><strong>Zainul Fitriyanto</strong></div></div>';
+}
+
+function updateKartuDriveUi(p, customMsg) {
+  const lunas = isPemLunas(p);
+  const msgEl = document.getElementById('kartu-drive-msg');
+  const kLink = document.getElementById('kartu-drive-link');
+  const lLink = document.getElementById('kartu-lunas-link');
+  document.getElementById('kartu-modal-title').textContent = lunas ? 'Bukti Kartu Angsuran (LUNAS)' : 'Kartu Angsuran Pembiayaan';
+  document.getElementById('kartu-file-label').textContent = lunas
+    ? 'Format Arsip Lunas: ' + p.noAkad + '_' + p.nama + '_Lunas.pdf'
+    : 'Format Drive: KARTU_ANGSURAN_' + p.noAkad + '_' + p.nama + '.pdf';
+
+  if (p.kartuPdfUrl) { kLink.href = p.kartuPdfUrl; kLink.classList.remove('hidden'); }
+  else { kLink.classList.add('hidden'); }
+
+  if (lunas && p.lunasPdfUrl) { lLink.href = p.lunasPdfUrl; lLink.classList.remove('hidden'); }
+  else { lLink.classList.add('hidden'); }
+
+  if (customMsg) msgEl.textContent = customMsg;
+  else if (lunas && p.lunasPdfUrl) msgEl.textContent = 'LUNAS! Bukti Kartu Angsuran Lunas tersimpan di Google Drive.';
+  else if (p.kartuPdfUrl) msgEl.textContent = 'PDF Kartu Angsuran tersimpan di Folder Khusus Kartu Angsuran.';
+  else msgEl.textContent = 'Klik "Simpan PDF ke Drive" untuk mengarsipkan ke Google Drive atau cetak langsung.';
+}
+
+function openKartu(id, customMsg, lastSetoranRec) {
+  const p = state.pembiayaan.find(x => x.id === id);
+  if (!p) return;
+  activeKartuPemId = p.id;
+  activeKartuLastSetoran = lastSetoranRec || null;
+  document.getElementById('kartu-wa-input').value = p.wa || '';
+  document.getElementById('kartu-print-area').innerHTML = buildKartuModalHtml(p);
+  updateKartuDriveUi(p, customMsg);
   openModal('modal-kartu');
 }
 
-/* ===== SETORAN ===== */
-function populateSetDropdown() {
-  const sel = document.getElementById('set-nasabah'), cur = sel.value;
-  sel.innerHTML = '<option value="">-- Pilih Nasabah --</option>' + state.pembiayaan.slice().sort((a,b)=>a.noAkad.localeCompare(b.noAkad)).map(p=>'<option value="'+esc(p.nama)+'">'+esc(p.noAkad)+' — '+esc(p.nama)+'</option>').join('');
-  if (cur) sel.value = cur;
+async function triggerGenerateKartuDrive() {
+  const p = state.pembiayaan.find(x => x.id === activeKartuPemId);
+  if (!p) return;
+  const hist = state.setoran.filter(s => namesMatch(s.nama, p.nama)).sort((a,b)=>(a.tanggal||'').localeCompare(b.tanggal||''));
+  const btn = document.getElementById('btn-regen-kartu');
+  btn.disabled = true; btn.textContent = 'Memproses PDF...';
+  try {
+    const out = await postToSheet('generateKartuPdf', { pemInfo: p, riwayatSetoran: hist });
+    if (out && out.ok) {
+      if (out.kartuPdfUrl) p.kartuPdfUrl = out.kartuPdfUrl;
+      if (out.lunasPdfUrl) p.lunasPdfUrl = out.lunasPdfUrl;
+      saveState();
+      updateKartuDriveUi(p, out.isLunas
+        ? 'LUNAS! Bukti tersimpan di Folder Lunas (' + (out.lunasFileName || '') + ').'
+        : 'PDF Kartu Angsuran berhasil disimpan (' + (out.kartuFileName || '') + ').');
+      toast(out.isLunas ? 'Bukti Kartu Angsuran LUNAS tersimpan di Drive!' : 'PDF Kartu Angsuran tersimpan di Drive!');
+    }
+  } finally {
+    btn.disabled = false; btn.textContent = 'Simpan PDF ke Drive';
+  }
 }
+
+function sendKartuWhatsApp() {
+  const p = state.pembiayaan.find(x => x.id === activeKartuPemId);
+  if (!p) return;
+  const waInput = document.getElementById('kartu-wa-input').value.trim();
+  if (waInput && waInput !== p.wa) { p.wa = waInput; saveState(); }
+  const tot = pemTotal(p), paid = pemPaid(p.nama), sisa = Math.max(0, tot - paid), lunas = isPemLunas(p);
+  const hist = state.setoran.filter(s => namesMatch(s.nama, p.nama)).sort((a,b)=>(a.tanggal||'').localeCompare(b.tanggal||''));
+  const latest = activeKartuLastSetoran || hist[hist.length - 1];
+
+  const lines = [
+    '*ASSALAMU\'ALAIKUM WR. WB.*',
+    lunas ? '*BMT MAROTA GORONTALO — BUKTI PELUNASAN PEMBIAYAAN*' : '*BMT MAROTA GORONTALO — BUKTI SETORAN & KARTU ANGSURAN*',
+    '',
+    'Yth. Bapak/Ibu *' + p.nama + '*,',
+    '• No. Akad: *' + p.noAkad + '*'
+  ];
+  if (latest) {
+    lines.push(
+      '• Setoran Terakhir (Ke-' + hist.length + '): *' + rp(latest.nominal) + '* (' + fmtDate(latest.tanggal) + ')',
+      '• Petugas Penerima: ' + (latest.petugas || '-')
+    );
+  }
+  lines.push(
+    '• Total Kewajiban: ' + rp(tot),
+    '• Total Terbayar: *' + rp(paid) + '*',
+    '• Sisa Tagihan: *' + rp(sisa) + '*',
+    '• Status Pembiayaan: *' + (lunas ? 'LUNAS (ALHAMDULILLAH)' : 'AKTIF / BERJALAN') + '*'
+  );
+  if (lunas && p.lunasPdfUrl) {
+    lines.push('', 'Bukti PDF Kartu Angsuran LUNAS:', p.lunasPdfUrl);
+  } else if (p.kartuPdfUrl) {
+    lines.push('', 'PDF Kartu Angsuran Terbaru:', p.kartuPdfUrl);
+  }
+  lines.push('', 'Terima kasih atas pembayaran Anda. Semoga berkah selalu.', '*BMT Marota Gorontalo*');
+  openWhatsApp(waInput || p.wa, lines.join('\n'));
+}
+
+/* ===== SETORAN (DROPDOWN KHUSUS NASABAH AKTIF / BELUM LUNAS) ===== */
+function populateSetDropdown() {
+  const sel = document.getElementById('set-nasabah');
+  if (!sel) return;
+  const cur = sel.value;
+  // Filter: hanya nasabah yang BELUM LUNAS
+  const aktifList = state.pembiayaan
+    .slice()
+    .sort((a,b) => String(a.noAkad||'').localeCompare(String(b.noAkad||'')))
+    .filter(p => !isPemLunas(p));
+
+  const badge = document.getElementById('set-active-count');
+  if (badge) badge.textContent = 'Aktif: ' + aktifList.length + ' nasabah (Lunas disembunyikan)';
+
+  if (!aktifList.length) {
+    sel.innerHTML = '<option value="">-- Semua nasabah sudah LUNAS --</option>';
+    return;
+  }
+  sel.innerHTML = '<option value="">-- Pilih Nasabah Aktif (' + aktifList.length + ') --</option>' +
+    aktifList.map(p => {
+      const sisa = Math.max(0, pemTotal(p) - pemPaid(p.nama));
+      return '<option value="' + esc(p.nama) + '">' + esc(p.noAkad) + ' — ' + esc(p.nama) + ' (Sisa: ' + rp(sisa) + ')</option>';
+    }).join('');
+
+  if (cur && aktifList.some(p => p.nama === cur)) sel.value = cur;
+}
+
 function onSetNasabahChange() {
   const nm = document.getElementById('set-nasabah').value, p = findPemByName(nm), h = document.getElementById('set-hint');
-  if (!p) { h.textContent='Pilih nasabah untuk melihat sisa tagihan & rekomendasi angsuran/margin.'; return; }
-  const tot = pemTotal(p), paid = pemPaid(p.nama), sisa = Math.max(0,tot-paid), ang = p.angsuranBln || Math.round(tot/Math.max(1,p.tenor)), mg = p.marginBln || Math.round(p.pokok*0.025);
-  h.innerHTML = 'Sisa tagihan: <strong>'+rp(sisa)+'</strong> · Angsuran/bln: <strong>'+rp(ang)+'</strong> · Margin/bln: <strong>'+rp(mg)+'</strong>';
+  if (!p) {
+    h.textContent = 'Pilih nasabah aktif untuk melihat sisa tagihan & rekomendasi angsuran/margin.';
+    document.getElementById('set-wa').value = '';
+    return;
+  }
+  const tot = pemTotal(p), paid = pemPaid(p.nama), sisa = Math.max(0, tot - paid);
+  const ang = Math.min(sisa, p.angsuranBln || Math.round(tot / Math.max(1, p.tenor)));
+  const mg = p.marginBln || Math.round(p.pokok * 0.025);
+  h.innerHTML = 'Sisa tagihan: <strong>' + rp(sisa) + '</strong> · Rekomendasi angsuran: <strong>' + rp(ang) + '</strong> · Margin/bln: <strong>' + rp(mg) + '</strong>';
   document.getElementById('set-nominal').value = ang;
   document.getElementById('set-margin').value = mg;
+  document.getElementById('set-wa').value = p.wa || '';
 }
-function addSetoran() {
+
+async function addSetoran() {
   const nama = normName(document.getElementById('set-nasabah').value), nominal = Number(document.getElementById('set-nominal').value)||0;
   const tanggal = document.getElementById('set-tanggal').value || new Date().toISOString().slice(0,10);
-  if (!nama || nominal<=0) { toast('Pilih nasabah dan isi nominal.','error'); return; }
+  if (!nama || nominal<=0) { toast('Pilih nasabah aktif dan isi nominal setoran.','error'); return; }
   const mIdx = parseInt(tanggal.slice(5,7),10)-1;
-  const rec = { id: uid('set'), tanggal, bulan: MONTHS_UPPER[mIdx]||'JANUARI', nama, nominal, petugas: document.getElementById('set-petugas').value, margin: Number(document.getElementById('set-margin').value)||0 };
-  state.setoran.push(rec); saveState(); renderSetoran(); postToSheet('addSetoran', rec);
+  const waInput = document.getElementById('set-wa').value.trim();
+  const p = findPemByName(nama);
+  if (p && waInput) p.wa = waInput;
+
+  const rec = {
+    id: uid('set'),
+    tanggal,
+    bulan: MONTHS_UPPER[mIdx] || 'JANUARI',
+    nama,
+    nominal,
+    petugas: document.getElementById('set-petugas').value,
+    margin: Number(document.getElementById('set-margin').value) || 0
+  };
+
+  const btn = document.getElementById('btn-save-setoran');
+  btn.disabled = true; btn.textContent = 'Menyimpan & Mencetak Kartu...';
+
+  state.setoran.push(rec);
+  saveState();
+  populateSetDropdown(); // Otomatis hilangkan nasabah jika baru saja LUNAS!
+  renderSetoran();
+  document.getElementById('set-nominal').value = '';
+  document.getElementById('set-margin').value = '';
+
+  const riwayat = state.setoran.filter(s => namesMatch(s.nama, nama)).sort((a,b)=>(a.tanggal||'').localeCompare(b.tanggal||''));
+  const lunasNow = p ? isPemLunas(p) : false;
+
+  if (p) {
+    openKartu(p.id, lunasNow
+      ? 'LUNAS! Menyimpan setoran ke Spreadsheet & mengarsipkan Bukti Lunas ke Google Drive...'
+      : 'Menyimpan setoran ke Spreadsheet & membuat PDF Kartu Angsuran di Google Drive...', rec);
+  }
+
+  try {
+    const out = await postToSheet('addSetoran', Object.assign({ pemInfo: p || null, riwayatSetoran: riwayat }, rec));
+    if (p && out && out.ok) {
+      if (out.kartuPdfUrl) p.kartuPdfUrl = out.kartuPdfUrl;
+      if (out.lunasPdfUrl) p.lunasPdfUrl = out.lunasPdfUrl;
+      saveState();
+      updateKartuDriveUi(p, out.isLunas
+        ? 'ALHAMDULILLAH LUNAS! Bukti tersimpan di Folder Lunas (' + (out.lunasFileName || (p.noAkad + '_' + p.nama + '_Lunas.pdf')) + ').'
+        : 'Setoran masuk ke sheet konsumen & PDF Kartu tersimpan (' + (out.kartuFileName || '') + ').');
+      toast(out.isLunas ? 'Nasabah LUNAS! Bukti kartu tersimpan di Folder Lunas.' : 'Setoran & Kartu Angsuran tersimpan!');
+    }
+  } finally {
+    btn.disabled = false; btn.textContent = 'Simpan Setoran & Cetak Kartu';
+  }
 }
-function deleteSet(id) { state.setoran = state.setoran.filter(x=>x.id!==id); saveState(); renderSetoran(); toast('Setoran dihapus.'); }
+
+function deleteSet(id) {
+  state.setoran = state.setoran.filter(x=>x.id!==id);
+  saveState(); populateSetDropdown(); renderSetoran(); toast('Setoran dihapus.');
+}
+
 function renderSetoran() {
   const counts = new Array(12).fill(0);
   state.setoran.forEach(s=>{ const m=parseInt((s.tanggal||'').slice(5,7),10)-1; if(m>=0&&m<12) counts[m]++; });
@@ -1274,7 +1761,10 @@ function renderSetoran() {
       return '<tr><td class="num text-xs">'+fmtDate(s.tanggal)+'</td><td class="text-xs text-muted">'+esc(s.bulan)+'</td><td class="font-semibold">'+esc(s.nama)+'</td>'+
         '<td>'+(p?'<span class="badge badge-em num">'+esc(p.noAkad)+'</span>':'<span class="badge badge-rose">Tidak Terhubung</span>')+'</td>'+
         '<td class="text-xs">'+esc(s.petugas||'-')+'</td><td class="text-right num font-bold text-em">'+rp(s.nominal)+'</td><td class="text-right num text-gold">'+rp(s.margin||0)+'</td>'+
-        '<td class="text-center">'+(isAdmin()?'<button type="button" class="btn btn-danger btn-sm" onclick="deleteSet(\''+s.id+'\')">Hapus</button>':'-')+'</td></tr>';
+        '<td class="text-center"><div class="flex gap-1 justify-center">'+
+          (p ? '<button type="button" class="btn btn-secondary btn-sm" onclick="openKartu(\''+p.id+'\')">Kartu</button>' : '') +
+          (isAdmin() ? '<button type="button" class="btn btn-danger btn-sm" onclick="deleteSet(\''+s.id+'\')">Hapus</button>' : '') +
+        '</div></td></tr>';
     }).join('');
 }
 
@@ -1297,7 +1787,7 @@ function renderPengeluaran() {
 }
 
 /* ===== SIMPANAN ANGGOTA ===== */
-function switchSimpTab(t){ simpTab=t; document.querySelectorAll('.subtab').forEach(b=>b.classList.toggle('active',b.dataset.sub===t)); renderSimpanan(); }
+function switchSimpTab(t){ simpTab=t; document.querySelectorAll('#view-simpanan .subtab').forEach(b=>b.classList.toggle('active',b.dataset.sub===t)); renderSimpanan(); }
 function renderSimpanan() {
   document.getElementById('st-pokok').textContent = state.simpananPokok.length;
   document.getElementById('st-ber').textContent = state.simpananBerjangka.length;
@@ -1345,61 +1835,187 @@ function renderLaporan() {
   document.getElementById('lap-tbody').innerHTML = rows;
   document.getElementById('lap-tfoot').innerHTML = '<tr style="background:#f1f7f3;font-weight:800;"><td>TOTAL 2026</td><td class="text-right num">'+rp(tp)+'</td><td class="text-right num text-em">'+rp(ts)+'</td><td class="text-right num text-gold">'+rp(tm)+'</td><td class="text-right num text-rose">'+rp(te)+'</td><td class="text-right num">'+rp(ts-tp-te)+'</td></tr>';
 }
-function exportCsv(type) {
-  let csv='';
-  if(type==='pembiayaan'){
-    csv='NO_AKAD,TANGGAL,NASABAH,WILAYAH,PERUNTUKAN,POKOK,TENOR,MARGIN_TOTAL,ANGSURAN_BLN\n'+state.pembiayaan.map(p=>[p.noAkad,p.tanggal,'"'+p.nama+'"','"'+p.kab+'"','"'+p.barang+'"',p.pokok,p.tenor,p.marginTotal||0,p.angsuranBln||0].join(',')).join('\n');
-  } else {
-    csv='TANGGAL,BULAN,NASABAH,NOMINAL,PETUGAS,MARGIN\n'+state.setoran.map(s=>[s.tanggal,s.bulan,'"'+s.nama+'"',s.nominal,s.petugas||'',s.margin||0].join(',')).join('\n');
-  }
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='bmt-marota-'+type+'.csv'; a.click();
+
+/* ===== TAB BARU: MARGIN & PEMBAGIAN HASIL ===== */
+function getBagiHasilSummary() {
+  const marginRealisasi = state.setoran.reduce((s,x)=>s+(Number(x.margin)||0),0);
+  const marginPotensi = state.pembiayaan.reduce((s,p)=>s+pemMarginTotal(p),0);
+  const sisaMargin = Math.max(0, marginPotensi - marginRealisasi);
+  const basisSel = document.getElementById('bh-basis');
+  const basis = (basisSel && basisSel.value === 'potensi') ? marginPotensi : marginRealisasi;
+
+  const members = [];
+  state.simpananPokok.forEach(x => {
+    const nom = Number(x.nominal)||0;
+    members.push({ nama:x.nama, jenis:'Simpanan Pokok', info:x.wilayah+' · '+x.bulan, nominal:nom, unit:nom/UNIT_VALUE });
+  });
+  state.simpananBerjangka.forEach(x => {
+    const nom = Number(x.nominal)||0;
+    members.push({ nama:x.nama, jenis:'Simpanan Berjangka', info:fmtDate(x.tanggal), nominal:nom, unit:nom/UNIT_VALUE });
+  });
+  const totalModal = members.reduce((s,m)=>s+m.nominal,0);
+  const totalUnit = members.reduce((s,m)=>s+m.unit,0);
+  const anggotaRatio = (state.bagiHasilRatios.find(r=>r.key==='anggota') || { pct:50 }).pct;
+  const danaAnggota = Math.round(basis * (anggotaRatio / 100));
+  const perUnit = totalUnit > 0 ? Math.round(danaAnggota / totalUnit) : 0;
+
+  return { marginRealisasi, marginPotensi, sisaMargin, basis, members, totalModal, totalUnit, anggotaRatio, danaAnggota, perUnit };
 }
 
-/* ===== MANAJEMEN AKUN ===== */
-function renderAccounts() {
-  const ad = isAdmin();
-  document.getElementById('acc-tbody').innerHTML = state.accounts.map(a=>{
-    const self = currentUser && a.id===currentUser.id;
-    const acts = ad ? '<div class="flex gap-1 justify-center"><button type="button" class="btn btn-secondary btn-sm" onclick="openAccModal(\''+a.id+'\')">Edit</button>'+(!self?'<button type="button" class="btn btn-danger btn-sm" onclick="deleteAccount(\''+a.id+'\')">Hapus</button>':'<span class="badge badge-slate">Anda</span>')+'</div>' : '<span class="text-2xs text-muted">Terkunci</span>';
-    return '<tr><td><div class="font-semibold">'+esc(a.nama||a.username)+'</div><div class="text-2xs text-muted">@'+esc(a.username)+'</div></td><td><span class="badge '+(a.role==='Admin'?'badge-gold':'badge-em')+'">'+esc(a.role)+'</span></td><td class="text-center"><span class="badge '+(String(a.status||'Aktif').toLowerCase()==='aktif'?'badge-em':'badge-rose')+'">'+esc(a.status||'Aktif')+'</span></td><td class="text-center">'+acts+'</td></tr>';
+function updateBagiHasilRatio(key, val) {
+  const num = Math.max(0, Math.min(100, Number(val) || 0));
+  const item = state.bagiHasilRatios.find(r => r.key === key);
+  if (item) { item.pct = num; saveState(); renderBagiHasil(); }
+}
+function resetBagiHasilRatios() {
+  state.bagiHasilRatios = DEFAULT_BH_RATIOS.map(x => Object.assign({}, x));
+  saveState(); renderBagiHasil(); toast('Persentase pembagian hasil dikembalikan ke default.');
+}
+function switchBhTab(t) {
+  bhSubTab = t;
+  document.querySelectorAll('#view-bagihasil .subtab').forEach(b => b.classList.toggle('active', b.dataset.bhsub === t));
+  renderBagiHasilMembers();
+}
+
+function renderBagiHasil() {
+  const sum = getBagiHasilSummary();
+  document.getElementById('bh-kpis').innerHTML =
+    kpiCard('Margin Realisasi (Masuk)', rp(sum.marginRealisasi), 'Total margin diterima dari ' + state.setoran.length + ' setoran', 'em') +
+    kpiCard('Potensi Margin Akad', rp(sum.marginPotensi), 'Akumulasi margin dari ' + state.pembiayaan.length + ' akad', 'gold') +
+    kpiCard('Sisa Piutang Margin', rp(sum.sisaMargin), 'Margin berjalan yang belum terealisasi', 'gold') +
+    kpiCard('Bagi Hasil / 1 Unit (500rb)', rp(sum.perUnit), 'Total ' + sum.totalUnit.toLocaleString('id-ID') + ' unit · Modal ' + rp(sum.totalModal), 'em');
+
+  let totPct = 0, totRp = 0;
+  document.getElementById('bh-alloc-tbody').innerHTML = state.bagiHasilRatios.map(r => {
+    const val = Math.round(sum.basis * (Number(r.pct)||0) / 100);
+    totPct += Number(r.pct)||0; totRp += val;
+    return '<tr>' +
+      '<td class="font-bold">' + esc(r.label) + '</td>' +
+      '<td class="text-xs text-muted">' + esc(r.desc) + '</td>' +
+      '<td class="text-right"><input type="number" class="pct-input num" min="0" max="100" step="0.5" value="' + r.pct + '" onchange="updateBagiHasilRatio(\'' + r.key + '\', this.value)"> %</td>' +
+      '<td class="text-right num font-bold text-em">' + rp(val) + '</td>' +
+    '</tr>';
   }).join('');
-}
-function openAccModal(id) {
-  document.getElementById('acc-edit-id').value = id||''; document.getElementById('acc-password').value='';
-  if(id){ const a=state.accounts.find(x=>x.id===id); if(!a)return; document.getElementById('modal-acc-title').textContent='Edit User'; document.getElementById('acc-pass-lbl').textContent='Password Baru (kosongkan jika tetap)'; document.getElementById('acc-old-username').value=a.username; document.getElementById('acc-nama').value=a.nama||''; document.getElementById('acc-username').value=a.username; document.getElementById('acc-role').value=a.role; document.getElementById('acc-status').value=a.status||'Aktif'; }
-  else { document.getElementById('modal-acc-title').textContent='Tambah User'; document.getElementById('acc-pass-lbl').textContent='Password'; document.getElementById('acc-old-username').value=''; document.getElementById('acc-nama').value=''; document.getElementById('acc-username').value=''; document.getElementById('acc-role').value='Bendahara'; document.getElementById('acc-status').value='Aktif'; }
-  openModal('modal-acc');
-}
-function saveAccount() {
-  const id=document.getElementById('acc-edit-id').value, oldU=document.getElementById('acc-old-username').value;
-  const nama=document.getElementById('acc-nama').value.trim(), username=document.getElementById('acc-username').value.trim().toLowerCase().replace(/\s+/g,'');
-  const role=document.getElementById('acc-role').value, status=document.getElementById('acc-status').value, password=document.getElementById('acc-password').value.trim();
-  if(!nama||!username){ toast('Nama & username wajib diisi.','error'); return; }
-  if(state.accounts.some(a=>a.username.toLowerCase()===username && a.id!==id)){ toast('Username sudah dipakai.','error'); return; }
-  if(!id && password.length<4){ toast('Password minimal 4 karakter.','error'); return; }
-  if(id){
-    const a=state.accounts.find(x=>x.id===id); if(!a)return;
-    a.nama=nama; a.username=username; a.role=role; a.status=status; if(password) a.password=password;
-    if(currentUser && currentUser.id===id) currentUser=a;
-    saveState(); closeModal('modal-acc'); renderAccounts(); postToSheet('updateUser', Object.assign({oldUsername:oldU},a));
+
+  const pctBadge = document.getElementById('bh-pct-total-badge');
+  pctBadge.textContent = 'Total: ' + totPct + '%';
+  pctBadge.className = 'badge num ' + (Math.abs(totPct - 100) < 0.01 ? 'badge-em' : 'badge-rose');
+  document.getElementById('bh-alloc-tfoot').innerHTML =
+    '<tr style="background:#f1f7f3;font-weight:800;"><td colspan="2">TOTAL ALOKASI PEMBAGIAN HASIL</td><td class="text-right num">' + totPct + '%</td><td class="text-right num text-em">' + rp(totRp) + '</td></tr>';
+
+  // Tampilkan data live dari sheet REKAP TAHUNAN spreadsheet KEUANGAN BMT jika ada
+  const shCard = document.getElementById('bh-sheet-card');
+  if (Array.isArray(state.rekapTahunanSheet) && state.rekapTahunanSheet.length) {
+    shCard.classList.remove('hidden');
+    document.getElementById('bh-sheet-tbody').innerHTML = state.rekapTahunanSheet.map((row, idx) =>
+      '<tr' + (idx === 0 ? ' style="background:#f6faf7;font-weight:700;"' : '') + '>' +
+        row.map(c => '<td>' + esc(c) + '</td>').join('') +
+      '</tr>'
+    ).join('');
   } else {
-    const rec={id:uid('acc'),username,nama,password,role,status,createdAt:new Date().toISOString().slice(0,10)};
-    state.accounts.push(rec); saveState(); closeModal('modal-acc'); renderAccounts(); postToSheet('addUser', rec);
+    shCard.classList.add('hidden');
   }
-}
-function deleteAccount(id){
-  const a=state.accounts.find(x=>x.id===id); if(!a || (currentUser && a.id===currentUser.id)) return;
-  state.accounts = state.accounts.filter(x=>x.id!==id); saveState(); renderAccounts(); postToSheet('deleteUser',{id:a.id,username:a.username});
+
+  document.getElementById('bh-cnt-all').textContent = sum.members.length;
+  document.getElementById('bh-cnt-pok').textContent = state.simpananPokok.length;
+  document.getElementById('bh-cnt-ber').textContent = state.simpananBerjangka.length;
+  document.getElementById('bh-unit-info').textContent =
+    'Dana Bagi Hasil Anggota (' + sum.anggotaRatio + '%): ' + rp(sum.danaAnggota) + ' · Total Modal: ' + rp(sum.totalModal) + ' (' + sum.totalUnit + ' unit) · Nilai per 1 Unit (Rp 500.000): ' + rp(sum.perUnit);
+
+  renderBagiHasilMembers();
+  renderBagiHasilMargins();
 }
 
-function resetLocalData(){ wasRow1Recovered=false; state=buildSeedState(); saveState(); renderAll(); toast('Data dikembalikan ke data awal lengkap (17 akad, 51 setoran).'); }
+function renderBagiHasilMembers() {
+  const sum = getBagiHasilSummary();
+  const q = (document.getElementById('bh-search').value || '').toLowerCase();
+  const list = sum.members.filter(m => {
+    if (bhSubTab === 'pokok' && m.jenis !== 'Simpanan Pokok') return false;
+    if (bhSubTab === 'berjangka' && m.jenis !== 'Simpanan Berjangka') return false;
+    if (q && !(m.nama + ' ' + m.info + ' ' + m.jenis).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  let totNom = 0, totU = 0, totHak = 0;
+  document.getElementById('bh-member-tbody').innerHTML = !list.length
+    ? '<tr><td colspan="8" class="text-center text-muted" style="padding:16px;">Tidak ada anggota yang cocok.</td></tr>'
+    : list.map((m, i) => {
+        const sharePct = sum.totalModal > 0 ? (m.nominal / sum.totalModal) * 100 : 0;
+        const hak = sum.totalModal > 0 ? Math.round(sum.danaAnggota * (m.nominal / sum.totalModal)) : 0;
+        totNom += m.nominal; totU += m.unit; totHak += hak;
+        return '<tr>' +
+          '<td class="num text-muted">' + (i + 1) + '</td>' +
+          '<td class="font-semibold">' + esc(m.nama) + '</td>' +
+          '<td><span class="badge ' + (m.jenis === 'Simpanan Pokok' ? 'badge-em' : 'badge-gold') + '">' + esc(m.jenis) + '</span></td>' +
+          '<td class="text-xs text-muted">' + esc(m.info) + '</td>' +
+          '<td class="text-right num">' + rp(m.nominal) + '</td>' +
+          '<td class="text-center num font-semibold">' + m.unit.toLocaleString('id-ID') + '</td>' +
+          '<td class="text-right num text-xs text-muted">' + sharePct.toFixed(2) + '%</td>' +
+          '<td class="text-right num font-bold text-em">' + rp(hak) + '</td>' +
+        '</tr>';
+      }).join('');
+
+  document.getElementById('bh-member-tfoot').innerHTML =
+    '<tr style="background:#f1f7f3;font-weight:800;"><td colspan="4">TOTAL TAMPIL (' + list.length + ' data)</td><td class="text-right num">' + rp(totNom) + '</td><td class="text-center num">' + totU.toLocaleString('id-ID') + '</td><td class="text-right num">' + (sum.totalModal > 0 ? ((totNom/sum.totalModal)*100).toFixed(2) : '0.00') + '%</td><td class="text-right num text-em">' + rp(totHak) + '</td></tr>';
+}
+
+function renderBagiHasilMargins() {
+  let totPk = 0, totMgTot = 0, totMgIn = 0, totMgSisa = 0;
+  const rows = state.pembiayaan.slice().sort((a,b)=>String(a.noAkad||'').localeCompare(String(b.noAkad||''))).map(p => {
+    const mgTot = pemMarginTotal(p);
+    const mgIn = pemMarginPaid(p.nama);
+    const mgSisa = Math.max(0, mgTot - mgIn);
+    const lunas = isPemLunas(p);
+    totPk += Number(p.pokok)||0; totMgTot += mgTot; totMgIn += mgIn; totMgSisa += mgSisa;
+    return '<tr>' +
+      '<td class="num text-xs font-semibold">' + esc(p.noAkad) + '</td>' +
+      '<td class="font-semibold">' + esc(p.nama) + '</td>' +
+      '<td class="text-right num">' + rp(p.pokok) + '</td>' +
+      '<td class="text-center num">' + p.tenor + ' bln</td>' +
+      '<td class="text-right num">' + rp(p.marginBln || Math.round((Number(p.pokok)||0)*0.025)) + '</td>' +
+      '<td class="text-right num font-semibold text-gold">' + rp(mgTot) + '</td>' +
+      '<td class="text-right num font-bold text-em">' + rp(mgIn) + '</td>' +
+      '<td class="text-right num">' + rp(mgSisa) + '</td>' +
+      '<td class="text-center"><span class="badge ' + (lunas ? 'badge-em' : 'badge-gold') + '">' + (lunas ? 'LUNAS' : 'AKTIF') + '</span></td>' +
+    '</tr>';
+  }).join('');
+  document.getElementById('bh-margin-tbody').innerHTML = rows;
+  document.getElementById('bh-margin-tfoot').innerHTML =
+    '<tr style="background:#f1f7f3;font-weight:800;"><td colspan="2">TOTAL MARGIN (' + state.pembiayaan.length + ' akad)</td><td class="text-right num">' + rp(totPk) + '</td><td></td><td></td><td class="text-right num text-gold">' + rp(totMgTot) + '</td><td class="text-right num text-em">' + rp(totMgIn) + '</td><td class="text-right num">' + rp(totMgSisa) + '</td><td></td></tr>';
+}
+
+function exportCsv(type) {
+  let csv = '';
+  if (type === 'pembiayaan') {
+    csv = 'NO_AKAD,TANGGAL,NASABAH,WILAYAH,PERUNTUKAN,POKOK,TENOR,MARGIN_TOTAL,ANGSURAN_BLN\n' +
+      state.pembiayaan.map(p => [p.noAkad, p.tanggal, '"' + p.nama + '"', '"' + p.kab + '"', '"' + p.barang + '"', p.pokok, p.tenor, pemMarginTotal(p), p.angsuranBln || 0].join(',')).join('\n');
+  } else if (type === 'setoran') {
+    csv = 'TANGGAL,BULAN,NASABAH,NOMINAL,PETUGAS,MARGIN\n' +
+      state.setoran.map(s => [s.tanggal, s.bulan, '"' + s.nama + '"', s.nominal, s.petugas || '', s.margin || 0].join(',')).join('\n');
+  } else if (type === 'bagihasil') {
+    const sum = getBagiHasilSummary();
+    csv = 'NO,NAMA_ANGGOTA,JENIS_SIMPANAN,INFO,MODAL,UNIT,PORSI_PERSEN,BAGI_HASIL_RP\n' +
+      sum.members.map((m, i) => {
+        const pct = sum.totalModal > 0 ? ((m.nominal / sum.totalModal) * 100).toFixed(2) : '0.00';
+        const hak = sum.totalModal > 0 ? Math.round(sum.danaAnggota * (m.nominal / sum.totalModal)) : 0;
+        return [i + 1, '"' + m.nama + '"', '"' + m.jenis + '"', '"' + m.info + '"', m.nominal, m.unit, pct, hak].join(',');
+      }).join('\n');
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
+  a.download = 'bmt-marota-' + type + '.csv';
+  a.click();
+}
+
 function openModal(id){ document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 
 document.getElementById('login-form').addEventListener('submit', handleLogin);
 document.getElementById('btn-toggle-pass').addEventListener('click', ()=>{ const i=document.getElementById('login-password'); i.type=i.type==='password'?'text':'password'; });
 
-loadState(); updateConnUi(); tryRestoreSession();
+loadState();
+updateConnUi();
+tryRestoreSession();
 </script>
 </body>
 </html>
