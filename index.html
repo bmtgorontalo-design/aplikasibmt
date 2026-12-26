@@ -77,6 +77,8 @@
   .dot-em{background:var(--em-500)}.dot-gold{background:var(--gold-600)}
   .notice-em{background:var(--em-50);border:1px solid var(--em-200);color:var(--em-900);padding:10px 13px;border-radius:12px;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .notice-gold{background:var(--gold-50);border:1px solid #fde68a;color:var(--gold-700);padding:10px 13px;border-radius:12px;font-size:12.5px;display:flex;align-items:flex-start;gap:9px}
+  .set-config-box{background:#f6faf7;border:1px dashed var(--em-200);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .set-preview{background:#f8fcfa;border:1px solid var(--border);border-radius:10px;padding:8px 11px;font-size:11.5px;color:var(--text-2);overflow-x:auto;white-space:nowrap}
 
   /* TABLES */
   .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -374,36 +376,60 @@
         </div>
       </section>
 
-      <!-- SETORAN -->
+      <!-- SETORAN (FIXED: LANGSUNG KE FORM SETORAN (Jawaban), TANPA MENULIS KE KEUANGAN BMT & APLIKASI BMT) -->
       <section id="view-setoran" class="hidden flex-col gap-4">
         <div class="card card-pad flex-col gap-3 role-write">
           <div class="flex justify-between items-center flex-wrap gap-2">
             <div>
               <div class="card-title">Catat Pembayaran Setoran Baru</div>
-              <div class="card-sub">Dropdown hanya menampilkan nasabah aktif (nasabah lunas otomatis disembunyikan)</div>
+              <div class="card-sub">Input langsung ke <strong>FORM SETORAN (Jawaban)</strong> &mdash; tidak menulis ke KEUANGAN BMT &amp; APLIKASI BMT (IMPORTRANGE tetap aman)</div>
             </div>
-            <span class="badge badge-em" id="set-active-count">Aktif: 0 nasabah</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="badge badge-em" id="set-target-badge"><span class="dot dot-em"></span>Target: FORM SETORAN</span>
+              <span class="badge badge-em" id="set-active-count">Aktif: 0 nasabah</span>
+              <a href="https://docs.google.com/spreadsheets/d/1aX6x9w3cXHXmGlayuSkiuySXlKaSA_vK8tiLn_NUCQI/edit" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Buka Sheet</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSetConfig()">Pengaturan</button>
+            </div>
           </div>
+
+          <div id="set-config-panel" class="set-config-box hidden">
+            <div class="text-xs font-semibold text-em">Konfigurasi Tujuan Setoran (Opsional)</div>
+            <div class="text-2xs text-muted">Spreadsheet ID: <code>1aX6x9w3cXHXmGlayuSkiuySXlKaSA_vK8tiLn_NUCQI</code> &middot; Sheet: <code>Form Responses 1</code> &middot; Mode: <code>addSetoranFormOnly</code> (tanpa menulis ke KEUANGAN BMT / APLIKASI BMT)</div>
+            <div class="flex gap-2 flex-wrap items-center">
+              <input type="url" id="set-script-url-input" placeholder="URL Web App Apps Script (/exec)" style="flex:1;min-width:240px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:12px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveSetScriptUrl()">Simpan URL</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetSetScriptUrl()">Reset Default</button>
+            </div>
+          </div>
+
           <div class="form-grid">
-            <div class="field"><label>Tanggal Setoran</label><input type="date" id="set-tanggal"></div>
-            <div class="field"><label>Nasabah Aktif</label><select id="set-nasabah" onchange="onSetNasabahChange()"></select></div>
-            <div class="field"><label>Nominal Setoran (Rp)</label><input type="number" id="set-nominal" min="0"></div>
-            <div class="field"><label>Margin (Rp)</label><input type="number" id="set-margin" min="0"></div>
-            <div class="field"><label>Petugas</label><select id="set-petugas"><option value="JAMALI">JAMALI</option><option value="MAHFUDZ">MAHFUDZ</option><option value="ZAINUL">ZAINUL</option></select></div>
-            <div class="field"><label>No. WhatsApp Nasabah (opsional)</label><input type="tel" id="set-wa" placeholder="08xxxxxxxxxx"></div>
+            <div class="field"><label for="set-tanggal">Tanggal Setoran</label><input type="date" id="set-tanggal" onchange="onSetTanggalChange()"></div>
+            <div class="field"><label for="set-bulan">Bulan Angsuran (Kolom C)</label><select id="set-bulan" onchange="onSetBulanManualChange()"></select></div>
+            <div class="field"><label for="set-nasabah">Nasabah Aktif (Kolom B)</label><select id="set-nasabah" onchange="onSetNasabahChange()"></select></div>
+            <div class="field"><label for="set-nominal">Nominal Setoran Rp (Kolom D)</label><input type="number" id="set-nominal" min="1" step="1" oninput="updateSetRowPreview()"></div>
+            <div class="field"><label for="set-margin">Margin Lokal / Rekap (Rp)</label><input type="number" id="set-margin" min="0" step="1"></div>
+            <div class="field"><label for="set-petugas">Petugas Penerima (Kolom F)</label><select id="set-petugas" onchange="updateSetRowPreview()"><option value="JAMALI">JAMALI</option><option value="MAHFUDZ">MAHFUDZ</option><option value="ZAINUL">ZAINUL</option></select></div>
+            <div class="field"><label for="set-wa">No. WhatsApp Nasabah (opsional)</label><input type="tel" id="set-wa" placeholder="08xxxxxxxxxx"></div>
           </div>
+
+          <div class="set-preview num" id="set-row-preview">Format baris <code>Form Responses 1</code>: Timestamp | NAMA NASABAH | BULAN | NOMINAL | DD/MM/YYYY | PENERIMA</div>
+
           <div class="flex justify-between items-center flex-wrap gap-2">
             <span class="text-xs text-em" id="set-hint">Pilih nasabah aktif untuk melihat sisa tagihan &amp; rekomendasi angsuran/margin.</span>
-            <button type="button" class="btn btn-primary" id="btn-save-setoran" onclick="addSetoran()">Simpan Setoran &amp; Cetak Kartu</button>
+            <button type="button" class="btn btn-primary" id="btn-save-setoran" onclick="addSetoran()">Simpan ke Form Setoran &amp; Kartu</button>
           </div>
         </div>
+
         <div class="card card-pad flex-col gap-3">
           <div class="flex justify-between items-center flex-wrap gap-2">
             <div class="card-title">Riwayat Setoran 2026</div>
-            <span class="badge badge-em num" id="set-total-badge">51 transaksi &middot; Rp 77.122.600</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" class="btn btn-gold btn-sm hidden" id="btn-retry-pending" onclick="retryAllPendingSetoran()">Kirim Ulang Pending (0)</button>
+              <span class="badge badge-em num" id="set-total-badge">51 transaksi &middot; Rp 77.122.600</span>
+            </div>
           </div>
           <div class="chips-row" id="set-month-chips"></div>
-          <input type="text" id="set-search" placeholder="Cari nama nasabah atau petugas..." style="padding:8px 12px;border:1px solid var(--border);border-radius:9px;max-width:340px;" oninput="renderSetoran()">
+          <input type="text" id="set-search" placeholder="Cari nama nasabah, bulan, akad, atau petugas..." style="padding:8px 12px;border:1px solid var(--border);border-radius:9px;max-width:360px;" oninput="renderSetoran()">
         </div>
         <div class="card">
           <div class="table-wrap">
@@ -688,7 +714,7 @@
     <div class="modal-head">
       <div>
         <div class="modal-title" id="kartu-modal-title">Kartu Angsuran Pembiayaan</div>
-        <div class="text-2xs text-muted" id="kartu-file-label">Tersinkron ke Sheet Konsumen &amp; Folder Khusus Kartu Angsuran</div>
+        <div class="text-2xs text-muted" id="kartu-file-label">Data setoran masuk ke FORM SETORAN (Jawaban) &middot; Cetak Kartu &amp; Arsip Drive aman</div>
       </div>
       <button type="button" class="btn-icon" onclick="closeModal('modal-kartu')">&times;</button>
     </div>
@@ -734,6 +760,11 @@
 
 // URL Web App Google Apps Script terintegrasi langsung untuk auto-sync Spreadsheet & WebApp
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5rBml8XTdoRaQi8N9fREB6tpiqA9M5EoMUNGU0QtI6W_Rw-B5sFN66C20OUU8CHmz0g/exec';
+const APPS_SCRIPT_URL_KEY = 'bmt_marota_script_url';
+
+// Target penginputan setoran (KHUSUS FORM SETORAN (Jawaban) — tanpa menyentuh KEUANGAN BMT & APLIKASI BMT)
+const FORM_SETORAN_SHEET_ID = '1aX6x9w3cXHXmGlayuSkiuySXlKaSA_vK8tiLn_NUCQI';
+const FORM_SETORAN_SHEET_NAME = 'Form Responses 1';
 
 const STATE_KEY = 'bmt_marota_v7_state';
 const SESSION_KEY = 'bmt_marota_v7_session';
@@ -758,6 +789,11 @@ const safeStorage = {
   set(k, v, isS) { memStore[k] = v; try { (isS ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} },
   del(k, isS) { delete memStore[k]; try { (isS ? sessionStorage : localStorage).removeItem(k); } catch (e) {} }
 };
+
+function getAppsScriptUrl() {
+  const custom = (safeStorage.get(APPS_SCRIPT_URL_KEY, false) || '').trim();
+  return custom || APPS_SCRIPT_URL;
+}
 
 /* ===== EXACT SEED DATA ===== */
 const SEED_PEM = [
@@ -830,7 +866,7 @@ function buildSeedState() {
       { id:'acc_admin', username:'admin', nama:'Administrator BMT', password:'admin123', role:'Admin', status:'Aktif', createdAt:'2026-01-01' }
     ],
     pembiayaan: SEED_PEM.map(mapPemRow),
-    setoran: SEED_SET.map((r,i) => ({ id:'set_'+(i+1), tanggal:r[0], bulan:r[1], nama:r[2], nominal:r[3], petugas:r[4], margin:r[5] })),
+    setoran: SEED_SET.map((r,i) => ({ id:'set_'+(i+1), tanggal:r[0], bulan:r[1], nama:r[2], nominal:r[3], petugas:r[4], margin:r[5], syncStatus:'synced' })),
     pengeluaran: SEED_PENG.map((r,i) => ({ id:'peng_'+(i+1), tanggal:r[0], ket:r[1], nominal:r[2] })),
     simpananBerjangka: SEED_BER.map((r,i) => ({ id:'ber_'+(i+1), tanggal:r[0], nama:r[1], nominal:r[2] })),
     simpananPokok: SEED_POKOK_STR.split(';').map((s,i) => { const p = s.split('|'); return { id:'pok_'+(i+1), bulan:p[0], nama:p[1], wilayah:p[2], nominal:500000 }; }),
@@ -844,6 +880,7 @@ function buildSeedState() {
 /* ===== STATE & HELPERS ===== */
 let state = null, currentUser = null, currentView = 'dashboard', setMonthFilter = 'all', simpTab = 'pokok', bhSubTab = 'all';
 let isSheetConnected = false, syncInFlight = false, autoSyncTimer = null;
+let setoranSubmitting = false, setBulanManual = false;
 let activeAkadPemId = null, activeKartuPemId = null, activeKartuLastSetoran = null;
 
 function normName(s) { return String(s || '').trim().replace(/\s+/g, ' ').replace(/\.+$/g, '').toUpperCase(); }
@@ -895,6 +932,59 @@ function mergeLocalMeta(remotePem, localPem) {
   });
 }
 
+function setoranMatchKey(s) {
+  return [String(s.tanggal || ''), fuzzyKey(s.nama), Math.round(Number(s.nominal) || 0), normName(s.petugas || '')].join('|');
+}
+
+function mergeSetoranWithPending(remoteList, localList) {
+  const localByKey = {};
+  (localList || []).forEach(l => {
+    const k = setoranMatchKey(l);
+    if (!localByKey[k]) localByKey[k] = [];
+    localByKey[k].push(l);
+  });
+
+  const remoteCount = {};
+  const merged = (remoteList || []).map((r, idx) => {
+    const normR = {
+      id: r.id || ('set_rem_' + (idx + 2)),
+      tanggal: r.tanggal || '',
+      bulan: normName(r.bulan || ''),
+      nama: normName(r.nama || ''),
+      nominal: Math.round(Number(r.nominal) || 0),
+      petugas: normName(r.petugas || ''),
+      margin: Math.round(Number(r.margin) || 0),
+      syncStatus: 'synced'
+    };
+    const k = setoranMatchKey(normR);
+    remoteCount[k] = (remoteCount[k] || 0) + 1;
+    // Pertahankan nilai margin kustom lokal bila baris remote hanya mengembalikan margin default/0
+    const locals = localByKey[k];
+    if (locals && locals.length >= remoteCount[k]) {
+      const matched = locals[remoteCount[k] - 1];
+      if (matched && Number(matched.margin) > 0 && normR.margin === 0) {
+        normR.margin = Math.round(Number(matched.margin));
+      }
+      if (matched && matched.timestamp) normR.timestamp = matched.timestamp;
+    }
+    return normR;
+  });
+
+  // Pertahankan baris lokal berstatus 'pending' yang belum muncul di FORM SETORAN (Jawaban)
+  const seenLocalPending = {};
+  (localList || []).forEach(l => {
+    if (l.syncStatus !== 'pending') return;
+    const k = setoranMatchKey(l);
+    seenLocalPending[k] = (seenLocalPending[k] || 0) + 1;
+    const inRemote = remoteCount[k] || 0;
+    const alreadySyncedLocal = (localByKey[k] || []).filter(x => x.syncStatus !== 'pending').length;
+    if (inRemote < alreadySyncedLocal + seenLocalPending[k]) {
+      merged.push(l);
+    }
+  });
+  return merged;
+}
+
 function loadState() {
   const raw = safeStorage.get(STATE_KEY, false);
   if (raw) { try { state = JSON.parse(raw); } catch (e) { state = null; } }
@@ -908,6 +998,7 @@ function loadState() {
   if (!Array.isArray(state.simpananPokok)) state.simpananPokok = seed.simpananPokok;
   if (!Array.isArray(state.rekapTahunanSheet)) state.rekapTahunanSheet = [];
   if (!Array.isArray(state.bagiHasilRatios) || !state.bagiHasilRatios.length) state.bagiHasilRatios = seed.bagiHasilRatios;
+  state.setoran.forEach(s => { if (!s.syncStatus) s.syncStatus = 'synced'; });
   ensureIntegrityPembiayaan(state);
   saveState();
 }
@@ -917,12 +1008,21 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ 
 function rp(n) { const v = Math.round(Number(n) || 0); return (v < 0 ? '-' : '') + 'Rp ' + Math.abs(v).toLocaleString('id-ID'); }
 function rpNum(n) { return Math.abs(Math.round(Number(n) || 0)).toLocaleString('id-ID'); }
 function fmtDate(d) { if (!d || d === '-') return '-'; const p = String(d).split('-'); return p.length === 3 ? (p[2]+'/'+p[1]+'/'+p[0]) : d; }
+function formatDateDMY(iso) { if (!iso || iso === '-') return ''; const s = String(iso).trim(); if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)) return s; const p = s.split('-'); return p.length === 3 ? (p[2]+'/'+p[1]+'/'+p[0]) : s; }
+function formatTimestampWITA(d) {
+  const dt = d instanceof Date ? d : new Date();
+  const utcMs = dt.getTime() + (dt.getTimezoneOffset() * 60000);
+  const wita = new Date(utcMs + (8 * 3600000));
+  const pad = n => String(n).padStart(2, '0');
+  return pad(wita.getDate()) + '/' + pad(wita.getMonth() + 1) + '/' + wita.getFullYear() + ' ' +
+         pad(wita.getHours()) + ':' + pad(wita.getMinutes()) + ':' + pad(wita.getSeconds());
+}
 function canWrite() { return currentUser && (currentUser.role === 'Admin' || currentUser.role === 'Bendahara'); }
 function isAdmin() { return currentUser && currentUser.role === 'Admin'; }
 function toast(msg, type) {
   const w = document.getElementById('toast-wrap'), el = document.createElement('div');
   el.className = 'toast' + (type ? ' ' + type : ''); el.textContent = msg; w.appendChild(el);
-  setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
+  setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 4500);
 }
 
 function terbilangId(n) {
@@ -1030,24 +1130,29 @@ function startAutoSync() {
   if (autoSyncTimer) clearInterval(autoSyncTimer);
   autoSyncTimer = setInterval(() => {
     const anyModalOpen = document.querySelector('.modal-backdrop.open');
-    if (currentUser && document.visibilityState === 'visible' && !anyModalOpen) {
+    if (currentUser && document.visibilityState === 'visible' && !anyModalOpen && !setoranSubmitting) {
       syncFromSpreadsheet(true);
     }
   }, 90000);
 }
 document.addEventListener('visibilitychange', () => {
-  if (currentUser && document.visibilityState === 'visible' && !document.querySelector('.modal-backdrop.open')) {
+  if (currentUser && document.visibilityState === 'visible' && !document.querySelector('.modal-backdrop.open') && !setoranSubmitting) {
     syncFromSpreadsheet(true);
   }
 });
 
-async function postToSheet(action, data) {
+async function postToSheet(action, data, opts) {
+  const silentToast = !!(opts && opts.silentToast);
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
   try {
-    const res = await fetch(APPS_SCRIPT_URL, {
+    const res = await fetch(getAppsScriptUrl(), {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action, data })
+      body: JSON.stringify({ action, data }),
+      signal: ctrl ? ctrl.signal : undefined
     });
+    if (timer) clearTimeout(timer);
     const out = await res.json();
     if (out && out.ok) {
       isSheetConnected = true;
@@ -1056,11 +1161,12 @@ async function postToSheet(action, data) {
       updateConnUi();
       return out;
     }
-    toast((out && out.message) || 'Tersimpan lokal (respon server tidak lengkap).', 'warn');
+    if (!silentToast) toast((out && out.message) || 'Tersimpan lokal (respon server tidak lengkap).', 'warn');
     return out || { ok: false };
   } catch (e) {
-    toast('Tersimpan lokal (gagal kirim ke Spreadsheet).', 'warn');
-    return { ok: false, error: String(e) };
+    if (timer) clearTimeout(timer);
+    if (!silentToast) toast('Tersimpan lokal (gagal kirim ke Spreadsheet).', 'warn');
+    return { ok: false, error: e && e.name === 'AbortError' ? 'Timeout koneksi (>20 detik)' : String(e) };
   }
 }
 
@@ -1072,13 +1178,13 @@ async function syncFromSpreadsheet(silent) {
   try {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
-    const res = await fetch(APPS_SCRIPT_URL + '?action=getAll&t=' + Date.now(), ctrl ? { signal: ctrl.signal } : {});
+    const res = await fetch(getAppsScriptUrl() + '?action=getAll&t=' + Date.now(), ctrl ? { signal: ctrl.signal } : {});
     if (timer) clearTimeout(timer);
     const data = await res.json();
     if (!data || !data.ok) throw new Error((data && data.message) || 'Gagal tarik data.');
     if (Array.isArray(data.users) && data.users.length) state.accounts = data.users;
     if (Array.isArray(data.pembiayaan) && data.pembiayaan.length) state.pembiayaan = mergeLocalMeta(data.pembiayaan, state.pembiayaan);
-    if (Array.isArray(data.setoran) && data.setoran.length) state.setoran = data.setoran;
+    if (Array.isArray(data.setoran) && data.setoran.length) state.setoran = mergeSetoranWithPending(data.setoran, state.setoran);
     if (Array.isArray(data.pengeluaran) && data.pengeluaran.length) state.pengeluaran = data.pengeluaran;
     if (Array.isArray(data.rekapTahunan)) state.rekapTahunanSheet = data.rekapTahunan;
     ensureIntegrityPembiayaan(state);
@@ -1125,6 +1231,7 @@ function renderAll() {
   const today = new Date().toISOString().slice(0,10);
   if (!document.getElementById('set-tanggal').value) document.getElementById('set-tanggal').value = today;
   if (!document.getElementById('peng-tanggal').value) document.getElementById('peng-tanggal').value = today;
+  populateSetBulanSelect();
   updateBadges(); updateConnUi(); switchView(currentView);
 }
 function toggleSidebar(o) { document.getElementById('sidebar').classList.toggle('open', o); document.getElementById('sb-backdrop').classList.toggle('open', o); }
@@ -1132,7 +1239,7 @@ function toggleSidebar(o) { document.getElementById('sidebar').classList.toggle(
 const VIEW_META = {
   dashboard:['Dashboard Keuangan','BMT Marota Gorontalo · Tahun Buku 2026'],
   pembiayaan:['Pembiayaan Nasabah','Urut No. Akad · Cetak Akad PDF, Kartu Angsuran & Notifikasi WA'],
-  setoran:['Pembayaran Setoran','Dropdown nasabah aktif otomatis · Kartu Angsuran & Bukti Lunas'],
+  setoran:['Pembayaran Setoran','Input langsung ke FORM SETORAN (Jawaban) · KEUANGAN BMT & APLIKASI BMT tidak ditulis'],
   pengeluaran:['Pengeluaran Non-Pembiayaan','Pencatatan aset & biaya operasional BMT'],
   simpanan:['Simpanan Anggota','Simpanan Pokok (87 anggota) & Berjangka (6 rekening)'],
   laporan:['Rekap Laporan Keuangan','Ringkasan bulanan & tahunan siap export CSV'],
@@ -1153,7 +1260,7 @@ function switchView(v) {
   toggleSidebar(false);
   if (v === 'dashboard') renderDashboard();
   if (v === 'pembiayaan') renderPembiayaan();
-  if (v === 'setoran') { populateSetDropdown(); renderSetoran(); }
+  if (v === 'setoran') { populateSetBulanSelect(); populateSetDropdown(); updateSetRowPreview(); renderSetoran(); }
   if (v === 'pengeluaran') renderPengeluaran();
   if (v === 'simpanan') renderSimpanan();
   if (v === 'laporan') renderLaporan();
@@ -1352,7 +1459,7 @@ async function savePemModal() {
   state.pembiayaan.sort((a,b)=>String(a.noAkad).localeCompare(String(b.noAkad)));
   saveState();
   renderPembiayaan();
-  populateSetDropdown(); // Konsumen baru langsung masuk dropdown setoran
+  populateSetDropdown();
 
   closeModal('modal-pem');
   openAkadModal(rec.id, autoPdf ? 'Sedang menyimpan data ke Spreadsheet & mencetak PDF Akad ke Google Drive...' : '');
@@ -1565,7 +1672,7 @@ function updateKartuDriveUi(p, customMsg) {
 
   if (customMsg) msgEl.textContent = customMsg;
   else if (lunas && p.lunasPdfUrl) msgEl.textContent = 'LUNAS! Bukti Kartu Angsuran Lunas tersimpan di Google Drive.';
-  else if (p.kartuPdfUrl) msgEl.textContent = 'PDF Kartu Angsuran tersimpan di Folder Khusus Kartu Angsuran.';
+  else if (p.kartuPdfUrl) msgEl.textContent = 'PDF Kartu Angsuran tersimpan di Google Drive.';
   else msgEl.textContent = 'Klik "Simpan PDF ke Drive" untuk mengarsipkan ke Google Drive atau cetak langsung.';
 }
 
@@ -1587,14 +1694,20 @@ async function triggerGenerateKartuDrive() {
   const btn = document.getElementById('btn-regen-kartu');
   btn.disabled = true; btn.textContent = 'Memproses PDF...';
   try {
-    const out = await postToSheet('generateKartuPdf', { pemInfo: p, riwayatSetoran: hist });
+    const out = await postToSheet('generateKartuPdf', {
+      pemInfo: p,
+      riwayatSetoran: hist,
+      skipKeuanganBmt: true,
+      skipAplikasiBmt: true,
+      skipKonsumenSheet: true
+    });
     if (out && out.ok) {
       if (out.kartuPdfUrl) p.kartuPdfUrl = out.kartuPdfUrl;
       if (out.lunasPdfUrl) p.lunasPdfUrl = out.lunasPdfUrl;
       saveState();
       updateKartuDriveUi(p, out.isLunas
         ? 'LUNAS! Bukti tersimpan di Folder Lunas (' + (out.lunasFileName || '') + ').'
-        : 'PDF Kartu Angsuran berhasil disimpan (' + (out.kartuFileName || '') + ').');
+        : 'PDF Kartu Angsuran berhasil disimpan di Google Drive (' + (out.kartuFileName || '') + ').');
       toast(out.isLunas ? 'Bukti Kartu Angsuran LUNAS tersimpan di Drive!' : 'PDF Kartu Angsuran tersimpan di Drive!');
     }
   } finally {
@@ -1639,19 +1752,95 @@ function sendKartuWhatsApp() {
   openWhatsApp(waInput || p.wa, lines.join('\n'));
 }
 
-/* ===== SETORAN (DROPDOWN KHUSUS NASABAH AKTIF / BELUM LUNAS) ===== */
+/* ===== SETORAN (FIXED: INPUT LANGSUNG KE FORM SETORAN (Jawaban), TANPA KEUANGAN BMT & APLIKASI BMT) ===== */
+function toggleSetConfig() {
+  const panel = document.getElementById('set-config-panel');
+  if (!panel) return;
+  panel.classList.toggle('hidden');
+  if (!panel.classList.contains('hidden')) {
+    document.getElementById('set-script-url-input').value = getAppsScriptUrl();
+  }
+}
+function saveSetScriptUrl() {
+  const val = (document.getElementById('set-script-url-input').value || '').trim();
+  if (!val || !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(val)) {
+    toast('Masukkan URL Web App Google Apps Script yang valid (diakhiri /exec).', 'error');
+    return;
+  }
+  safeStorage.set(APPS_SCRIPT_URL_KEY, val, false);
+  toast('URL Web App Apps Script disimpan.');
+  toggleSetConfig();
+}
+function resetSetScriptUrl() {
+  safeStorage.del(APPS_SCRIPT_URL_KEY, false);
+  document.getElementById('set-script-url-input').value = APPS_SCRIPT_URL;
+  toast('URL Web App dikembalikan ke default.');
+}
+
+function populateSetBulanSelect() {
+  const sel = document.getElementById('set-bulan');
+  if (!sel) return;
+  const prev = sel.value;
+  if (!sel.options.length) {
+    sel.innerHTML = MONTHS_UPPER.map(m => '<option value="' + m + '">' + m + '</option>').join('');
+  }
+  const tgl = document.getElementById('set-tanggal').value || new Date().toISOString().slice(0,10);
+  const mIdx = parseInt(tgl.slice(5,7), 10) - 1;
+  if (!setBulanManual || !prev) {
+    sel.value = MONTHS_UPPER[mIdx] || 'JANUARI';
+  }
+}
+function onSetTanggalChange() {
+  if (!setBulanManual) {
+    const tgl = document.getElementById('set-tanggal').value || '';
+    const mIdx = parseInt(tgl.slice(5,7), 10) - 1;
+    const sel = document.getElementById('set-bulan');
+    if (sel && mIdx >= 0 && mIdx < 12) sel.value = MONTHS_UPPER[mIdx];
+  }
+  updateSetRowPreview();
+}
+function onSetBulanManualChange() {
+  setBulanManual = true;
+  updateSetRowPreview();
+}
+
+function updateSetRowPreview() {
+  const pr = document.getElementById('set-row-preview');
+  const h = document.getElementById('set-hint');
+  const nama = normName(document.getElementById('set-nasabah').value || '');
+  const bulan = normName(document.getElementById('set-bulan').value || '');
+  const nom = Math.round(Number(document.getElementById('set-nominal').value) || 0);
+  const tgl = document.getElementById('set-tanggal').value || '';
+  const petugas = normName(document.getElementById('set-petugas').value || '');
+  if (pr) {
+    pr.innerHTML = 'Baris <code>Form Responses 1</code>: <strong>[Timestamp WITA]</strong> | <strong>' +
+      esc(nama || 'NAMA NASABAH') + '</strong> | <strong>' + esc(bulan || 'BULAN') + '</strong> | <strong>' +
+      (nom > 0 ? rpNum(nom) : 'NOMINAL') + '</strong> | <strong>' + esc(formatDateDMY(tgl) || 'DD/MM/YYYY') +
+      '</strong> | <strong>' + esc(petugas || 'PENERIMA') + '</strong>';
+  }
+  const p = nama ? findPemByName(nama) : null;
+  if (p && h) {
+    const tot = pemTotal(p), paid = pemPaid(p.nama), sisa = Math.max(0, tot - paid);
+    const ang = Math.min(sisa, p.angsuranBln || Math.round(tot / Math.max(1, p.tenor)));
+    const mg = p.marginBln || Math.round(p.pokok * 0.025);
+    let extra = '';
+    if (nom > sisa + 100) extra = ' · <span class="text-rose font-bold">Nominal melebihi sisa tagihan!</span>';
+    else if (nom >= sisa - 100 && nom > 0) extra = ' · <span class="text-em font-bold">Setoran ini melunasi akad!</span>';
+    h.innerHTML = 'Sisa tagihan: <strong>' + rp(sisa) + '</strong> · Rekomendasi angsuran: <strong>' + rp(ang) + '</strong> · Margin/bln: <strong>' + rp(mg) + '</strong>' + extra;
+  }
+}
+
 function populateSetDropdown() {
   const sel = document.getElementById('set-nasabah');
   if (!sel) return;
   const cur = sel.value;
-  // Filter: hanya nasabah yang BELUM LUNAS
   const aktifList = state.pembiayaan
     .slice()
     .sort((a,b) => String(a.noAkad||'').localeCompare(String(b.noAkad||'')))
     .filter(p => !isPemLunas(p));
 
   const badge = document.getElementById('set-active-count');
-  if (badge) badge.textContent = 'Aktif: ' + aktifList.length + ' nasabah (Lunas disembunyikan)';
+  if (badge) badge.textContent = 'Aktif: ' + aktifList.length + ' nasabah';
 
   if (!aktifList.length) {
     sel.innerHTML = '<option value="">-- Semua nasabah sudah LUNAS --</option>';
@@ -1671,74 +1860,184 @@ function onSetNasabahChange() {
   if (!p) {
     h.textContent = 'Pilih nasabah aktif untuk melihat sisa tagihan & rekomendasi angsuran/margin.';
     document.getElementById('set-wa').value = '';
+    updateSetRowPreview();
     return;
   }
   const tot = pemTotal(p), paid = pemPaid(p.nama), sisa = Math.max(0, tot - paid);
   const ang = Math.min(sisa, p.angsuranBln || Math.round(tot / Math.max(1, p.tenor)));
   const mg = p.marginBln || Math.round(p.pokok * 0.025);
-  h.innerHTML = 'Sisa tagihan: <strong>' + rp(sisa) + '</strong> · Rekomendasi angsuran: <strong>' + rp(ang) + '</strong> · Margin/bln: <strong>' + rp(mg) + '</strong>';
   document.getElementById('set-nominal').value = ang;
   document.getElementById('set-margin').value = mg;
   document.getElementById('set-wa').value = p.wa || '';
+  updateSetRowPreview();
+}
+
+function buildSetoranFormPayload(rec) {
+  const tglDMY = formatDateDMY(rec.tanggal);
+  const ts = rec.timestamp || formatTimestampWITA(new Date());
+  return {
+    id: rec.id,
+    targetSpreadsheetId: FORM_SETORAN_SHEET_ID,
+    targetSheetName: FORM_SETORAN_SHEET_NAME,
+    onlyFormSetoran: true,
+    skipKeuanganBmt: true,
+    skipAplikasiBmt: true,
+    skipKonsumenSheet: true,
+    timestamp: ts,
+    nama: rec.nama,
+    bulan: rec.bulan,
+    nominal: rec.nominal,
+    tanggal: rec.tanggal,
+    tanggalDMY: tglDMY,
+    penerima: rec.petugas,
+    petugas: rec.petugas,
+    margin: rec.margin,
+    formRow: [ts, rec.nama, rec.bulan, rec.nominal, tglDMY, rec.petugas]
+  };
 }
 
 async function addSetoran() {
-  const nama = normName(document.getElementById('set-nasabah').value), nominal = Number(document.getElementById('set-nominal').value)||0;
-  const tanggal = document.getElementById('set-tanggal').value || new Date().toISOString().slice(0,10);
-  if (!nama || nominal<=0) { toast('Pilih nasabah aktif dan isi nominal setoran.','error'); return; }
-  const mIdx = parseInt(tanggal.slice(5,7),10)-1;
-  const waInput = document.getElementById('set-wa').value.trim();
+  if (setoranSubmitting) return;
+  const nama = normName(document.getElementById('set-nasabah').value);
+  const nominal = Math.round(Number(document.getElementById('set-nominal').value) || 0);
+  const tanggal = (document.getElementById('set-tanggal').value || '').trim();
+  const bulan = normName(document.getElementById('set-bulan').value || '');
+  const petugas = normName(document.getElementById('set-petugas').value || 'JAMALI');
+
+  if (!nama) { toast('Pilih nasabah aktif terlebih dahulu.', 'error'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal)) { toast('Tanggal setoran tidak valid.', 'error'); return; }
+  if (!bulan || !MONTHS_UPPER.includes(bulan)) { toast('Pilih bulan angsuran yang valid.', 'error'); return; }
+  if (nominal <= 0) { toast('Nominal setoran harus lebih dari Rp 0.', 'error'); return; }
+
   const p = findPemByName(nama);
+  if (p) {
+    const sisa = Math.max(0, pemTotal(p) - pemPaid(p.nama));
+    if (nominal > sisa + 100) {
+      const lanjut = confirm('Nominal setoran (' + rp(nominal) + ') melebihi sisa tagihan (' + rp(sisa) + '). Tetap simpan setoran ini?');
+      if (!lanjut) return;
+    }
+  }
+
+  const waInput = document.getElementById('set-wa').value.trim();
   if (p && waInput) p.wa = waInput;
 
   const rec = {
     id: uid('set'),
+    timestamp: formatTimestampWITA(new Date()),
     tanggal,
-    bulan: MONTHS_UPPER[mIdx] || 'JANUARI',
+    bulan,
     nama,
     nominal,
-    petugas: document.getElementById('set-petugas').value,
-    margin: Number(document.getElementById('set-margin').value) || 0
+    petugas,
+    margin: Math.max(0, Math.round(Number(document.getElementById('set-margin').value) || 0)),
+    syncStatus: 'pending',
+    syncError: ''
   };
 
+  setoranSubmitting = true;
   const btn = document.getElementById('btn-save-setoran');
-  btn.disabled = true; btn.textContent = 'Menyimpan & Mencetak Kartu...';
+  btn.disabled = true; btn.textContent = 'Mengirim ke Form Setoran...';
 
   state.setoran.push(rec);
   saveState();
-  populateSetDropdown(); // Otomatis hilangkan nasabah jika baru saja LUNAS!
+  populateSetDropdown();
   renderSetoran();
+  document.getElementById('set-nasabah').value = '';
   document.getElementById('set-nominal').value = '';
   document.getElementById('set-margin').value = '';
+  document.getElementById('set-wa').value = '';
+  setBulanManual = false;
+  populateSetBulanSelect();
+  document.getElementById('set-hint').textContent = 'Pilih nasabah aktif untuk melihat sisa tagihan & rekomendasi angsuran/margin.';
+  updateSetRowPreview();
 
-  const riwayat = state.setoran.filter(s => namesMatch(s.nama, nama)).sort((a,b)=>(a.tanggal||'').localeCompare(b.tanggal||''));
   const lunasNow = p ? isPemLunas(p) : false;
-
   if (p) {
     openKartu(p.id, lunasNow
-      ? 'LUNAS! Menyimpan setoran ke Spreadsheet & mengarsipkan Bukti Lunas ke Google Drive...'
-      : 'Menyimpan setoran ke Spreadsheet & membuat PDF Kartu Angsuran di Google Drive...', rec);
+      ? 'LUNAS! Mengirim setoran langsung ke FORM SETORAN (Jawaban)...'
+      : 'Mengirim setoran langsung ke FORM SETORAN (Jawaban)...', rec);
   }
 
   try {
-    const out = await postToSheet('addSetoran', Object.assign({ pemInfo: p || null, riwayatSetoran: riwayat }, rec));
-    if (p && out && out.ok) {
-      if (out.kartuPdfUrl) p.kartuPdfUrl = out.kartuPdfUrl;
-      if (out.lunasPdfUrl) p.lunasPdfUrl = out.lunasPdfUrl;
+    const out = await postToSheet('addSetoranFormOnly', buildSetoranFormPayload(rec), { silentToast: true });
+    if (out && out.ok) {
+      rec.syncStatus = 'synced';
+      rec.syncError = '';
+      if (out.rowIndex || out.rowNumber) rec.sheetRow = out.rowIndex || out.rowNumber;
       saveState();
-      updateKartuDriveUi(p, out.isLunas
-        ? 'ALHAMDULILLAH LUNAS! Bukti tersimpan di Folder Lunas (' + (out.lunasFileName || (p.noAkad + '_' + p.nama + '_Lunas.pdf')) + ').'
-        : 'Setoran masuk ke sheet konsumen & PDF Kartu tersimpan (' + (out.kartuFileName || '') + ').');
-      toast(out.isLunas ? 'Nasabah LUNAS! Bukti kartu tersimpan di Folder Lunas.' : 'Setoran & Kartu Angsuran tersimpan!');
+      renderSetoran();
+      if (p) {
+        updateKartuDriveUi(p, (lunasNow ? 'ALHAMDULILLAH LUNAS! ' : '') +
+          'Tersimpan langsung ke FORM SETORAN (Jawaban)' +
+          (rec.sheetRow ? ' baris #' + rec.sheetRow : '') +
+          '. KEUANGAN BMT & APLIKASI BMT otomatis terbarui via IMPORTRANGE.');
+      }
+      toast(lunasNow
+        ? 'Nasabah LUNAS! Setoran masuk ke FORM SETORAN (Jawaban).'
+        : 'Setoran berhasil masuk ke FORM SETORAN (Jawaban)!');
+    } else {
+      rec.syncStatus = 'pending';
+      rec.syncError = (out && (out.message || out.error)) || 'Gagal terhubung ke Apps Script.';
+      saveState();
+      renderSetoran();
+      const errNote = 'Tersimpan lokal (status PENDING, belum masuk ke FORM SETORAN). KEUANGAN BMT & APLIKASI BMT tidak disentuh. Pastikan Code.gs sudah diperbarui lalu klik "Kirim".';
+      if (p) updateKartuDriveUi(p, errNote + ' Detail: ' + rec.syncError);
+      toast(errNote, 'warn');
     }
   } finally {
-    btn.disabled = false; btn.textContent = 'Simpan Setoran & Cetak Kartu';
+    setoranSubmitting = false;
+    btn.disabled = false; btn.textContent = 'Simpan ke Form Setoran & Kartu';
   }
 }
 
+async function retrySetoran(id, silent) {
+  const rec = state.setoran.find(x => x.id === id);
+  if (!rec || rec.syncStatus === 'synced') return false;
+  const out = await postToSheet('addSetoranFormOnly', buildSetoranFormPayload(rec), { silentToast: true });
+  if (out && out.ok) {
+    rec.syncStatus = 'synced';
+    rec.syncError = '';
+    if (out.rowIndex || out.rowNumber) rec.sheetRow = out.rowIndex || out.rowNumber;
+    saveState();
+    renderSetoran();
+    if (!silent) toast('Setoran ' + rec.nama + ' berhasil dikirim ke FORM SETORAN (Jawaban)!');
+    return true;
+  }
+  rec.syncError = (out && (out.message || out.error)) || 'Gagal mengirim ulang.';
+  saveState();
+  renderSetoran();
+  if (!silent) toast('Gagal mengirim ulang: ' + rec.syncError, 'error');
+  return false;
+}
+
+async function retryAllPendingSetoran() {
+  const pendings = state.setoran.filter(x => x.syncStatus === 'pending');
+  if (!pendings.length) return;
+  const btn = document.getElementById('btn-retry-pending');
+  btn.disabled = true; btn.textContent = 'Mengirim...';
+  let okCount = 0;
+  for (let i = 0; i < pendings.length; i++) {
+    const ok = await retrySetoran(pendings[i].id, true);
+    if (ok) okCount++;
+  }
+  btn.disabled = false;
+  renderSetoran();
+  toast(okCount === pendings.length
+    ? okCount + ' setoran pending berhasil masuk ke FORM SETORAN (Jawaban)!'
+    : okCount + ' dari ' + pendings.length + ' setoran berhasil dikirim.',
+    okCount === pendings.length ? '' : 'warn');
+}
+
 function deleteSet(id) {
-  state.setoran = state.setoran.filter(x=>x.id!==id);
-  saveState(); populateSetDropdown(); renderSetoran(); toast('Setoran dihapus.');
+  const rec = state.setoran.find(x => x.id === id);
+  if (!rec) return;
+  if (!confirm('Hapus setoran ' + rec.nama + ' sebesar ' + rp(rec.nominal) + ' (' + fmtDate(rec.tanggal) + ') dari tampilan lokal?')) return;
+  const wasSynced = rec.syncStatus !== 'pending';
+  state.setoran = state.setoran.filter(x => x.id !== id);
+  saveState(); populateSetDropdown(); renderSetoran();
+  toast(wasSynced
+    ? 'Setoran dihapus dari tampilan lokal. Jika perlu, hapus juga baris terkait di FORM SETORAN (Jawaban).'
+    : 'Setoran pending dihapus.');
 }
 
 function renderSetoran() {
@@ -1747,21 +2046,38 @@ function renderSetoran() {
   let chips = '<button type="button" class="chip'+(setMonthFilter==='all'?' active':'')+'" onclick="setMonthFilter=\'all\';renderSetoran()">Semua <span class="chip-count num">'+state.setoran.length+'</span></button>';
   for(let i=0;i<12;i++){ const mm=String(i+1).padStart(2,'0'); chips+='<button type="button" class="chip'+(setMonthFilter===mm?' active':'')+'" onclick="setMonthFilter=\''+mm+'\';renderSetoran()">'+MONTHS[i]+' <span class="chip-count num">'+counts[i]+'</span></button>'; }
   document.getElementById('set-month-chips').innerHTML = chips;
+
   const q = (document.getElementById('set-search').value||'').toLowerCase();
   const list = state.setoran.filter(s=>{
     if(setMonthFilter!=='all' && (s.tanggal||'').slice(5,7)!==setMonthFilter) return false;
-    if(q && !(s.nama+' '+(s.petugas||'')).toLowerCase().includes(q)) return false;
+    const p = findPemByName(s.nama);
+    if(q && !(s.nama+' '+(s.petugas||'')+' '+(s.bulan||'')+' '+(p?p.noAkad:'')).toLowerCase().includes(q)) return false;
     return true;
   }).sort((a,b)=>(b.tanggal||'').localeCompare(a.tanggal||''));
+
+  const pendingTotal = state.setoran.filter(x => x.syncStatus === 'pending').length;
+  const retryBtn = document.getElementById('btn-retry-pending');
+  if (retryBtn) {
+    retryBtn.classList.toggle('hidden', pendingTotal === 0);
+    retryBtn.textContent = 'Kirim Ulang Pending (' + pendingTotal + ')';
+  }
+
   const tot = list.reduce((s,x)=>s+(Number(x.nominal)||0),0);
-  document.getElementById('set-total-badge').textContent = list.length + ' transaksi · ' + rp(tot);
+  document.getElementById('set-total-badge').textContent = list.length + ' transaksi · ' + rp(tot) + (pendingTotal > 0 ? ' · ' + pendingTotal + ' pending' : '');
   document.getElementById('set-tbody').innerHTML = !list.length ? '<tr><td colspan="8" class="text-center text-muted" style="padding:18px;">Belum ada setoran.</td></tr>' :
     list.map(s=>{
       const p = findPemByName(s.nama);
-      return '<tr><td class="num text-xs">'+fmtDate(s.tanggal)+'</td><td class="text-xs text-muted">'+esc(s.bulan)+'</td><td class="font-semibold">'+esc(s.nama)+'</td>'+
+      const isPend = s.syncStatus === 'pending';
+      return '<tr>'+
+        '<td class="num text-xs"><div>'+fmtDate(s.tanggal)+'</div>'+(isPend?'<span class="badge badge-gold" style="margin-top:2px;font-size:10px;" title="'+esc(s.syncError||'Belum terkirim')+'">Pending</span>':'')+'</td>'+
+        '<td class="text-xs text-muted">'+esc(s.bulan)+'</td>'+
+        '<td class="font-semibold">'+esc(s.nama)+'</td>'+
         '<td>'+(p?'<span class="badge badge-em num">'+esc(p.noAkad)+'</span>':'<span class="badge badge-rose">Tidak Terhubung</span>')+'</td>'+
-        '<td class="text-xs">'+esc(s.petugas||'-')+'</td><td class="text-right num font-bold text-em">'+rp(s.nominal)+'</td><td class="text-right num text-gold">'+rp(s.margin||0)+'</td>'+
+        '<td class="text-xs">'+esc(s.petugas||'-')+'</td>'+
+        '<td class="text-right num font-bold text-em">'+rp(s.nominal)+'</td>'+
+        '<td class="text-right num text-gold">'+rp(s.margin||0)+'</td>'+
         '<td class="text-center"><div class="flex gap-1 justify-center">'+
+          (isPend && canWrite() ? '<button type="button" class="btn btn-gold btn-sm" onclick="retrySetoran(\''+s.id+'\')">Kirim</button>' : '') +
           (p ? '<button type="button" class="btn btn-secondary btn-sm" onclick="openKartu(\''+p.id+'\')">Kartu</button>' : '') +
           (isAdmin() ? '<button type="button" class="btn btn-danger btn-sm" onclick="deleteSet(\''+s.id+'\')">Hapus</button>' : '') +
         '</div></td></tr>';
@@ -1903,7 +2219,6 @@ function renderBagiHasil() {
   document.getElementById('bh-alloc-tfoot').innerHTML =
     '<tr style="background:#f1f7f3;font-weight:800;"><td colspan="2">TOTAL ALOKASI PEMBAGIAN HASIL</td><td class="text-right num">' + totPct + '%</td><td class="text-right num text-em">' + rp(totRp) + '</td></tr>';
 
-  // Tampilkan data live dari sheet REKAP TAHUNAN spreadsheet KEUANGAN BMT jika ada
   const shCard = document.getElementById('bh-sheet-card');
   if (Array.isArray(state.rekapTahunanSheet) && state.rekapTahunanSheet.length) {
     shCard.classList.remove('hidden');
@@ -1990,8 +2305,8 @@ function exportCsv(type) {
     csv = 'NO_AKAD,TANGGAL,NASABAH,WILAYAH,PERUNTUKAN,POKOK,TENOR,MARGIN_TOTAL,ANGSURAN_BLN\n' +
       state.pembiayaan.map(p => [p.noAkad, p.tanggal, '"' + p.nama + '"', '"' + p.kab + '"', '"' + p.barang + '"', p.pokok, p.tenor, pemMarginTotal(p), p.angsuranBln || 0].join(',')).join('\n');
   } else if (type === 'setoran') {
-    csv = 'TANGGAL,BULAN,NASABAH,NOMINAL,PETUGAS,MARGIN\n' +
-      state.setoran.map(s => [s.tanggal, s.bulan, '"' + s.nama + '"', s.nominal, s.petugas || '', s.margin || 0].join(',')).join('\n');
+    csv = 'TANGGAL,BULAN,NASABAH,NOMINAL,PETUGAS,MARGIN,STATUS_SYNC\n' +
+      state.setoran.map(s => [s.tanggal, s.bulan, '"' + s.nama + '"', s.nominal, s.petugas || '', s.margin || 0, s.syncStatus || 'synced'].join(',')).join('\n');
   } else if (type === 'bagihasil') {
     const sum = getBagiHasilSummary();
     csv = 'NO,NAMA_ANGGOTA,JENIS_SIMPANAN,INFO,MODAL,UNIT,PORSI_PERSEN,BAGI_HASIL_RP\n' +
