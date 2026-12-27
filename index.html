@@ -393,31 +393,19 @@
           </div>
 
           <div id="set-config-panel" class="set-config-box hidden">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <div class="text-xs font-semibold text-em">Konfigurasi Tujuan Setoran</div>
-              <a href="https://docs.google.com/forms/d/1YEqAEMerR8Q4Yrm21FywHnSBPHh6p0S0BHEEB3bWXqg/edit" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Buka Google Form</a>
-            </div>
-            <div class="text-2xs text-muted">
-              Spreadsheet: <code>1aX6x9w3cXHXmGlayuSkiuySXlKaSA_vK8tiLn_NUCQI</code> (<code>Form Responses 1</code>) &middot;
-              Google Form: <code>1YEqAEMerR8Q4Yrm21FywHnSBPHh6p0S0BHEEB3bWXqg</code> &middot;
-              Mode aman: <code>addSetoranFormOnly</code> (tidak menulis ke KEUANGAN BMT / APLIKASI BMT)
-            </div>
-            <div class="form-grid">
-              <div class="field">
-                <label for="set-submit-mode">Metode Penyimpanan Setoran</label>
-                <select id="set-submit-mode" onchange="onSetSubmitModeChange()">
-                  <option value="sheet">Langsung ke Spreadsheet FORM SETORAN (Disarankan)</option>
-                  <option value="form">Kirim via Google Form SETORAN</option>
-                  <option value="auto">Otomatis (Google Form &rarr; cadangan Spreadsheet)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="set-script-url-input">URL Web App Apps Script (/exec)</label>
-                <input type="url" id="set-script-url-input" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:12px;">
-              </div>
+            <div class="text-xs font-semibold text-em">Konfigurasi Tujuan Setoran (Opsional)</div>
+            <div class="text-2xs text-muted">Spreadsheet ID: <code>1aX6x9w3cXHXmGlayuSkiuySXlKaSA_vK8tiLn_NUCQI</code> &middot; Sheet: <code>Form Responses 1</code> &middot; Google Form: <code>1YEqAEMerR8Q4Yrm21FywHnSBPHh6p0S0BHEEB3bWXqg</code> &middot; Action: <code>addSetoranFormOnly</code> (tanpa menulis ke KEUANGAN BMT / APLIKASI BMT)</div>
+            <div class="flex gap-2 flex-wrap items-center">
+              <label for="set-submit-mode" class="text-2xs font-semibold text-muted">Mode Kirim:</label>
+              <select id="set-submit-mode" onchange="onSetSubmitModeChange()" style="padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:12px;font-weight:600;">
+                <option value="SHEET">SHEET (Langsung ke Form Responses 1)</option>
+                <option value="FORM">FORM (Lewat Google Form Setoran)</option>
+                <option value="AUTO">AUTO (Coba Form, fallback ke Sheet)</option>
+              </select>
             </div>
             <div class="flex gap-2 flex-wrap items-center">
-              <button type="button" class="btn btn-primary btn-sm" onclick="saveSetScriptUrl()">Simpan Pengaturan</button>
+              <input type="url" id="set-script-url-input" placeholder="URL Web App Apps Script (/exec)" style="flex:1;min-width:240px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:12px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveSetScriptUrl()">Simpan URL</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="resetSetScriptUrl()">Reset Default</button>
             </div>
           </div>
@@ -786,13 +774,8 @@ const APPS_SCRIPT_URL_KEY = 'bmt_marota_script_url';
 const FORM_SETORAN_SHEET_ID = '1aX6x9w3cXHXmGlayuSkiuySXlKaSA_vK8tiLn_NUCQI';
 const FORM_SETORAN_SHEET_NAME = 'Form Responses 1';
 const FORM_SETORAN_GFORM_ID = '1YEqAEMerR8Q4Yrm21FywHnSBPHh6p0S0BHEEB3bWXqg';
-const SETORAN_MODE_KEY = 'bmt_marota_setoran_mode';
-const retryingSetoranIds = new Set();
-
-function getSetoranSubmitMode() {
-  const m = (safeStorage.get(SETORAN_MODE_KEY, false) || 'sheet').trim().toLowerCase();
-  return ['sheet', 'form', 'auto'].includes(m) ? m : 'sheet';
-}  
+const SETORAN_SUBMIT_MODE_KEY = 'bmt_marota_setoran_mode';
+const DEFAULT_SETORAN_SUBMIT_MODE = 'SHEET';
 
 const STATE_KEY = 'bmt_marota_v7_state';
 const SESSION_KEY = 'bmt_marota_v7_session';
@@ -821,6 +804,11 @@ const safeStorage = {
 function getAppsScriptUrl() {
   const custom = (safeStorage.get(APPS_SCRIPT_URL_KEY, false) || '').trim();
   return custom || APPS_SCRIPT_URL;
+}
+
+function getSetoranSubmitMode() {
+  const m = String(safeStorage.get(SETORAN_SUBMIT_MODE_KEY, false) || DEFAULT_SETORAN_SUBMIT_MODE).trim().toUpperCase();
+  return (m === 'FORM' || m === 'AUTO') ? m : 'SHEET';
 }
 
 /* ===== EXACT SEED DATA ===== */
@@ -1172,7 +1160,7 @@ document.addEventListener('visibilitychange', () => {
 async function postToSheet(action, data, opts) {
   const silentToast = !!(opts && opts.silentToast);
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), 30000) : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 25000) : null;
   try {
     const res = await fetch(getAppsScriptUrl(), {
       method: 'POST',
@@ -1184,14 +1172,13 @@ async function postToSheet(action, data, opts) {
     const rawText = await res.text();
     let out = null;
     try {
-      out = JSON.parse(rawText);
+      out = rawText ? JSON.parse(rawText) : null;
     } catch (parseErr) {
-      const looksHtml = /^\s*</.test(rawText);
-      const msg = looksHtml
-        ? 'Server mengembalikan HTML, bukan JSON. Pastikan Deploy Web App disetel "Siapa saja" (Anyone) dan URL diakhiri /exec.'
-        : 'Respon server tidak valid: ' + String(rawText || '').slice(0, 140);
-      if (!silentToast) toast(msg, 'warn');
-      return { ok: false, message: msg };
+      const hint = !res.ok
+        ? 'HTTP ' + res.status
+        : 'Respon bukan JSON (cek URL /exec & akses deployment "Siapa saja")';
+      if (!silentToast) toast('Tersimpan lokal (' + hint + ').', 'warn');
+      return { ok: false, error: hint, raw: rawText.slice(0, 180) };
     }
     if (out && out.ok) {
       isSheetConnected = true;
@@ -1201,14 +1188,15 @@ async function postToSheet(action, data, opts) {
       return out;
     }
     if (!silentToast) toast((out && out.message) || 'Tersimpan lokal (respon server tidak lengkap).', 'warn');
-    return out || { ok: false, message: 'Respon kosong dari server.' };
+    return out || { ok: false };
   } catch (e) {
     if (timer) clearTimeout(timer);
-    const errMsg = e && e.name === 'AbortError' ? 'Timeout koneksi (>30 detik)' : String(e);
+    const msg = e && e.name === 'AbortError' ? 'Timeout koneksi (>25 detik)' : String(e);
     if (!silentToast) toast('Tersimpan lokal (gagal kirim ke Spreadsheet).', 'warn');
-    return { ok: false, error: errMsg, message: errMsg };
+    return { ok: false, error: msg };
   }
 }
+
 async function syncFromSpreadsheet(silent) {
   if (syncInFlight) return;
   syncInFlight = true;
@@ -1792,12 +1780,36 @@ function sendKartuWhatsApp() {
 }
 
 /* ===== SETORAN (FIXED: INPUT LANGSUNG KE FORM SETORAN (Jawaban), TANPA KEUANGAN BMT & APLIKASI BMT) ===== */
+function updateSetTargetBadge() {
+  const b = document.getElementById('set-target-badge');
+  if (!b) return;
+  const mode = getSetoranSubmitMode();
+  const label = mode === 'FORM'
+    ? 'Target: GOOGLE FORM SETORAN'
+    : mode === 'AUTO'
+      ? 'Target: AUTO (FORM → SHEET)'
+      : 'Target: FORM SETORAN';
+  b.innerHTML = '<span class="dot dot-em"></span>' + label;
+}
+
+function onSetSubmitModeChange() {
+  const sel = document.getElementById('set-submit-mode');
+  if (!sel) return;
+  const val = String(sel.value || 'SHEET').toUpperCase();
+  const valid = (val === 'FORM' || val === 'AUTO') ? val : 'SHEET';
+  safeStorage.set(SETORAN_SUBMIT_MODE_KEY, valid, false);
+  updateSetTargetBadge();
+  toast('Mode kirim setoran diubah ke ' + valid + '.');
+}
+
 function toggleSetConfig() {
   const panel = document.getElementById('set-config-panel');
   if (!panel) return;
   panel.classList.toggle('hidden');
   if (!panel.classList.contains('hidden')) {
     document.getElementById('set-script-url-input').value = getAppsScriptUrl();
+    const modeSel = document.getElementById('set-submit-mode');
+    if (modeSel) modeSel.value = getSetoranSubmitMode();
   }
 }
 function saveSetScriptUrl() {
@@ -1918,6 +1930,8 @@ function buildSetoranFormPayload(rec) {
     id: rec.id,
     targetSpreadsheetId: FORM_SETORAN_SHEET_ID,
     targetSheetName: FORM_SETORAN_SHEET_NAME,
+    submitMode: getSetoranSubmitMode(),
+    formId: FORM_SETORAN_GFORM_ID,
     onlyFormSetoran: true,
     skipKeuanganBmt: true,
     skipAplikasiBmt: true,
@@ -2003,17 +2017,28 @@ async function addSetoran() {
       rec.syncStatus = 'synced';
       rec.syncError = '';
       if (out.rowIndex || out.rowNumber) rec.sheetRow = out.rowIndex || out.rowNumber;
+      if (out.mode) rec.submitModeUsed = out.mode;
+      if (out.duplicatePrevented) rec.duplicatePrevented = true;
+      if (out.fallbackReason) rec.fallbackReason = out.fallbackReason;
       saveState();
       renderSetoran();
+      const modeNote = rec.submitModeUsed === 'FORM_FALLBACK_SHEET'
+        ? ' (via fallback langsung ke Sheet)'
+        : rec.submitModeUsed === 'FORM'
+          ? ' (via Google Form Setoran)'
+          : '';
+      const dupNote = rec.duplicatePrevented ? ' [Duplikasi dicegah oleh server]' : '';
+      const fbNote = rec.fallbackReason ? ' Catatan fallback: ' + rec.fallbackReason : '';
       if (p) {
         updateKartuDriveUi(p, (lunasNow ? 'ALHAMDULILLAH LUNAS! ' : '') +
-          'Tersimpan langsung ke FORM SETORAN (Jawaban)' +
+          'Tersimpan ke FORM SETORAN (Jawaban)' +
           (rec.sheetRow ? ' baris #' + rec.sheetRow : '') +
-          '. KEUANGAN BMT & APLIKASI BMT otomatis terbarui via IMPORTRANGE.');
+          modeNote + dupNote +
+          '. KEUANGAN BMT & APLIKASI BMT otomatis terbarui via IMPORTRANGE.' + fbNote);
       }
-      toast(lunasNow
-        ? 'Nasabah LUNAS! Setoran masuk ke FORM SETORAN (Jawaban).'
-        : 'Setoran berhasil masuk ke FORM SETORAN (Jawaban)!');
+      toast((lunasNow
+        ? 'Nasabah LUNAS! Setoran masuk ke FORM SETORAN (Jawaban)'
+        : 'Setoran berhasil masuk ke FORM SETORAN (Jawaban)') + modeNote + dupNote + '!');
     } else {
       rec.syncStatus = 'pending';
       rec.syncError = (out && (out.message || out.error)) || 'Gagal terhubung ke Apps Script.';
@@ -2037,9 +2062,16 @@ async function retrySetoran(id, silent) {
     rec.syncStatus = 'synced';
     rec.syncError = '';
     if (out.rowIndex || out.rowNumber) rec.sheetRow = out.rowIndex || out.rowNumber;
+    if (out.mode) rec.submitModeUsed = out.mode;
+    if (out.duplicatePrevented) rec.duplicatePrevented = true;
+    if (out.fallbackReason) rec.fallbackReason = out.fallbackReason;
     saveState();
     renderSetoran();
-    if (!silent) toast('Setoran ' + rec.nama + ' berhasil dikirim ke FORM SETORAN (Jawaban)!');
+    if (!silent) {
+      const extra = (rec.duplicatePrevented ? ' [duplikasi dicegah]' : '') +
+        (rec.submitModeUsed === 'FORM_FALLBACK_SHEET' ? ' (fallback Sheet)' : '');
+      toast('Setoran ' + rec.nama + ' berhasil dikirim ke FORM SETORAN (Jawaban)' + extra + '!');
+    }
     return true;
   }
   rec.syncError = (out && (out.message || out.error)) || 'Gagal mengirim ulang.';
@@ -2080,6 +2112,7 @@ function deleteSet(id) {
 }
 
 function renderSetoran() {
+  updateSetTargetBadge();
   const counts = new Array(12).fill(0);
   state.setoran.forEach(s=>{ const m=parseInt((s.tanggal||'').slice(5,7),10)-1; if(m>=0&&m<12) counts[m]++; });
   let chips = '<button type="button" class="chip'+(setMonthFilter==='all'?' active':'')+'" onclick="setMonthFilter=\'all\';renderSetoran()">Semua <span class="chip-count num">'+state.setoran.length+'</span></button>';
@@ -2108,7 +2141,12 @@ function renderSetoran() {
       const p = findPemByName(s.nama);
       const isPend = s.syncStatus === 'pending';
       return '<tr>'+
-        '<td class="num text-xs"><div>'+fmtDate(s.tanggal)+'</div>'+(isPend?'<span class="badge badge-gold" style="margin-top:2px;font-size:10px;" title="'+esc(s.syncError||'Belum terkirim')+'">Pending</span>':'')+'</td>'+
+        '<td class="num text-xs"><div>'+fmtDate(s.tanggal)+'</div>'+(isPend
+          ? '<span class="badge badge-gold" style="margin-top:2px;font-size:10px;" title="'+esc(s.syncError||'Belum terkirim')+'">Pending</span>'
+          : (s.duplicatePrevented || s.submitModeUsed === 'FORM_FALLBACK_SHEET'
+              ? '<span class="badge badge-em" style="margin-top:2px;font-size:10px;" title="'+esc([s.sheetRow?'Baris #'+s.sheetRow:'', s.submitModeUsed||'', s.duplicatePrevented?'Duplikasi dicegah':'', s.fallbackReason?'Fallback: '+s.fallbackReason:''].filter(Boolean).join(' · '))+'">'+(s.duplicatePrevented?'Dedup':'Fallback')+'</span>'
+              : '')
+        )+'</td>'+
         '<td class="text-xs text-muted">'+esc(s.bulan)+'</td>'+
         '<td class="font-semibold">'+esc(s.nama)+'</td>'+
         '<td>'+(p?'<span class="badge badge-em num">'+esc(p.noAkad)+'</span>':'<span class="badge badge-rose">Tidak Terhubung</span>')+'</td>'+
